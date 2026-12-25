@@ -1,0 +1,9 @@
+Pose / Version / Hair and coat triangle pairs in contact / Pairs with hair below shoulder in rest position
+Idle 1.0.1 26 0
+Idle 1.0.2 26 0
+Lean 1.0.1 428 66
+Lean 1.0.2 306 0
+Deep lean 1.0.1 1222 651
+Deep lean 1.0.2 583 4
+Tuck 1.0.1 67 0
+Tuck 1.0.2 67 0

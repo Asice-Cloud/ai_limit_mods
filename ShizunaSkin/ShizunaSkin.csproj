@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>10</LangVersion>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildProjectDirectory)/../../common/AI Limit</GameDir>
+    <Bep>$(GameDir)/BepInEx</Bep>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Bep)/core/BepInEx.Core.dll;$(Bep)/core/BepInEx.Unity.IL2CPP.dll;$(Bep)/core/0Harmony.dll;$(Bep)/core/Il2CppInterop.Runtime.dll;$(Bep)/interop/Il2Cppmscorlib.dll;$(Bep)/interop/SenseGame.Logic.dll;$(Bep)/interop/UnityEngine.CoreModule.dll;$(Bep)/interop/UnityEngine.ImageConversionModule.dll;$(Bep)/interop/SenseGame.MonoEx.dll;$(Bep)/interop/UnityEngine.AnimationModule.dll;$(Bep)/interop/UnityEngine.InputLegacyModule.dll;$(Bep)/interop/Unity.InputSystem.dll;$(Bep)/interop/Unity.Addressables.dll;$(Bep)/interop/Unity.ResourceManager.dll;$(Bep)/interop/UnityEngine.AssetBundleModule.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckGame" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(Bep)/interop/SenseGame.Logic.dll')" Text="找不到游戏接口。请先运行一次已装 BepInEx 的游戏，并检查 GameDir。" />
+  </Target>
+</Project>

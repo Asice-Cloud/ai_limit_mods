@@ -1,0 +1,10 @@
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/bin/Release/net6.0/ShizunaSkin.deps.json
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/bin/Release/net6.0/ShizunaSkin.dll
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/Release/net6.0/ShizunaSkin.csproj.AssemblyReference.cache
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/Release/net6.0/ShizunaSkin.GeneratedMSBuildEditorConfig.editorconfig
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/Release/net6.0/ShizunaSkin.AssemblyInfoInputs.cache
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/Release/net6.0/ShizunaSkin.AssemblyInfo.cs
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/Release/net6.0/ShizunaSkin.csproj.CoreCompileInputs.cache
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/Release/net6.0/ShizunaSkin.dll
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/Release/net6.0/refint/ShizunaSkin.dll
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/Release/net6.0/ref/ShizunaSkin.dll

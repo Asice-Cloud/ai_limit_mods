@@ -1,0 +1,39 @@
+[Message: Preloader] BepInEx 6.0.0-be.788 - AI-LIMIT (9/17/2026 11:44:23 PM)
+[Message: Preloader] Built from commit 5b766a3b7f6c164d4798924a93f3acf4db769d06
+[Info   :   BepInEx] System platform: Windows 10 (Wine 11.0) 64-bit
+[Info   :   BepInEx] Process bitness: 64-bit (x64)
+[Info   :   BepInEx] Running under Unity 2022.3.39f1
+[Info   :   BepInEx] Runtime version: 6.0.7
+[Info   :   BepInEx] Runtime information: .NET 6.0.7
+[Info   : Preloader] 0 patcher plugins loaded
+[Info   : Preloader] 0 assemblies discovered
+[Message:AssemblyPatcher] Executing 0 patch(es)
+[Message:   BepInEx] Chainloader initialized
+[Warning:Il2CppInterop] Class::Init signatures have been exhausted, using a substitute!
+[Info   :Il2CppInterop] Registered mono type Il2CppInterop.Runtime.DelegateSupport+Il2CppToMonoDelegateReference in il2cpp domain
+[Info   :   BepInEx] 4 plugins to load
+[Info   :   BepInEx] Loading [Evolution Seal 1.1.0]
+[Info   :Evolution Seal] Evolution Seal ready. Waiting for an archive with all seven main seals.
+[Info   :Il2CppInterop] Registered mono type EvolutionSeal.Observer in il2cpp domain
+[Info   :   BepInEx] Loading [Shizuna Skin 1.0.2]
+[Info   :Shizuna Skin] Shizuna loaded. F8 toggles. Original weapons retained.
+[Info   :Il2CppInterop] Registered mono type ShizunaSkin.Watcher in il2cpp domain
+[Info   :   BepInEx] Loading [Hair Check 1.0.0]
+[Info   :Il2CppInterop] Registered mono type Harness in il2cpp domain
+[Info   :   BepInEx] Loading [Hidden Pipe 1.0.0]
+[Info   :Hidden Pipe] Ready: Sword_SuperWaterPipe (1166), DLC reward shop 2099, free.
+[Message:   BepInEx] Chainloader startup complete
+[Info   :Hair Check] Shader HDRP/AiToon passes=6
+[Info   :Hair Check] Fitted 28315 vertices, 54 joints, 5 materials. Blink=True.
+[Info   :Shizuna Skin] Shader HDRP/AiToon passes=6
+[Info   :Shizuna Skin] Fitted 28315 vertices, 54 joints, 5 materials. Blink=True.
+[Info   :Hair Check] Cam=True (0.00, 1051.55, -2.68) dir=(0.00, -0.14, 0.99) rt=True 1088 x 672 center=(0.00, 1050.00, 0.00) pelvis=(0.52, 1050.92, 0.04)
+[Info   :Hair Check] Captured 2 rotation change 1.002482
+[Info   :Hair Check] Cam=True (0.00, 1052.29, -2.42) dir=(0.00, -0.44, 0.90) rt=True 1088 x 672 center=(0.00, 1050.00, 0.00) pelvis=(0.52, 1050.92, 0.04)
+[Info   :Hair Check] Captured 3 rotation change 16.00546
+[Info   :Hair Check] Cam=True (0.00, 1052.63, -2.23) dir=(0.00, -0.56, 0.83) rt=True 1088 x 672 center=(0.00, 1050.00, 0.00) pelvis=(0.52, 1050.92, 0.04)
+[Info   :Hair Check] Captured 4 rotation change 30.88435
+[Info   :Hair Check] Cam=True (0.00, 1052.63, -2.23) dir=(0.00, -0.56, 0.83) rt=True 1088 x 672 center=(0.00, 1050.00, 0.00) pelvis=(0.52, 1050.92, 0.04)
+[Info   :Hair Check] Captured 5 rotation change 27.964828
+[Info   :Hair Check] Roll rotation residual 0 deg
+[Info   :Hair Check] Preview finished.
