@@ -1,0 +1,10 @@
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/HiddenPipe/bin/Release/net6.0/HiddenPipe.deps.json
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/HiddenPipe/bin/Release/net6.0/HiddenPipe.dll
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/HiddenPipe/obj/Release/net6.0/HiddenPipe.csproj.AssemblyReference.cache
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/HiddenPipe/obj/Release/net6.0/HiddenPipe.GeneratedMSBuildEditorConfig.editorconfig
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/HiddenPipe/obj/Release/net6.0/HiddenPipe.AssemblyInfoInputs.cache
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/HiddenPipe/obj/Release/net6.0/HiddenPipe.AssemblyInfo.cs
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/HiddenPipe/obj/Release/net6.0/HiddenPipe.csproj.CoreCompileInputs.cache
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/HiddenPipe/obj/Release/net6.0/HiddenPipe.dll
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/HiddenPipe/obj/Release/net6.0/refint/HiddenPipe.dll
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/HiddenPipe/obj/Release/net6.0/ref/HiddenPipe.dll

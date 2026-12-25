@@ -1,0 +1,25 @@
+[Info   :   BepInEx] Loading [Hidden Pipe 1.0.0]
+[Info   :Hidden Pipe] Ready: Sword_SuperWaterPipe (1166), DLC reward shop 2099, free.
+[Info   :   BepInEx] Loading [Pipe Check 0.1.0]
+[Info   :Pipe Check] Model=Sword_SuperWaterPipe, name=~ ？？？？~, type=Sword, skill=999, family=999, base=122
+[Info   :Pipe Check] OK skill 999
+[Info   :Hidden Pipe] Shop 2099: weapon 1166, price 0, materials 0, stock 1.
+[Info   :Pipe Check] 2099: count 9 persisted 8
+[Info   :Pipe Check] OK GetShop hook
+[Info   :Pipe Check] OK base weapon, stock 1
+[Info   :Pipe Check] OK zero money, no material required
+[Info   :Pipe Check] OK weapon tab
+[Info   :Pipe Check] OK Weapon rows=1
+[Info   :Pipe Check] OK All rows=1
+[Info   :Pipe Check] OK Material rows=0
+[Info   :Pipe Check] OK no custom shop ID in archive
+[Info   :Pipe Check] display=~ ？？？？~, UI count=1
+[Info   :Pipe Check] OK checkout: 1 x 1166, cash delta 0, remaining 0
+[Info   :Pipe Check] OK scratch backpack and skill
+[Info   :Hidden Pipe] Shop 2099: weapon 1166, price 0, materials 0, stock 0.
+[Info   :Pipe Check] OK sold out after reopening
+[Info   :Hidden Pipe] Shop 2099: weapon 1166, price 0, materials 0, stock 0.
+[Info   :Pipe Check] OK storage, last stage
+[Info   :Pipe Check] OK other shop 1001 untouched
+[Info   :Pipe Check] PASS
+[Info   :Pipe Check] Test completed. Exiting.

@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v6.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v6.0": {
+      "HiddenPipe/1.0.0": {
+        "runtime": {
+          "HiddenPipe.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "HiddenPipe/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
