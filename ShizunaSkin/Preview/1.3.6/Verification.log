@@ -1,0 +1,30 @@
+[Info   :   BepInEx] Loading [Shizuna Skin 1.3.6]
+[Info   :Shizuna Skin] Selected Agnes. F8 toggles, F9 swaps. Original weapons retained.
+[Info   :Pipe Iris Test] Material reference HDRP/AiToon
+[Info   :Shizuna Skin] Agnes skirt: 64 controls, 7439 linked vertices.
+[Info   :Shizuna Skin] Agnes hair ends: 1337 vertices.
+[Info   :Shizuna Skin] Shader HDRP/AiToon passes=6
+[Info   :Shizuna Skin] Fitted 33793 vertices, 128 joints, 6 materials. Blink=True.
+[Info   :Pipe Iris Test] OK installed late cutout with depth writes
+[Info   :Pipe Iris Test] Iris HDRP/Unlit queue 2950 _SurfaceType=0 _ZTestTransparent=4 _ZTestDepthEqualForOpaque=4 _StencilRef=0 _StencilWriteMask=0 _StencilRefDepth=0 _StencilWriteMaskDepth=8 _StencilRefMV=32 _StencilWriteMaskMV=32 _SrcBlend=1 _DstBlend=0 _AlphaCutoff=0.4 _CullMode=0 _ZWrite=1 KW _ALPHATEST_ON
+[Info   :Pipe Iris Test] Camera and rig ready.
+[Info   :Pipe Iris Test] Saved Eye0
+[Info   :Pipe Iris Test] Saved Eye1
+[Info   :Pipe Iris Test] Saved Eye2
+[Info   :Pipe Iris Test] Saved Eye3
+[Info   :Pipe Iris Test] Saved Eye4
+[Info   :Pipe Iris Test] Saved Eye5
+[Info   :Pipe Iris Test] Saved Eye6
+[Info   :Pipe Iris Test] Saved Eye7
+[Info   :Pipe Iris Test] Saved Eye8
+[Info   :Pipe Iris Test] Finished.
+0=Front, 1=Blink, 2=Side, 3=RedLight, 4=Portrait (TAA), 5-8=Front/Blink/Side/RedLight with volume mask 0
+Blue-cyan test measures color changes on the same pixels between neutral and strong red lighting. Pink = R > G + 25 and B > G + 1 (8-bit RGB).
+No original player scene loaded. Neutral test lighting with the old shader also did not reproduce the pink patches.
+Eye pair 2 3 blue-cyan pixels 5131 max change under red light 18 mean 4.483921262911713
+Eye pair 7 8 blue-cyan pixels 5943 max change under red light 0 mean 0.0
+Capture 0 iris centers: cyan 3948 pink 0
+Capture 1 iris centers: cyan 0 pink 0
+Capture 4 iris centers: cyan 832 pink 0
+Capture 5 iris centers: cyan 3918 pink 0
+Capture 6 iris centers: cyan 0 pink 0

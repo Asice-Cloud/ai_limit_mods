@@ -10,11 +10,11 @@
         "projectUniqueName": "/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/ShizunaSkin.csproj",
         "projectName": "ShizunaSkin",
         "projectPath": "/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/ShizunaSkin.csproj",
-        "packagesPath": "/tmp/Agnes-before-run-20261226-154238/home/.nuget/packages/",
+        "packagesPath": "/tmp/agnes-phys-4Yvotk8P/home/.nuget/packages/",
         "outputPath": "/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/tmp/Agnes-tips-20261226-180210/NuGet.Config"
+          "/tmp/agnes-phys-4Yvotk8P/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net6.0"
@@ -50,7 +50,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/tmp/Agnes-before-run-20261226-154238/dotnet/sdk/6.0.428/RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/tmp/agnes-phys-4Yvotk8P/dotnet/sdk/6.0.428/RuntimeIdentifierGraph.json"
         }
       }
     }

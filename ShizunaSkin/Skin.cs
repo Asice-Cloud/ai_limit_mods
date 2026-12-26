@@ -87,6 +87,20 @@ internal sealed class Skin
                     m.SetFloat("_AlphaCutoffEnable",1);m.SetFloat("_AlphaCutoff",.4f);
                     m.EnableKeyword("_ALPHATEST_ON");
                     m.renderQueue=2450;
+                    if(IsAgnes && file=="chr5001_c49_eyes_a.png")
+                    {
+                        // Draw after opaque scene lighting and reflections, before
+                        // ordinary particles. Keep the original opaque cutout and
+                        // test against the face, lashes, hair and world depth.
+                        m.renderQueue=2950;
+                        m.SetFloat("_ZTestDepthEqualForOpaque",4); // LessEqual
+                        m.SetFloat("_ZTestTransparent",4);
+                        m.SetFloat("_SrcBlend",1);
+                        m.SetFloat("_DstBlend",0);
+                        m.SetFloat("_StencilWriteMask",0);
+                        m.SetShaderPassEnabled("MotionVectors",false);
+                        m.SetShaderPassEnabled("ShadowCaster",false);
+                    }
                     return m;
                 }
             }

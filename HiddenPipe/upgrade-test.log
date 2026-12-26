@@ -1,0 +1,42 @@
+[Info   :   BepInEx] Loading [Hidden Pipe 1.1.0]
+[Info   :Hidden Pipe] Ready: Sword_SuperWaterPipe (1166), DLC reward shop 2099, free.
+[Info   :Pipe Iris Test] Starting pipe test
+[Info   :Pipe Iris Test] First recipe before UI: 11001
+[Info   :Hidden Pipe] Story: pipe upgrades use item 101 x3, x4, x5.
+[Info   :Pipe Iris Test] OK DLC shop definitions, no goods ID collision
+[Info   :Hidden Pipe] Trial: restored original module costs.
+[Info   :Pipe Iris Test] OK trial recipe 1166
+[Info   :Pipe Iris Test] OK trial recipe 1167
+[Info   :Pipe Iris Test] OK trial recipe 1168
+[Info   :Pipe Iris Test] OK same +1 weapon in trial
+[Info   :Hidden Pipe] Story: pipe upgrades use item 101 x3, x4, x5.
+[Info   :Pipe Iris Test] OK same +1 weapon in story
+[Info   :Pipe Iris Test] OK story recipe 1166 carbon x3 with independent item+list
+[Info   :Pipe Iris Test] OK story recipe 1167 carbon x4 with independent item+list
+[Info   :Pipe Iris Test] OK story recipe 1168 carbon x5 with independent item+list
+[Info   :Hidden Pipe] Trial: restored original module costs.
+[Info   :Pipe Iris Test] OK trial recipe 1166
+[Info   :Pipe Iris Test] OK trial recipe 1167
+[Info   :Pipe Iris Test] OK trial recipe 1168
+[Info   :Pipe Iris Test] OK same +1 weapon in trial
+[Info   :Hidden Pipe] Story: pipe upgrades use item 101 x3, x4, x5.
+[Info   :Pipe Iris Test] OK same +1 weapon in story
+[Info   :Pipe Iris Test] OK story recipe 1166 carbon x3 with independent item+list
+[Info   :Pipe Iris Test] OK story recipe 1167 carbon x4 with independent item+list
+[Info   :Pipe Iris Test] OK story recipe 1168 carbon x5 with independent item+list
+[Info   :Pipe Iris Test] OK final stage
+[Info   :Pipe Iris Test] OK scratch weapon cost before +1
+[Info   :Pipe Iris Test] OK native LevelUp to 1167
+[Info   :Pipe Iris Test] OK scratch weapon cost before +2
+[Info   :Pipe Iris Test] OK native LevelUp to 1168
+[Info   :Pipe Iris Test] OK scratch weapon cost before +3
+[Info   :Pipe Iris Test] Ignored max-level achievement event for scratch object only.
+[Info   :Pipe Iris Test] OK native LevelUp to 1169
+[Info   :Pipe Iris Test] OK no player archive
+[Info   :Pipe Iris Test] Catalogued 586 weapon definitions.
+Compared 586 live weapon definitions in both tests. Only differences:
+1166 materials 11001:1:强化模块Ⅰ 101:3:发光碳块
+1167 materials 11002:1:强化模块Ⅱ 101:4:发光碳块
+1168 materials 11003:1:强化模块Ⅲ 101:5:发光碳块
+Last stage: ~ ？？？？~ 1169 244 next: 0 materials: ''
+All other recorded fields unchanged, including damage, cash and upgrade target.
