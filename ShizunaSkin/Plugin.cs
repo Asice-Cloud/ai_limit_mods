@@ -8,7 +8,7 @@ using BepInEx.Configuration;
 using UnityEngine;
 using UnityEngine.InputSystem;
 namespace ShizunaSkin;
-[BepInPlugin("local.ailimit.shizuna","Shizuna Skin","1.3.0")]
+[BepInPlugin("local.ailimit.shizuna","Shizuna Skin","1.3.4")]
 public sealed class Plugin: BasePlugin
 {
     static ManualLogSource logger;

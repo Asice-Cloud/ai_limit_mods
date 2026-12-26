@@ -54,6 +54,7 @@ internal sealed class SkirtMotion
         }
     }
     Point[] points;
+    float seamY;
     Spring fold,air,side;
     bool ready;
     Vector3 last;
@@ -73,6 +74,7 @@ internal sealed class SkirtMotion
         var bind=binds[h];
         var pivot=bind.inverse.MultiplyPoint3x4(Vector3.zero);
         var neutral=Matrix4x4.Translate(-pivot);
+        seamY=Low+Pitch-pivot.y;
         Array.Resize(ref joints,start+Count);
         Array.Resize(ref binds,start+Count);
         for(int row=0;row<Rows;row++){
@@ -158,7 +160,8 @@ internal sealed class SkirtMotion
         float stepSpeed=reset?0:Math.Min(1,MathF.Abs(stride-lastStride)/dt/640f);
         var speed=reset?Vector3.zero:Quaternion.Inverse(actor.rotation)*displacement/dt;
         last=root;lastStride=stride;ready=true;
-        float lean=(inv*Vector3.up).y;
+        var vertical=inv*Vector3.up;
+        float lean=vertical.y;
         float low=Smooth((.83f-(pelvis.y-root.y)/unit)/.43f);
         float inverted=Smooth((.86f-lean)/.82f);
         float knees=Smooth((Math.Max(left,right)-42)/32f);
@@ -168,6 +171,11 @@ internal sealed class SkirtMotion
         float sway=side.Follow(Math.Clamp(-speed.x/5f+stride*.002f,-1f,1f),16,dt)*(1-tuck);
         float release=MathF.Exp(-dt*22);
         float landing=Smooth((.52f-height)/.3f)*Smooth((up.z-.32f)/.45f)*tuck;
+        // A forward-leaning sprint can turn the last blue ruffle back up.
+        // Fade out during a tuck, inversion or stop. Leave the rest of the train alone.
+        float running=Smooth((air.value-.2f)/.5f)*Smooth((lean-.22f)/.25f)
+            *Smooth(((pelvis.y-root.y)/unit-.55f)/.16f);
+        float pitch=MathF.Atan2(-vertical.z,lean)*Mathf.Rad2Deg;
         // Narrow the wings more than the center. A little extra length
         // along the direction of the roll lets a bent heel clear the lining.
         for(int k=0;k<Rows;k++){
@@ -190,6 +198,17 @@ internal sealed class SkirtMotion
             s.offset=new Vector3(.098f*sway*soft*soft+.108f*landing*front*s.side,.018f*soft*run,
                 -.043f*run*soft*(1-front)+.04f*close*rear);
             s.angle=Quaternion.AngleAxis(angle,Vector3.right);
+            if(i>Sectors/4 && i<3*Sectors/4 && running>0){
+                // Bend around the next row, not the hip. The existing skin weights
+                // blend this into the original pose over the last 20.5 cm.
+                float back=-MathF.Cos(i*(2*MathF.PI/Sectors));
+                float bend=running*Smooth(back/.72f)*Math.Clamp(pitch+angle-11f,0f,76f);
+                // The rear seam sits 44 cm behind the pelvis at its centre.
+                var seam=Vector3.Scale(new Vector3(0,seamY,-.44f*back),s.scale);
+                var bent=Quaternion.AngleAxis(angle-bend,Vector3.right);
+                s.offset+=s.angle*seam-bent*seam;
+                s.angle=bent;
+            }
             // Evaluate signed distances without baking or uploading a mesh each frame.
             var axis=new Vector3(up.x,up.y,up.z*depth[i/Sectors]);
             var n=Quaternion.Inverse(s.angle)*axis;

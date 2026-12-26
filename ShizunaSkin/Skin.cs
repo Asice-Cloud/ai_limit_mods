@@ -23,6 +23,9 @@ internal sealed class Skin
     private Transform head, chest, pelvis;
     private Quaternion headBind, chestBind;
     private Vector3 waistGuide;
+    private Vector3 previousRoot;
+    private Transform[] tipJoints;
+    private float runAmount, dropLeft, dropRight;
     private Transform frontL, frontR, train, kneeL, kneeR, footL, footR;
     private Texture2D cloth;
     private Quaternion pelvisBind;
@@ -209,6 +212,8 @@ internal sealed class Skin
         if(IsAgnes){
             skirt=new SkirtMotion();
             skirt.Bind(p,w,labels,ref joints,ref binds,pelvis,Attach);
+            previousRoot=actor.position;
+            BindEnds(p,w,labels,a,ref joints,ref binds);
         }
         var mesh=Own(new Mesh());mesh.name=Name+".Body";
         mesh.vertices=p;mesh.normals=normal;mesh.uv=uv;
@@ -258,6 +263,84 @@ internal sealed class Skin
         train.localRotation=pelvisBind*Quaternion.Euler(trail,0,swing.z*.24f);
         skirt.Step(Root.transform,pelvis,pelvisBind,left,right,Raise(left,right),Raise(right,left),trail,dt);
     }
+    static float Fade(float t){t=Math.Clamp(t,0f,1f);return t*t*(3f-2f*t);}
+    // Keep the original three joints and their entire motion. Each gets
+    // two children at the same pivot for a vertical offset at the ends.
+    private void BindEnds(Vector3[] p,BoneWeight[] weights,string[] labels,Vector3 anchor,
+                          ref Transform[] joints,ref Matrix4x4[] binds)
+    {
+        int start=joints.Length;
+        int[] source={Array.IndexOf(labels,"HairA"),Array.IndexOf(labels,"HairB"),Array.IndexOf(labels,"HairC")};
+        tipJoints=new Transform[2*source.Length];
+        Array.Resize(ref joints,start+tipJoints.Length);
+        Array.Resize(ref binds,joints.Length);
+        for(int k=0;k<tipJoints.Length;k++){
+            int parent=source[k/2];
+            joints[start+k]=tipJoints[k]=Attach("Tip"+k,joints[parent],Vector3.zero);
+            binds[start+k]=binds[parent];
+        }
+        int count=0;
+        for(int i=0;i<p.Length;i++){
+            var w=weights[i];
+            int slot=Array.IndexOf(source,w.m_BoneIndex0);
+            if(slot<0 || w.m_Weight0<.5f || w.m_Weight2>0 || w.m_Weight3>0)continue;
+            // Radius follows both the long central locks and the shorter,
+            // flared ones. Leave the lower layer near the coat alone.
+            var v=p[i]-anchor;
+            float end=Fade((v.magnitude-.37f)/.33f);
+            if(end==0)continue;
+            // Project onto the up direction for a typical forward lean.
+            float raised=.365f*v.y-.93f*v.z;
+            float flex=end*Fade((raised+.082f)/.245f);
+            if(flex<=0)continue;
+            // Borrow no more than half a weight from the strongest joint.
+            // Its children inherit the same rest pose, so zero offset gives
+            // the original shape. A continuous blend avoids a centre seam.
+            int a=w.m_BoneIndex0,b=w.m_BoneIndex1,c=start+2*slot,d=c+1;
+            float wd=.5f*flex*Fade((v.x+.44f)/.88f),wc=.5f*flex-wd;
+            float wa=w.m_Weight0-.5f*flex,wb=w.m_Weight1;
+            static void Sort(ref int i,ref int j,ref float x,ref float y){
+                if(y>x){(i,j)=(j,i);(x,y)=(y,x);}
+            }
+            Sort(ref a,ref b,ref wa,ref wb);Sort(ref c,ref d,ref wc,ref wd);
+            Sort(ref a,ref c,ref wa,ref wc);Sort(ref b,ref d,ref wb,ref wd);Sort(ref b,ref c,ref wb,ref wc);
+            weights[i]=new BoneWeight{m_BoneIndex0=a,m_BoneIndex1=b,m_BoneIndex2=c,m_BoneIndex3=d,
+                m_Weight0=wa,m_Weight1=wb,m_Weight2=wc,m_Weight3=wd};
+            count++;
+        }
+        Plugin.Note($"Agnes hair ends: {count} vertices.");
+    }
+    private void RelaxEnds(float dt)
+    {
+        var actor=Root.transform;
+        float scale=Math.Max(.01f,Math.Abs(actor.lossyScale.y));
+        var root=actor.position;
+        var delta=(root-previousRoot)/scale;
+        previousRoot=root;
+        float speed=Vector3.Dot(delta,actor.forward)/dt;
+        runAmount=delta.sqrMagnitude>2.25f?0:runAmount+(Fade((speed-1.4f)/2.2f)-runAmount)*(1-MathF.Exp(-17f*dt));
+        if(runAmount<.001f && dropLeft==0 && dropRight==0)return;
+        var up=actor.up;
+        // Relax the higher side more. Follow the stride with a short lag,
+        // and release as the character stops, straightens or tucks into a roll.
+        float tilt=Vector3.Dot(up,hairA.right)*.79f;
+        float rise=.705f-Vector3.Dot(up,hairC.up);
+        float height=Vector3.Dot(up,pelvis.position-root)/scale;
+        float active=runAmount*Fade((height-.53f)/.18f)*Fade((Vector3.Dot(up,hairA.up)-.13f)/.30f);
+        float follow=1-MathF.Exp(-34f*dt);
+        float Drop(float current,float angle){
+            float next=current+(.148f*active*Fade(angle/.69f)-current)*follow;
+            return next<.00005f || runAmount==0 ? 0 : next;
+        }
+        dropLeft=Drop(dropLeft,rise-tilt);
+        dropRight=Drop(dropRight,rise+tilt);
+        for(int k=0;k<tipJoints.Length;k+=2){
+            // World vertical only. Double the offset to undo the half weight.
+            var down=tipJoints[k].parent.InverseTransformVector(up*(-2f*scale));
+            tipJoints[k].localPosition=down*dropLeft;
+            tipJoints[k+1].localPosition=down*dropRight;
+        }
+    }
     public void Animate()=>StepMotion(Time.deltaTime);
     internal void StepMotion(float frameTime)
     {
@@ -277,7 +360,10 @@ internal sealed class Skin
         velocity+=((goal-swing)*95f-velocity*14f)*dt;swing+=velocity*dt;
         var tips=new Vector3(Math.Max(-.5f,swing.x),0,swing.z);
         hairB.localRotation=Quaternion.Euler(tips);hairC.localRotation=Quaternion.Euler(tips*.65f);
-        if(IsAgnes)Dress(Math.Min(.067f,frameTime));
+        if(IsAgnes){
+            Dress(Math.Min(.067f,frameTime));
+            RelaxEnds(frameTime);
+        }
         else ribbon.localRotation=headBind*Quaternion.Euler(swing*1.25f);
         if(blink && Time.time>nextBlink)
         {

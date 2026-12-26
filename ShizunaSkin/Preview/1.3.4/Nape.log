@@ -1,0 +1,15 @@
+1.3.1
+Run test N= 44 median peak depth change mm 0.73 frames >= three of five columns over 3cm: 0 90th percentile mm 5.15
+Fast test N= 44 median peak depth change mm 0.73 frames >= three of five columns over 3cm: 0 90th percentile mm 5.15
+Base test N= 44 median peak depth change mm 1.01 frames >= three of five columns over 3cm: 0 90th percentile mm 3.19
+Rush test N= 36 median peak depth change mm 33.88 frames >= three of five columns over 3cm: 17 90th percentile mm 463.88
+1.3.3
+Run test N= 44 median peak depth change mm 99.92 frames >= three of five columns over 3cm: 44 90th percentile mm 110.73
+Fast test N= 44 median peak depth change mm 99.55 frames >= three of five columns over 3cm: 44 90th percentile mm 110.46
+Base test N= 44 median peak depth change mm 80.32 frames >= three of five columns over 3cm: 44 90th percentile mm 94.95
+Rush test N= 36 median peak depth change mm 66.96 frames >= three of five columns over 3cm: 27 90th percentile mm 162.27
+1.3.4
+Run test N= 44 median peak depth change mm 0.73 frames >= three of five columns over 3cm: 0 90th percentile mm 5.15
+Fast test N= 44 median peak depth change mm 0.73 frames >= three of five columns over 3cm: 0 90th percentile mm 5.15
+Base test N= 44 median peak depth change mm 1.01 frames >= three of five columns over 3cm: 0 90th percentile mm 3.19
+Rush test N= 36 median peak depth change mm 25.98 frames >= three of five columns over 3cm: 15 90th percentile mm 322.63

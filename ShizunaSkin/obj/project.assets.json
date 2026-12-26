@@ -8,7 +8,7 @@
     "net6.0": []
   },
   "packageFolders": {
-    "/tmp/ailimit-dev/cli/.nuget/packages/": {}
+    "/tmp/Agnes-before-run-20261226-154238/home/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
@@ -16,18 +16,15 @@
       "projectUniqueName": "/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/ShizunaSkin.csproj",
       "projectName": "ShizunaSkin",
       "projectPath": "/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/ShizunaSkin.csproj",
-      "packagesPath": "/tmp/ailimit-dev/cli/.nuget/packages/",
+      "packagesPath": "/tmp/Agnes-before-run-20261226-154238/home/.nuget/packages/",
       "outputPath": "/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/tmp/ailimit-dev/cli/.nuget/NuGet/NuGet.Config"
+        "/tmp/Agnes-tips-20261226-180210/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net6.0"
       ],
-      "sources": {
-        "https://api.nuget.org/v3/index.json": {}
-      },
       "frameworks": {
         "net6.0": {
           "targetAlias": "net6.0",
@@ -59,7 +56,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/tmp/ailimit-dev/dotnet/sdk/6.0.428/RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/tmp/Agnes-before-run-20261226-154238/dotnet/sdk/6.0.428/RuntimeIdentifierGraph.json"
       }
     }
   }
