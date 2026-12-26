@@ -1,0 +1,31 @@
+Changed vertices 2178 outside face 0 overlap with clothes, hair or body 0
+Face area 2730 vertices, mouth window 494 eye vertices 337
+Previous max position error vs scaled PMX (mm)
+  head except lips (2236) 2.4418192
+  eyes (337) 2.2181356
+  chin/jaw (58) 2.4418192
+  lip window (494) 1.9270633
+  chin height (mm) 1356.86365
+  iris center distance X (mm) 60.44722
+New max position error vs scaled PMX (mm)
+  head except lips (2236) 0.0000513
+  eyes (337) 0.0000513
+  chin/jaw (58) 0.0000511
+  lip window (494) 1.3968383
+  chin height (mm) 1354.46362
+  iris center distance X (mm) 63.79552
+All non-mouth rest face positions match float32 PMX. All UVs, weights, normals, triangles and other meshes unchanged.
+Engine rest max position error vs scaled PMX (mm)
+  head except lips (2236) 0.0001658
+  eyes (337) 0.0000578
+  chin/jaw (58) 0.0000555
+  lip window (494) 1.3968382
+  chin height (mm) 1354.46362
+  iris center distance X (mm) 63.79552
+Blink max error vs intended shape (mm) 0.0015754572
+Blink max eyelid travel (mm) 16.963318
+Blink differences above 0.001 mm (vertex, expected travel mm, actual travel mm):
+12025 0.0011156799 0.0
+12322 0.0015754573 0.0
+Compared with original blink in v1.1.1 engine test, max error (mm) 0.0
+100% of the PMX-based v1.1.1 blink displacements retained in exported file.

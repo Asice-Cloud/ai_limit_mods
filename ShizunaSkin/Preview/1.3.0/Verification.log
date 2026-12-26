@@ -1,0 +1,110 @@
+[Message: Preloader] BepInEx 6.0.0-be.788 - AI-LIMIT (9/17/2026 11:44:23 PM)
+[Message: Preloader] Built from commit 5b766a3b7f6c164d4798924a93f3acf4db769d06
+[Info   :   BepInEx] System platform: Windows 10 (Wine 11.0) 64-bit
+[Info   :   BepInEx] Process bitness: 64-bit (x64)
+[Info   :   BepInEx] Running under Unity 2022.3.39f1
+[Info   :   BepInEx] Runtime version: 6.0.7
+[Info   :   BepInEx] Runtime information: .NET 6.0.7
+[Info   : Preloader] 0 patcher plugins loaded
+[Info   : Preloader] 0 assemblies discovered
+[Message:AssemblyPatcher] Executing 0 patch(es)
+[Message:   BepInEx] Chainloader initialized
+[Warning:Il2CppInterop] Class::Init signatures have been exhausted, using a substitute!
+[Info   :Il2CppInterop] Registered mono type Il2CppInterop.Runtime.DelegateSupport+Il2CppToMonoDelegateReference in il2cpp domain
+[Info   :   BepInEx] 5 plugins to load
+[Info   :   BepInEx] Loading [Shizuna Skin 1.3.0]
+[Info   :Shizuna Skin] Selected Agnes. F8 toggles, F9 swaps. Original weapons retained.
+[Info   :Il2CppInterop] Registered mono type ShizunaSkin.Watcher in il2cpp domain
+[Info   :   BepInEx] Loading [Agnes QA 1.0.0]
+[Info   :Il2CppInterop] Registered mono type AgnesQA.Tester in il2cpp domain
+[Info   :   BepInEx] Loading [Evolution Seal 1.1.0]
+[Info   :Evolution Seal] Evolution Seal ready. Waiting for an archive with all seven main seals.
+[Info   :Il2CppInterop] Registered mono type EvolutionSeal.Observer in il2cpp domain
+[Info   :   BepInEx] Loading [Hidden Pipe 1.0.0]
+[Info   :Hidden Pipe] Ready: Sword_SuperWaterPipe (1166), DLC reward shop 2099, free.
+[Info   :   BepInEx] Loading [Motion View 1.0.0]
+[Info   :Il2CppInterop] Registered mono type Harness in il2cpp domain
+[Message:   BepInEx] Chainloader startup complete
+[Info   :Motion View] Native: HDRP/AiToon queue 2000 flags N_F_MaskMap_ON,N_F_NM_ON,N_F_O_ON,N_F_RL_ON,AI_OUTLINE_ON,N_F_AL_ON,N_F_CO_ON,N_F_CS_ON,N_F_ESSAO_ON,N_F_ESSGI_ON,N_F_ESSR_ON,N_F_ESSS_ON,N_F_GLO_ON,N_F_PAL_ON,N_F_RELGI_ON,N_F_SS_ON,N_F_USETLB_ON,TRIPLANAR_ON,V9URP_COLORS_AS_NORMALS,V9URP_OUTLINE,V9URP_REFLECTIONS,V9URP_RIM_LIGHTING,V9URP_SPECULAR,V9URP_SPECULAR_STYLIZED,V9URP_UV_NORMALS_FULL,_AITOONMODE_BODY,_CHARDISSOLVEMODE_WORLDPOS,_CHARDISSOLVE_DIRECTIONAL_ON,_CHARDISSOLVE_ON,_EMISSION_ON,_MIDMASS,_MODE_OPAQUE,_NORMALMAP,_ORIGINNORMAL_ON,_OUTLINE_ON,_REF_ON,_RIM_ON,_SINGLEINDIRECTCOLOR_NORWS,_SPECULAR_ON,_STYLIZEDSPECULAR_ON,_VERTEXMOTION_NONE
+[Info   :Motion View] Animator set up, avatar c_Arrisa_Skeleton_FlatAvatar
+[Info   :Shizuna Skin] Agnes skirt: 64 controls, 7439 linked vertices.
+[Info   :Shizuna Skin] Shader HDRP/AiToon passes=6
+[Info   :Shizuna Skin] Fitted 33793 vertices, 122 joints, 6 materials. Blink=True.
+[Info   :Motion View] Agnes chr5001_c49_03.png: HDRP/AiToon order 2450, ZWrite 1, GBuffer 1, Depth 3, flags N_F_RL_ON
+[Info   :Motion View] Agnes Halo.png: HDRP/AiToon order 2450, ZWrite 1, GBuffer 1, Depth 3, flags N_F_RL_ON
+[Info   :Motion View] Agnes chr5001_c49_02.png: HDRP/AiToon order 2450, ZWrite 1, GBuffer 1, Depth 3, flags N_F_RL_ON
+[Info   :Motion View] Agnes chr5001_00.png: HDRP/AiToon order 2450, ZWrite 1, GBuffer 1, Depth 3, flags 
+[Info   :Motion View] Agnes Iris: HDRP/Unlit order 2450, ZWrite 1, GBuffer -1, Depth -1, flags _ALPHATEST_ON
+[Info   :Motion View] Agnes chr5001_01_a.png: HDRP/AiToon order 2450, ZWrite 1, GBuffer 1, Depth 3, flags N_F_RL_ON
+[Info   :Shizuna Skin] Agnes skirt: 64 controls, 7439 linked vertices.
+[Info   :Shizuna Skin] Shader HDRP/AiToon passes=6
+[Info   :Shizuna Skin] Fitted 33793 vertices, 122 joints, 6 materials. Blink=True.
+[Info   :Shizuna Skin] Attached to ArrisaActor2(Clone). Masked 4 character renderers.
+[Info   :  Agnes QA] PASS Agnes has one active visual
+[Info   :  Agnes QA] PASS Agnes masks original body/face, leaves w_Sword_WaterPipe untouched
+[Info   :  Agnes QA] Agnes mesh=Agnes.Body vertices=33793 bones=122 materials=6
+[Info   :  Agnes QA] Agnes chr5001_c49_03.png HDRP/AiToon ZWrite=1 GBuffer=1 depth=3
+[Info   :  Agnes QA] Agnes Halo.png HDRP/AiToon ZWrite=1 GBuffer=1 depth=3
+[Info   :  Agnes QA] Agnes chr5001_c49_02.png HDRP/AiToon ZWrite=1 GBuffer=1 depth=3
+[Info   :  Agnes QA] Agnes chr5001_00.png HDRP/AiToon ZWrite=1 GBuffer=1 depth=3
+[Info   :  Agnes QA] Agnes Iris HDRP/Unlit ZWrite=1 GBuffer=-1 depth=-1
+[Info   :  Agnes QA] Agnes chr5001_01_a.png HDRP/AiToon ZWrite=1 GBuffer=1 depth=3
+[Info   :  Agnes QA] PASS Rest baked 33793 vertices Center: (0.00, 0.88, -0.17), Extents: (0.83, 0.87, 0.54)
+[Info   :  Agnes QA] PASS Blink baked 33793 vertices Center: (0.00, 0.88, -0.17), Extents: (0.83, 0.87, 0.54)
+[Info   :  Agnes QA] PASS original restored when toggled off
+[Info   :Shizuna Skin] Attached to ArrisaActor2(Clone). Masked 4 character renderers.
+[Info   :  Agnes QA] PASS Agnes has one active visual
+[Info   :  Agnes QA] PASS Agnes masks original body/face, leaves w_Sword_WaterPipe untouched
+[Info   :  Agnes QA] Agnes mesh=Agnes.Body vertices=33793 bones=122 materials=6
+[Info   :Shizuna Skin] Shader HDRP/AiToon passes=6
+[Info   :Shizuna Skin] Fitted 28315 vertices, 54 joints, 5 materials. Blink=True.
+[Info   :Shizuna Skin] Attached to ArrisaActor2(Clone). Masked 4 character renderers.
+[Info   :  Agnes QA] PASS Shizuna has one active visual
+[Info   :  Agnes QA] PASS Shizuna masks original body/face, leaves w_Sword_WaterPipe untouched
+[Info   :  Agnes QA] Shizuna mesh=Shizuna.Body vertices=28315 bones=54 materials=5
+[Info   :  Agnes QA] PASS Shizuna vertex count
+[Info   :Shizuna Skin] Agnes skirt: 64 controls, 7439 linked vertices.
+[Info   :Shizuna Skin] Shader HDRP/AiToon passes=6
+[Info   :Shizuna Skin] Fitted 33793 vertices, 122 joints, 6 materials. Blink=True.
+[Info   :Shizuna Skin] Attached to ArrisaActor2(Clone). Masked 4 character renderers.
+[Info   :  Agnes QA] PASS Agnes has one active visual
+[Info   :  Agnes QA] PASS Agnes masks original body/face, leaves w_Sword_WaterPipe untouched
+[Info   :  Agnes QA] Agnes mesh=Agnes.Body vertices=33793 bones=122 materials=6
+[Info   :  Agnes QA] PASS Agnes selected again
+[Info   :  Agnes QA] PASS actor visibility off
+[Info   :  Agnes QA] PASS actor visibility restored
+[Info   :  Agnes QA] PASS Lean baked 33793 vertices Center: (0.00, 0.89, -0.05), Extents: (0.83, 0.86, 0.74)
+[Info   :  Agnes QA] PASS Dynamic baked 33793 vertices Center: (0.00, 0.95, -0.14), Extents: (0.83, 0.85, 0.74)
+[Info   :  Agnes QA] PASS cleanup
+[Info   :  Agnes QA] PASS config restored to Agnes
+[Info   :  Agnes QA] PASS all tests.
+[Info   :Motion View] Captured 2 intensity 3.8
+[Info   :Motion View] Shader HDRP/AiToon passes=6
+[Info   :Motion View] Fitted 33793 vertices, 58 joints, 6 materials. Blink=True.
+[Info   :Motion View] Clip=SwordRollForward humanoid=True root=True
+[Info   :Motion View] Validated clip=SwordRollForward length=1.467s peak=29/88 top=179.2 minHeight=0.169 dFoot=3.475 dHip=3.636 hipArc=179.9
+[Info   :Motion View] Clip=SwordRunForward humanoid=True root=True
+[Info   :Motion View] Validated clip=SwordRunForward length=0.733s peak=14/44 top=34.7 minHeight=0.763 dFoot=0.893 dHip=0.074 hipArc=17.2
+[Info   :Motion View] Execution StepMotion=True roll=SwordRollForward frames 17/29/64 run=SwordRunForward
+[Info   :Motion View] Stand,rest,34,-1,0.000,-0.00000,0.91895,0.03900,0.000000,0.000000,0.000000,1.000000
+[Info   :Motion View] Captured 3 intensity 3.8
+[Info   :Motion View] Captured 4 intensity 3.8
+[Info   :Motion View] Run,native-run,73,-1,32.407,0.00375,0.84473,0.13945,-0.217410,-0.164231,-0.060258,-0.960276
+[Info   :Motion View] Captured 5 intensity 3.8
+[Info   :Motion View] Captured 6 intensity 3.8
+[Info   :Motion View] Tuck,native-roll,119,17,113.835,-0.00567,0.94934,1.54364,0.820097,0.070190,0.156742,0.545845
+[Info   :Motion View] Captured 7 intensity 3.8
+[Info   :Motion View] Captured 8 intensity 3.8
+[Info   :Motion View] Contact,native-roll,131,29,179.167,-0.04595,0.47229,2.61231,0.946808,0.106752,0.303490,-0.007273
+[Info   :Motion View] Captured 9 intensity 3.8
+[Info   :Motion View] Captured 10 intensity 3.8
+[Info   :Motion View] Landing,native-roll,138,36,79.335,-0.05800,0.19800,2.99524,0.574331,-0.070841,0.269429,-0.769761
+[Info   :Motion View] Captured 11 intensity 3.8
+[Info   :Motion View] Captured 12 intensity 3.8
+[Info   :Motion View] Recover,native-roll,166,64,23.811,-0.06348,0.89709,3.56656,-0.009420,-0.202680,0.037300,-0.978489
+[Info   :Motion View] Captured 13 intensity 3.8
+[Info   :Motion View] Captured 14 intensity 3.8
+[Info   :Motion View] Settle,rest,258,88,0.000,-0.00000,0.91895,0.03900,0.000000,0.000000,0.000000,1.000000
+[Info   :Motion View] Captured 15 intensity 3.8
+[Info   :Motion View] Captured 16 intensity 3.8
+[Info   :Motion View] Preview finished.

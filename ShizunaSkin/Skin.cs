@@ -23,8 +23,14 @@ internal sealed class Skin
     private Transform head, chest, pelvis;
     private Quaternion headBind, chestBind;
     private Vector3 waistGuide;
+    private Transform frontL, frontR, train, kneeL, kneeR, footL, footR;
+    private Texture2D cloth;
+    private Quaternion pelvisBind;
+    private SkirtMotion skirt;
     private readonly string baseDir;
-    public Skin(string dir) { baseDir=dir; }
+    internal bool IsAgnes {get;}
+    private string Name=>IsAgnes?"Agnes":"Shizuna";
+    public Skin(string dir,bool agnes=false) { baseDir=dir;IsAgnes=agnes; }
     public void Dispose()
     {
         if(Root) { Root.SetActive(false); Object.Destroy(Root); }
@@ -47,23 +53,57 @@ internal sealed class Skin
     Material MakeMaterial(string file,Shader shader)
     {
         if(Path.GetFileName(file)!=file || !file.EndsWith(".png"))throw new InvalidDataException(file);
-        var tex=Own(new Texture2D(2,2,TextureFormat.RGBA32,true));
-        if(!ImageConversion.LoadImage(tex,File.ReadAllBytes(Path.Combine(baseDir,file)),true))
-            throw new InvalidDataException("Failed to read "+file);
-        tex.name="Shizuna "+file;
-        tex.wrapMode=TextureWrapMode.Repeat;
-        var mat=Own(new Material(shader));mat.name="Shizuna "+file;
-        bool iris=file=="5.png";
+        bool halo=IsAgnes && file=="Halo.png";
+        bool iris=file=="5.png"||file=="chr5001_c49_eyes_a.png";
+        bool portrait=iris||file=="chr5001_00.png"||file=="4.png";
+        var tex=cloth;
+        if(!halo){
+            tex=Own(new Texture2D(2,2,TextureFormat.RGBA32,true));
+            if(!ImageConversion.LoadImage(tex,File.ReadAllBytes(Path.Combine(baseDir,file)),true))
+                throw new InvalidDataException("Failed to read "+file);
+            tex.name=Name+" "+file;
+            tex.wrapMode=TextureWrapMode.Repeat;
+            if(portrait)tex.mipMapBias=-.5f;
+            if(file=="chr5001_c49_03.png")cloth=tex;
+        }else if(!tex)throw new InvalidDataException("Missing shared halo texture");
+        // Keep just the irises out of the scene reflection pass. They sit behind
+        // the lids, retain depth testing and still disappear when blinking.
+        if(iris){
+            Shader eye=null;
+            foreach(var s in Resources.FindObjectsOfTypeAll<Shader>())
+                if(s && s.name=="HDRP/Unlit" && s.isSupported && (!eye||s.passCount>eye.passCount))eye=s;
+            if(eye){
+                var m=Own(new Material(eye));
+                if(m.FindPass("DepthForwardOnly")>=0 && m.FindPass("ForwardOnly")>=0){
+                    m.name=Name+" Iris";
+                    m.SetTexture("_UnlitColorMap",tex);
+                    m.SetColor("_UnlitColor",IsAgnes?new Color(.67f,.79f,.80f,1):new Color(.64f,.77f,.84f,1));
+                    m.SetFloat("_CullMode",0);
+                    if(m.HasProperty("_CullModeForward"))m.SetFloat("_CullModeForward",0);
+                    if(m.HasProperty("_ZWrite"))m.SetFloat("_ZWrite",1);
+                    m.SetFloat("_AlphaCutoffEnable",1);m.SetFloat("_AlphaCutoff",.4f);
+                    m.EnableKeyword("_ALPHATEST_ON");
+                    m.renderQueue=2450;
+                    return m;
+                }
+            }
+        }
+        var mat=Own(new Material(shader));mat.name=Name+" "+file;
         mat.SetTexture("_BaseColorMap",tex);
-        mat.SetColor("_MainColor",Color.white);
+        mat.SetColor("_MainColor",halo?new Color(1.85f,1.55f,1.1f,1):Color.white);
         void Param(string name,float val){if(mat.HasProperty(name))mat.SetFloat(name,val);}
         mat.renderQueue=2450;
         mat.SetOverrideTag("RenderType","Opaque");
         mat.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
-        mat.EnableKeyword("N_F_O_ON");
-        mat.EnableKeyword("N_F_RL_ON");
-        Param("_Culling",0);
-        Param("_CullModeForward",0);
+        if(IsAgnes||portrait||file=="1.png"){
+            // The narrow halo and the separate lining already define their own edges.
+            mat.SetShaderPassEnabled("SRPDefaultUnlit",false);
+        }else mat.EnableKeyword("N_F_O_ON");
+        if(!portrait)mat.EnableKeyword("N_F_RL_ON");
+        // Agnes's lining has separate coincident triangles facing the other way.
+        int cull=file=="chr5001_c49_03.png"?2:0;
+        Param("_Culling",cull);
+        Param("_CullModeForward",cull);
         Param("_Opacity",1);
         Param("_TRANSMODE",0);
         Param("_EnableTextureTransparent",0);
@@ -80,7 +120,11 @@ internal sealed class Skin
         Param("_PointSpotlightIntensity",.7f);
         Param("_Smoothness",.18f);
         Param("_Metallic",0);
-        Param("_RimLigInt",.25f);
+        Param("_RimLigInt",portrait?0:.25f);
+        if(portrait){
+            Param("_Saturation",iris?1.22f:1.03f);
+            Param("_GlossIntensity",0);
+        }
         Param("_RimLightColorPower",.55f);
         Param("_SelfShadowThreshold",.5f);
         mat.SetColor("_SelfShadowRealTimeShadowColor", new Color(.30f,.30f,.30f,1));
@@ -93,7 +137,7 @@ internal sealed class Skin
     }
     Transform Attach(string key,Transform parent,Vector3 pivot)
     {
-        var obj=new GameObject("Shizuna."+key);
+        var obj=new GameObject(Name+"."+key);
         helpers.Add(obj);
         var tr=obj.transform;
         tr.SetParent(parent,false);
@@ -111,7 +155,7 @@ internal sealed class Skin
         Root=new GameObject("ShizunaSkin.Local");
         Root.SetActive(false);Root.transform.SetParent(actor,false);
         Visual=Root.AddComponent<SkinnedMeshRenderer>();
-        using var r=new BinaryReader(new MemoryStream(File.ReadAllBytes(Path.Combine(baseDir,"Shizuna.mesh"))));
+        using var r=new BinaryReader(new MemoryStream(File.ReadAllBytes(Path.Combine(baseDir,Name+".mesh"))));
         if(r.ReadUInt32()!=0x315A4853)throw new InvalidDataException("SHZ1");
         int Count(int cap){int n=r.ReadInt32();return n>0&&n<=cap?n:throw new InvalidDataException("size");}
         Vector3 Vec()=>new Vector3(r.ReadSingle(),r.ReadSingle(),r.ReadSingle());
@@ -135,10 +179,23 @@ internal sealed class Skin
             t.localRotation=HeadBind.rotation;
             return t;
         }
-        hairA=top("HairA",new Vector3(0,1.378f,-.087f));
-        hairB=Attach("HairB",hairA,new Vector3(0,-.196f,-.047f));
-        hairC=Attach("HairC",hairB,new Vector3(0,-.162f,-.025f));
-        ribbon=top("Ribbon",new Vector3(-.077f,1.407f,-.099f));
+        Vector3 Pivot(string key)=>binds[Array.IndexOf(labels,key)].inverse.MultiplyPoint3x4(Vector3.zero);
+        var a=Pivot("HairA");var b=Pivot("HairB");
+        hairA=top("HairA",a);
+        hairB=Attach("HairB",hairA,b-a);
+        hairC=Attach("HairC",hairB,Pivot("HairC")-b);
+        if(IsAgnes){
+            var hip=binds[Array.IndexOf(labels,"Bip001 Pelvis")];
+            pelvisBind=hip.rotation;
+            Transform panel(string key){
+                var t=Attach(key,pelvis,hip.MultiplyPoint3x4(Pivot(key)));
+                t.localRotation=pelvisBind;
+                return t;
+            }
+            frontL=panel("FrontL");frontR=panel("FrontR");train=panel("Train");
+            kneeL=bones["Bip001 L Calf"];kneeR=bones["Bip001 R Calf"];
+            footL=bones["Bip001 L Foot"];footR=bones["Bip001 R Foot"];
+        }else ribbon=top("Ribbon",Pivot("Ribbon"));
         for(int i=0;i<nb;i++)
             if(!bones.TryGetValue(labels[i],out joints[i]))throw new InvalidDataException("Bone missing: "+labels[i]);
         int n=Count(64000);
@@ -149,7 +206,11 @@ internal sealed class Skin
             p[i]=Vec();normal[i]=Vec();uv[i]=new Vector2(r.ReadSingle(),r.ReadSingle());delta[i]=Vec();
             w[i]=new BoneWeight{m_BoneIndex0=r.ReadByte(),m_BoneIndex1=r.ReadByte(),m_BoneIndex2=r.ReadByte(),m_BoneIndex3=r.ReadByte(),m_Weight0=r.ReadSingle(),m_Weight1=r.ReadSingle(),m_Weight2=r.ReadSingle(),m_Weight3=r.ReadSingle()};
         }
-        var mesh=Own(new Mesh());mesh.name="Shizuna.Body";
+        if(IsAgnes){
+            skirt=new SkirtMotion();
+            skirt.Bind(p,w,labels,ref joints,ref binds,pelvis,Attach);
+        }
+        var mesh=Own(new Mesh());mesh.name=Name+".Body";
         mesh.vertices=p;mesh.normals=normal;mesh.uv=uv;
         mesh.bindposes=binds;mesh.boneWeights=w;
         var shader=SelectShader();
@@ -173,9 +234,32 @@ internal sealed class Skin
         Visual.updateWhenOffscreen=true;
         Visual.localBounds=new Bounds(Vector3.zero,Vector3.one*4.5f);
         lastPos=hairA.position;nextBlink=Time.time+3.1f;
-        Plugin.Note($"Fitted {n} vertices, {nb} joints, {nm} materials. Blink={blink}.");
+        Plugin.Note($"Fitted {n} vertices, {joints.Length} joints, {nm} materials. Blink={blink}.");
     }
-    public void Animate()
+    // Keep the train relative to the hips, lifting each front panel toward its own knee.
+    private void Dress(float dt)
+    {
+        var inv=Quaternion.Inverse(pelvis.rotation*pelvisBind);
+        float Step(Transform knee,Transform panel){
+            var d=inv*(knee.position-panel.position);
+            return Math.Clamp(MathF.Atan2(d.z,Math.Max(.05f,-d.y))*57.29578f+2.06f,-65,78);
+        }
+        var left=Step(kneeL,frontL);var right=Step(kneeR,frontR);
+        float Raise(float here,float there)=>Math.Max(0,Math.Max(here,there*.38f)-6)*.72f;
+        frontL.localRotation=pelvisBind*Quaternion.Euler(-Raise(left,right),0,0);
+        frontR.localRotation=pelvisBind*Quaternion.Euler(-Raise(right,left),0,0);
+        var trail=Math.Min(23f,Math.Max(0,-Math.Min(left,right)-8)*.80f)+Math.Max(0,swing.x)*.20f;
+        // A bent knee can send the heel past the train even when the thigh is vertical.
+        float Heel(Transform ankle){
+            var d=inv*(ankle.position-pelvis.position);
+            return Math.Clamp(MathF.Atan2(-d.z,Math.Max(.12f,-d.y))*57.29578f-15f,0f,36f);
+        }
+        trail=Math.Max(trail,Math.Max(Heel(footL),Heel(footR)));
+        train.localRotation=pelvisBind*Quaternion.Euler(trail,0,swing.z*.24f);
+        skirt.Step(Root.transform,pelvis,pelvisBind,left,right,Raise(left,right),Raise(right,left),trail,dt);
+    }
+    public void Animate()=>StepMotion(Time.deltaTime);
+    internal void StepMotion(float frameTime)
     {
         // Keep the root on the head, but stop a raised chin from driving the long
         // strands into the jacket. Work in chest space so the limit rolls with Arrisa.
@@ -184,7 +268,7 @@ internal sealed class Skin
         // The inner strands already slope back by about eight degrees at rest.
         var lift=Math.Clamp(MathF.Atan2(-waist.z,Math.Max(.1f,-waist.y))*57.29578f-7f,0f,25f);
         hairA.rotation=Quaternion.RotateTowards(back,head.rotation*headBind,2f)*Quaternion.Euler(lift,0,0);
-        var dt=Math.Min(.033f,Time.deltaTime);
+        var dt=Math.Min(.033f,frameTime);
         if(dt<=0)return;
         var pos=hairA.position;
         var move=Root.transform.InverseTransformDirection((pos-lastPos)/dt);lastPos=pos;
@@ -193,7 +277,8 @@ internal sealed class Skin
         velocity+=((goal-swing)*95f-velocity*14f)*dt;swing+=velocity*dt;
         var tips=new Vector3(Math.Max(-.5f,swing.x),0,swing.z);
         hairB.localRotation=Quaternion.Euler(tips);hairC.localRotation=Quaternion.Euler(tips*.65f);
-        ribbon.localRotation=headBind*Quaternion.Euler(swing*1.25f);
+        if(IsAgnes)Dress(Math.Min(.067f,frameTime));
+        else ribbon.localRotation=headBind*Quaternion.Euler(swing*1.25f);
         if(blink && Time.time>nextBlink)
         {
             var f=(Time.time-nextBlink)/.16f;

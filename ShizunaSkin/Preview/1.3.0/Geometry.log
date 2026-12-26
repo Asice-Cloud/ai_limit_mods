@@ -1,0 +1,22 @@
+Stand rest pelvis tilt 0.000
+  previous width/depth m [1.6636 1.0885] hem width m 1.6636 minimum Y m 0.0426 below -1cm 0 area ratio p01/50/99 [0.999 1.    1.001]
+  current width/depth m [1.6636 1.0885] hem width m 1.6636 minimum Y m 0.0427 below -1cm 0 area ratio p01/50/99 [1. 1. 1.]
+Run native-run pelvis tilt 32.407
+  previous width/depth m [1.6636 1.6157] hem width m 1.6636 minimum Y m -0.0359 below -1cm 53 area ratio p01/50/99 [0.48  0.996 2.825]
+  current width/depth m [1.6451 1.7005] hem width m 1.6451 minimum Y m 0.0127 below -1cm 0 area ratio p01/50/99 [0.51  0.992 2.267]
+Tuck native-roll pelvis tilt 113.835
+  previous width/depth m [1.6636 1.5016] hem width m 1.6636 minimum Y m 0.4483 below -1cm 0 area ratio p01/50/99 [0.48  1.    2.646]
+  current width/depth m [1.0453 1.1506] hem width m 1.0453 minimum Y m 0.6035 below -1cm 0 area ratio p01/50/99 [0.281 0.616 1.076]
+Contact native-roll pelvis tilt 179.167
+  previous width/depth m [1.6636 1.5934] hem width m 1.6636 minimum Y m 0.347 below -1cm 0 area ratio p01/50/99 [0.482 0.997 2.789]
+  current width/depth m [1.0385 1.1455] hem width m 1.0385 minimum Y m 0.347 below -1cm 0 area ratio p01/50/99 [0.288 0.612 1.081]
+Landing native-roll pelvis tilt 79.335
+  previous width/depth m [1.6636 1.5154] hem width m 1.6636 minimum Y m -0.7239 below -1cm 2720 area ratio p01/50/99 [0.327 1.    2.811]
+  current width/depth m [1.1598 0.8781] hem width m 1.1598 minimum Y m 0.011 below -1cm 0 area ratio p01/50/99 [0.059 0.581 1.165]
+Recover native-roll pelvis tilt 23.811
+  previous width/depth m [1.6636 1.2108] hem width m 1.6636 minimum Y m 0.0498 below -1cm 0 area ratio p01/50/99 [0.873 1.    1.386]
+  current width/depth m [1.5508 1.1978] hem width m 1.5508 minimum Y m 0.102 below -1cm 0 area ratio p01/50/99 [0.846 0.941 1.108]
+Settle rest pelvis tilt 0.000
+  previous width/depth m [1.6636 1.0885] hem width m 1.6636 minimum Y m 0.0427 below -1cm 0 area ratio p01/50/99 [1. 1. 1.]
+  current width/depth m [1.6636 1.0885] hem width m 1.6636 minimum Y m 0.0427 below -1cm 0 area ratio p01/50/99 [1. 1. 1.]
+  return error vs standing, mm [0.001 0.015 0.015]

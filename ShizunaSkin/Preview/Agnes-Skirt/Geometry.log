@@ -1,0 +1,16 @@
+Changed vertices 8822 of 33793 skirt 7626 ribbons 1196 other 0
+Rig, material indices, topology, UVs, blink and all unaffected vertex bytes identical. Skin weight records changed: 3443
+PMX scaled   width=1.663649 m, depth=0.962070 m, height=1.267632 m, hem_L/R=-297.947/-297.947 mm, lowest shoe=2.235 mm, clearance=-300.182 mm
+Before       width=0.747518 m, depth=0.709743 m, height=0.984823 m, hem_L/R=34.635/34.635 mm, lowest shoe=6.000 mm, clearance=28.635 mm
+Revised      width=1.663649 m, depth=1.088528 m, height=0.976733 m, hem_L/R=42.725/42.725 mm, lowest shoe=6.000 mm, clearance=36.725 mm
+Maximum mirrored skirt vertex error below waistband (mm) 0.000718
+Engine vs file max skirt error (mm) 0.0003271475195899628
+Rest         width=1.663649 m, depth=1.088528 m, height=0.976733 m, hem_L/R=42.725/42.725 mm, lowest shoe=6.000 mm, clearance=36.725 mm
+Rest         skirt vs leg triangle pairs=0 unique leg faces=0 unique skirt faces=0 skirt vs ribbons=0; skirt triangle area ratios min/p50/max=1.000/1.000/1.000, lowest Y=0.0427 m
+  skirt vs arms=0, ribbons vs arms=0, skirt vs hair=0, ribbons vs hair=0
+Lean         skirt vs leg triangle pairs=100 unique leg faces=24 unique skirt faces=40 skirt vs ribbons=0; skirt triangle area ratios min/p50/max=0.701/0.994/2.375, lowest Y=0.1477 m
+  skirt vs arms=0, ribbons vs arms=0, skirt vs hair=0, ribbons vs hair=15
+  leg contact area bounds (mm) [-168.6  858.4 -117.5] [ 158.8 1010.1  191.7] lowest rest Y (mm) 797.62
+Dynamic      skirt vs leg triangle pairs=52 unique leg faces=13 unique skirt faces=14 skirt vs ribbons=0; skirt triangle area ratios min/p50/max=0.579/0.972/3.189, lowest Y=0.1670 m
+  skirt vs arms=0, ribbons vs arms=0, skirt vs hair=0, ribbons vs hair=22
+  leg contact area bounds (mm) [ 72.1 873.3  99.1] [158.8 929.2 169.3] lowest rest Y (mm) 814.84

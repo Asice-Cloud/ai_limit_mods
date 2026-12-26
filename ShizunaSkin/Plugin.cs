@@ -8,19 +8,22 @@ using BepInEx.Configuration;
 using UnityEngine;
 using UnityEngine.InputSystem;
 namespace ShizunaSkin;
-[BepInPlugin("local.ailimit.shizuna","Shizuna Skin","1.0.2")]
+[BepInPlugin("local.ailimit.shizuna","Shizuna Skin","1.3.0")]
 public sealed class Plugin: BasePlugin
 {
     static ManualLogSource logger;
     internal static ConfigEntry<bool> Show;
+    internal static ConfigEntry<string> Selected;
+    internal static bool Agnes => string.Equals(Selected.Value,"Agnes",StringComparison.OrdinalIgnoreCase);
     internal static string Data;
     internal static void Note(string msg)=>logger.LogInfo(msg);
     public override void Load()
     {
         logger=Log;
-        Data=Path.Combine(Path.GetDirectoryName(typeof(Plugin).Assembly.Location),"Model");
+        Data=Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
         Show=Config.Bind("Skin","Enabled",true,"F8 toggles the local character skin.");
-        Note("Shizuna loaded. F8 toggles. Original weapons retained.");
+        Selected=Config.Bind("Skin","Selected","Agnes","F9 switches between Agnes and Shizuna.");
+        Note($"Selected {Selected.Value}. F8 toggles, F9 swaps. Original weapons retained.");
         AddComponent<Watcher>();
     }
 }
@@ -51,7 +54,7 @@ internal static class Driver
     static float nextCheck;
     static SkinnedMeshRenderer[] faceParts;
     static float retry;
-    static bool key;
+    static bool key,swap;
     static bool inputOK=true;
     static readonly List<Renderer> hidden=new();
     static void Hide(Renderer part)
@@ -96,9 +99,17 @@ internal static class Driver
         if(inputOK)try{
             var kb=Keyboard.current;
             bool down=kb!=null && kb.f8Key.isPressed;
-            if(down&&!key){Plugin.Show.Value=!Plugin.Show.Value;Plugin.Note("Shizuna "+(Plugin.Show.Value?"on":"off"));retry=0;}
-            key=down;
-        }catch(Exception e){inputOK=false;Plugin.Note("F8 unavailable. "+e.Message);}
+            bool next=kb!=null && kb.f9Key.isPressed;
+            if(next&&!swap){
+                Plugin.Selected.Value=Plugin.Agnes?"Shizuna":"Agnes";
+                Plugin.Show.Value=true;retry=0;
+                Plugin.Note("Selected "+Plugin.Selected.Value);
+            }else if(down&&!key){
+                Plugin.Show.Value=!Plugin.Show.Value;retry=0;
+                Plugin.Note(Plugin.Selected.Value+(Plugin.Show.Value?" on":" off"));
+            }
+            key=down;swap=next;
+        }catch(Exception e){inputOK=false;Plugin.Note("Skin hotkeys unavailable. "+e.Message);}
 
         if(Time.unscaledTime<retry)return;
         var controller=LocalPlayerController.Instance;
@@ -107,12 +118,12 @@ internal static class Driver
     }
     internal static void Sync(Player p,bool enabled)
     {
-        if(skin!=null && (!actor||actor!=p||!skin.Root||!skin.Visual||!skin.Skeleton))Reset();
+        if(skin!=null && (!actor||actor!=p||!skin.Root||!skin.Visual||!skin.Skeleton||skin.IsAgnes!=Plugin.Agnes))Reset();
         if(!enabled){if(showing)Restore();return;}
         if(!p||showing||p.EquipmentBodyInfo?.SkinnedMeshRenderer==null||p.EquipmentBodyInfo.SkinnedMeshRenderer.Count<1)return;
         if(skin==null){
             actor=p;
-            skin=new Skin(Plugin.Data);
+            skin=new Skin(Path.Combine(Plugin.Data,Plugin.Agnes?"Agnes":"Model"),Plugin.Agnes);
             skin.Build(p.transform);
             var faces=new List<SkinnedMeshRenderer>();
             foreach(var r in actor.GetComponentsInChildren<SkinnedMeshRenderer>(true))
