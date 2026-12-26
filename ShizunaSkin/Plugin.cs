@@ -8,13 +8,17 @@ using BepInEx.Configuration;
 using UnityEngine;
 using UnityEngine.InputSystem;
 namespace ShizunaSkin;
-[BepInPlugin("local.ailimit.shizuna","Shizuna Skin","1.3.6")]
+internal enum SkinId { Agnes, Shizuna, Tengu }
+
+[BepInPlugin("local.ailimit.shizuna","Shizuna Skin","1.4.6")]
 public sealed class Plugin: BasePlugin
 {
     static ManualLogSource logger;
     internal static ConfigEntry<bool> Show;
     internal static ConfigEntry<string> Selected;
-    internal static bool Agnes => string.Equals(Selected.Value,"Agnes",StringComparison.OrdinalIgnoreCase);
+    internal static SkinId Current =>
+        string.Equals(Selected.Value,"Agnes",StringComparison.OrdinalIgnoreCase) ? SkinId.Agnes :
+        string.Equals(Selected.Value,"Tengu",StringComparison.OrdinalIgnoreCase) ? SkinId.Tengu : SkinId.Shizuna;
     internal static string Data;
     internal static void Note(string msg)=>logger.LogInfo(msg);
     public override void Load()
@@ -22,8 +26,8 @@ public sealed class Plugin: BasePlugin
         logger=Log;
         Data=Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
         Show=Config.Bind("Skin","Enabled",true,"F8 toggles the local character skin.");
-        Selected=Config.Bind("Skin","Selected","Agnes","F9 switches between Agnes and Shizuna.");
-        Note($"Selected {Selected.Value}. F8 toggles, F9 swaps. Original weapons retained.");
+        Selected=Config.Bind("Skin","Selected","Agnes","F9 cycles through Agnes, Shizuna and Tengu.");
+        Note($"Selected {Selected.Value}. F8 toggles, F9 cycles skins. Original weapons retained.");
         AddComponent<Watcher>();
     }
 }
@@ -101,7 +105,11 @@ internal static class Driver
             bool down=kb!=null && kb.f8Key.isPressed;
             bool next=kb!=null && kb.f9Key.isPressed;
             if(next&&!swap){
-                Plugin.Selected.Value=Plugin.Agnes?"Shizuna":"Agnes";
+                Plugin.Selected.Value=(Plugin.Current switch {
+                    SkinId.Agnes => SkinId.Shizuna,
+                    SkinId.Shizuna => SkinId.Tengu,
+                    _ => SkinId.Agnes
+                }).ToString();
                 Plugin.Show.Value=true;retry=0;
                 Plugin.Note("Selected "+Plugin.Selected.Value);
             }else if(down&&!key){
@@ -118,12 +126,13 @@ internal static class Driver
     }
     internal static void Sync(Player p,bool enabled)
     {
-        if(skin!=null && (!actor||actor!=p||!skin.Root||!skin.Visual||!skin.Skeleton||skin.IsAgnes!=Plugin.Agnes))Reset();
+        var id=Plugin.Current;
+        if(skin!=null && (!actor||actor!=p||!skin.Root||!skin.Visual||!skin.Skeleton||skin.Id!=id))Reset();
         if(!enabled){if(showing)Restore();return;}
         if(!p||showing||p.EquipmentBodyInfo?.SkinnedMeshRenderer==null||p.EquipmentBodyInfo.SkinnedMeshRenderer.Count<1)return;
         if(skin==null){
             actor=p;
-            skin=new Skin(Path.Combine(Plugin.Data,Plugin.Agnes?"Agnes":"Model"),Plugin.Agnes);
+            skin=new Skin(Path.Combine(Plugin.Data,id==SkinId.Shizuna?"Model":id.ToString()),id);
             skin.Build(p.transform);
             var faces=new List<SkinnedMeshRenderer>();
             foreach(var r in actor.GetComponentsInChildren<SkinnedMeshRenderer>(true))

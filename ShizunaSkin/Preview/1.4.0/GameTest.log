@@ -1,0 +1,66 @@
+[Message: Preloader] BepInEx 6.0.0-be.788 - AI-LIMIT (9/17/2026 11:44:23 PM)
+[Message: Preloader] Built from commit 5b766a3b7f6c164d4798924a93f3acf4db769d06
+[Info   :   BepInEx] System platform: Windows 10 (Wine 11.0) 64-bit
+[Info   :   BepInEx] Process bitness: 64-bit (x64)
+[Info   :   BepInEx] Running under Unity 2022.3.39f1
+[Info   :   BepInEx] Runtime version: 6.0.7
+[Info   :   BepInEx] Runtime information: .NET 6.0.7
+[Info   : Preloader] 0 patcher plugins loaded
+[Info   : Preloader] 0 assemblies discovered
+[Message:AssemblyPatcher] Executing 0 patch(es)
+[Message:   BepInEx] Chainloader initialized
+[Warning:Il2CppInterop] Class::Init signatures have been exhausted, using a substitute!
+[Info   :Il2CppInterop] Registered mono type Il2CppInterop.Runtime.DelegateSupport+Il2CppToMonoDelegateReference in il2cpp domain
+[Info   :   BepInEx] 4 plugins to load
+[Info   :   BepInEx] Loading [Evolution Seal 1.1.0]
+[Info   :Evolution Seal] Evolution Seal ready. Waiting for an archive with all seven main seals.
+[Info   :Il2CppInterop] Registered mono type EvolutionSeal.Observer in il2cpp domain
+[Info   :   BepInEx] Loading [Hidden Pipe 1.1.0]
+[Info   :Hidden Pipe] Ready: Sword_SuperWaterPipe (1166), DLC reward shop 2099, free.
+[Info   :   BepInEx] Loading [Shizuna Skin 1.4.0]
+[Info   :Shizuna Skin] Selected Agnes. F8 toggles, F9 swaps. Original weapons retained.
+[Info   :Il2CppInterop] Registered mono type ShizunaSkin.Watcher in il2cpp domain
+[Info   :   BepInEx] Loading [Tengu Preview 1.0.0]
+[Info   :Il2CppInterop] Registered mono type TenguPreviewHarness in il2cpp domain
+[Message:   BepInEx] Chainloader startup complete
+[Info   :Tengu Preview] Starting preview without player archive. Output S:\steamapps\common\AI Limit\BepInEx\TenguReview
+[Info   :Tengu Preview] Material reference HDRP/AiToon
+[Info   :Shizuna Skin] Shader HDRP/AiToon passes=6
+[Info   :Shizuna Skin] Fitted 30581 vertices, 64 joints, 5 materials. Blink=True.
+[Info   :Tengu Preview] Stand 30581 vertices, bounds (-0.72, 0.01, -0.56) to (0.72, 1.61, 0.17).
+[Info   :Tengu Preview] Material Tengu Wings.png, shader HDRP/AiToon, queue 2450
+[Info   :Tengu Preview] Material Tengu Hair.png, shader HDRP/AiToon, queue 2450
+[Info   :Tengu Preview] Material Tengu Outfit.png, shader HDRP/AiToon, queue 2450
+[Info   :Tengu Preview] Material Tengu Face.png, shader HDRP/AiToon, queue 2450
+[Info   :Tengu Preview] Material Tengu Iris, shader HDRP/Unlit, queue 2950
+[Info   :Tengu Preview] Eyes estimated (0.00, 1.41, 0.07) from 336 triangles.
+[Info   :Tengu Preview] Front 30581 vertices, bounds (-0.72, 0.01, -0.56) to (0.72, 1.61, 0.17).
+[Info   :Tengu Preview] Saved Front
+[Info   :Tengu Preview] Back 30581 vertices, bounds (-0.72, 0.01, -0.56) to (0.72, 1.61, 0.17).
+[Info   :Tengu Preview] Saved Back
+[Info   :Tengu Preview] Portrait 30581 vertices, bounds (-0.72, 0.01, -0.56) to (0.72, 1.61, 0.17).
+[Info   :Tengu Preview] Saved Portrait
+[Info   :Tengu Preview] Face 30581 vertices, bounds (-0.72, 0.01, -0.56) to (0.72, 1.61, 0.17).
+[Info   :Tengu Preview] Saved Face
+[Info   :Tengu Preview] Blink 30581 vertices, bounds (-0.72, 0.01, -0.56) to (0.72, 1.61, 0.17).
+[Info   :Tengu Preview] Saved Blink
+[Info   :Tengu Preview] ThreeQuarter 30581 vertices, bounds (-0.72, 0.01, -0.56) to (0.72, 1.61, 0.17).
+[Info   :Tengu Preview] Saved ThreeQuarter
+[Info   :Tengu Preview] Native SwordRunForward frame 20 at 60 fps, simulated 5 m/s, pelvis (0.00, 0.86, 0.13)
+[Info   :Tengu Preview] Run 30581 vertices, bounds (-0.83, 0.09, -0.72) to (0.58, 1.47, 0.58).
+[Info   :Tengu Preview] Saved Run
+[Info   :Tengu Preview] Native Rush frame 17 at 60 fps, simulated 8 m/s, pelvis (-0.02, 0.82, 0.00)
+[Info   :Tengu Preview] Rush 30581 vertices, bounds (-0.83, 0.03, -0.91) to (0.59, 1.29, 0.63).
+[Info   :Tengu Preview] Saved Rush
+[Info   :Tengu Preview] Native SwordRollForward frame 34 at 60 fps, simulated 0 m/s, pelvis (-0.06, 0.26, 2.93)
+[Info   :Tengu Preview] Roll 30581 vertices, bounds (-1.14, -0.41, 2.15) to (0.39, 0.73, 4.00).
+[Info   :Tengu Preview] Saved Roll
+[Info   :Shizuna Skin] Agnes skirt: 64 controls, 7439 linked vertices.
+[Info   :Shizuna Skin] Agnes hair ends: 1337 vertices.
+[Info   :Shizuna Skin] Shader HDRP/AiToon passes=6
+[Info   :Shizuna Skin] Fitted 33793 vertices, 128 joints, 6 materials. Blink=True.
+[Info   :Tengu Preview] Agnes independent build/step/dispose OK.
+[Info   :Shizuna Skin] Shader HDRP/AiToon passes=6
+[Info   :Shizuna Skin] Fitted 28315 vertices, 54 joints, 5 materials. Blink=True.
+[Info   :Tengu Preview] Shizuna independent build/step/dispose OK.
+[Info   :Tengu Preview] Finished without player archive.

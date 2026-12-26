@@ -1,8 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "hy4B1pTrCqNUnMJTDI9XXiNQTIgoqWVlFsCobmpLzUwIynbIrBcDLmVT/ylX2rX/0kiWu2sr36wZzczyKps6Dw==",
+  "dgSpecHash": "VWqSvJhFcqU=",
   "success": true,
   "projectFilePath": "/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/ShizunaSkin.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "/tmp/tengu-fit/nuget/microsoft.netcore.app.ref/6.0.36/microsoft.netcore.app.ref.6.0.36.nupkg.sha512",
+    "/tmp/tengu-fit/nuget/microsoft.aspnetcore.app.ref/6.0.36/microsoft.aspnetcore.app.ref.6.0.36.nupkg.sha512"
+  ],
   "logs": []
 }

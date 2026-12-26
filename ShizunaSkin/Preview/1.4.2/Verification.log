@@ -1,0 +1,36 @@
+Shizuna Skin 1.4.2 wing-pose preview
+
+Render source
+- Captured by the game with the independent Tengu preview harness.
+- Used the native SwordRunForward, Rush, and SwordRollForward animation clips.
+- Preview harness log confirms: "Starting preview without player archive" and "Finished without player archive."
+- The game did not open a player archive during this preview.
+
+Sampled poses
+- Run: SwordRunForward, frame 20 at 60 fps, simulated forward speed 5 m/s.
+- Rush: Rush, frame 17 at 60 fps, simulated forward speed 8 m/s.
+- Roll: SwordRollForward, frame 34 at 60 fps, simulated speed 0 m/s.
+- Stop: run pose after the motion controller's smooth return toward idle.
+
+Wing behavior in this build
+- Each wing ornament is moved as one whole object, with no separate feather joints.
+- At full run amount, the lift target is about 89 degrees with a small 5-degree rearward sweep.
+- Each side also moves outward about 0.19 m and backward about 0.09 m, scaled by run amount.
+- The motion eases in and out with speed. Ground clearance and the upright-state roll restriction remain active.
+
+Files
+- Run.png, Rush.png, Roll.png, and Stop.png are 1920 x 2400 game renders.
+- The installed ShizunaSkin.dll matches the Release build SHA-256:
+  5bdecc405b17967ac0c708f6f87261774a72c505c6d14441774d76cb1995e30d
+
+Save check
+- All save-file contents and steam_autocloud.vdf matched the pre-preview SHA-256 baseline. The game refreshed the timestamp on ai-limit_sav-backupData.sav, but its bytes were unchanged.
+
+Settings correction
+- On shutdown, Unity rewrote the game's PlayerPrefs registry section. This removed several stored audio, camera, graphics, and key-binding entries.
+- Restored the game's registry section from the available 2026-12-26 00:19 CST snapshot. A later normal Steam launch still lacked BepInEx because Steam's AI Limit launch option was blank, and Unity rewrote the same registry section again.
+- Added `WINEDLLOVERRIDES=winhttp=n,b %command%` to AI Limit's Steam launch option and restored the settings snapshot again. The post-preview registry copies are preserved under /tmp/tengu-fit.
+- No game relaunch was made after the final launch-option and settings repair.
+
+Scope
+- These are sampled poses on an independent skeleton. They verify the selected run, rush, roll, and recovery poses, but do not cover every turn, attack, or gameplay camera angle.

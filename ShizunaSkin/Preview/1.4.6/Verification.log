@@ -1,0 +1,30 @@
+Shizuna Skin 1.4.6 wing-pose preview
+
+Build
+- Built with the local .NET 6.0.428 SDK.
+- Build succeeded with 0 warnings and 0 errors.
+- Installed DLL SHA-256: d6f0a312a8c86ac589b103b05a652124d72ee166febe90d2acc66a2abf2f2cb9
+
+Game-rendered samples
+- Run-5mps.png uses the native SwordRunForward animation at 5 m/s. This is below the 6 m/s opening threshold, so the wings retain their original pose.
+- Rush-8mps.png uses the native Rush animation at 8 m/s, testing the expanded high-speed pose.
+- Roll.png uses the native SwordRollForward animation.
+- Stop.png samples the wing recovery after a run pose.
+- All four images were rendered in-game on the independent Tengu preview skeleton.
+
+RearStudy.png
+- Rendered offline from the exact game-baked Rush.xyz vertex positions to inspect left/right separation from behind. Lighting and camera are from the offline renderer, while pose geometry comes from the game run.
+
+Intersection review
+- Checked baked custom-mesh triangles between Wings.png and Hair.png / Outfit.png in the four sampled poses.
+- Run at 5 m/s: 22 wing/hair triangle intersections, clustered at the wing root near the back hair.
+- Rush at 8 m/s: 305 wing/hair triangle intersections, clustered around the wing roots and rear hair.
+- Roll: 361 wing/outfit triangle intersections around the rear waist and skirt.
+- Stop recovery: 239 wing/outfit triangle intersections around the hip and skirt.
+- The 2D images make some contacts look like simple overlap, but the baked-triangle check confirms actual mesh intersections in these sampled poses. This does not measure collisions against hidden original-game body renderers or untested animation frames.
+
+Archive and local state
+- The preview log records "Starting preview without player archive" and "Finished without player archive."
+- The game refreshed ai-limit_sav-backupData.sav during startup. Its original bytes matched the unchanged ai-limit_sav-data.sav, so the backup file was restored from that unchanged primary file and its original SHA-256 was confirmed.
+- The AI Limit registry preferences were restored exactly to the pre-preview snapshot.
+- The one-shot preview DLL, marker, and raw captures were moved out of the game loading directory after rendering.
