@@ -1,0 +1,19 @@
+Shizuna Skin 1.4.10 wing-pose correction
+
+Changes
+- Corrected the 1.4.9 root pose that folded the mirrored wings inward at 140 degrees of roll and narrowed the lateral silhouette with 55 degrees of sweep.
+- High-speed pose now fans each root outward/up about 55 degrees, pitches the rearward wing plane upward about 45 degrees, and applies about 18 degrees of rear sweep.
+- Increased the five per-side feather fan angles. The existing 3.5-5.0 m/s expansion threshold and speed-transition log remain in place.
+- No weapon or green-effect assets changed.
+
+Offline checks
+- Rendered the exact updated high-speed bone pose from the converted Tengu mesh. Rear and side views are saved in this folder.
+- Blender BVH overlap check: 0 wing/hair triangle intersections and 0 wing/outfit triangle intersections in the sampled pose.
+- The game was not launched. Actual in-game appearance and motion remain unverified.
+- Game settings and save files were not modified.
+
+Build
+- Compiled with local Roslyn 5.12 from .NET SDK 11.0.101 against the game's .NET 6 and BepInEx/Unity assemblies.
+- Compilation completed with no warnings or errors.
+- Installed DLL SHA-256: d8805ba09d97dac47c56427cf0d5df2590a62558c6e044c5c7b0e9cd532f952e
+- Installed Tengu.mesh SHA-256: 77ac61c195d6cf35d3eca4dc3382df959bd05b742a737a8d60855ba027d6c92c

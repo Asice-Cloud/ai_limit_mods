@@ -10,7 +10,7 @@ using UnityEngine.InputSystem;
 namespace ShizunaSkin;
 internal enum SkinId { Agnes, Shizuna, Tengu }
 
-[BepInPlugin("local.ailimit.shizuna","Shizuna Skin","1.4.6")]
+[BepInPlugin("local.ailimit.shizuna","Shizuna Skin","1.4.10")]
 public sealed class Plugin: BasePlugin
 {
     static ManualLogSource logger;

@@ -1,0 +1,10 @@
+Shizuna Skin 1.4.9 wing-trigger verification
+
+- Current LogOutput.log confirmed that 1.4.8 attached the Tengu model and all 74 joints successfully. The user's screenshot showed the wing pose still near its folded/rest state.
+- High-speed expansion now ramps from 3.5 m/s to full at 5.0 m/s, measured from the player's planar root velocity. Walk/slow movement under 3.5 m/s remains at zero expansion.
+- A transition log records planar speed and local forward speed when the wing state crosses open/closed, for verification if the game movement differs from the estimate.
+- Existing multi-section feather rotations and wing lift/rear-sweep poses are unchanged.
+- The 1.4.8 74-joint Tengu.mesh remains installed. Its SHA-256 is 77ac61c195d6cf35d3eca4dc3382df959bd05b742a737a8d60855ba027d6c92c.
+- Compiled with local Roslyn 5.12 from .NET SDK 11.0.101 against the game's .NET 6 and BepInEx/Unity assemblies. Compilation completed with no warnings or errors.
+- Installed DLL SHA-256: e60832de7ef169f1d87dbf457f3c8e01393bcb08a4201c8d22aecc40b9dfb648
+- Did not launch the game or modify its settings or saves. In-game trigger speed and motion have not yet been confirmed after this build.

@@ -11,19 +11,29 @@ internal sealed class TenguMotion
     sealed class Side
     {
         public Transform root,mid,tip,front,back,wing,knee;
+        public Transform[] feathers;
         public float sign;
-        public readonly List<Vector3> samples=new();
+        public Vector3 wingBindPosition;
+        public readonly List<WingSample> samples=new();
+    }
+    sealed class WingSample
+    {
+        public Transform bone;
+        public Vector3 point;
     }
     readonly Side left,right;
+    readonly Dictionary<string,Transform> bones;
     readonly Transform actor,pelvis,chest,head;
     readonly Quaternion hipBind,chestBind,headBind;
-    Vector3 previous,flow,lag;
+    Vector3 previousRoot,flow,lag;
     float runAmount;
+    bool loggedOpen;
 
     public TenguMotion(Transform actor,Dictionary<string,Transform> bones,string[] names,
                        Matrix4x4[] binds,Func<string,Transform,Vector3,Transform> attach)
     {
         this.actor=actor;
+        this.bones=bones;
         pelvis=bones["Bip001 Pelvis"];chest=bones["Bip001 Spine2"];head=bones["Bip001 Head"];
         Matrix4x4 Bind(string name) => binds[Array.IndexOf(names,name)];
         Vector3 Pivot(string name) => Bind(name).inverse.MultiplyPoint3x4(Vector3.zero);
@@ -43,19 +53,37 @@ internal sealed class TenguMotion
                 joint.localRotation=hipBind;
                 return joint;
             }
+            var wing=OnHip("Wing");
+            var feathers=new Transform[5];
+            var wingPivot=Pivot("Wing"+id);
+            for(int i=0;i<feathers.Length;i++){
+                var name="Wing"+id+"_"+(i+1).ToString("00");
+                feathers[i]=attach(name,wing,Pivot(name)-wingPivot);
+                feathers[i].localRotation=Quaternion.identity;
+            }
             return new Side {root=root,mid=mid,tip=tip,front=OnHip("Front"),back=OnHip("Back"),
-                wing=OnHip("Wing"),knee=bones["Bip001 "+id+" Calf"],sign=sign};
+                wing=wing,feathers=feathers,wingBindPosition=wing.localPosition,
+                knee=bones["Bip001 "+id+" Calf"],sign=sign};
         }
         left=Make("L",-1);right=Make("R",1);
-        previous=head.position;
+        previousRoot=actor.position;
     }
 
     public void BindWings(Vector3[] p,BoneWeight[] weights,string[] names,Matrix4x4[] binds)
     {
-        int l=Array.IndexOf(names,"WingL"),r=Array.IndexOf(names,"WingR");
+        void Add(Side side,int b,float influence,int vertex){
+            if(influence<=.001f || b<0 || b>=names.Length)return;
+            var name=names[b];
+            var prefix="Wing"+(side.sign<0?"L":"R");
+            if(name!=prefix && !name.StartsWith(prefix+"_"))return;
+            side.samples.Add(new WingSample{bone=bones[name],point=binds[b].MultiplyPoint3x4(p[vertex])});
+        }
         for(int i=0;i<p.Length;i++){
-            int b=weights[i].m_BoneIndex0;
-            if(b==l || b==r)(b==l?left:right).samples.Add(binds[b].MultiplyPoint3x4(p[i]));
+            var w=weights[i];
+            Add(left,w.m_BoneIndex0,w.m_Weight0,i);Add(left,w.m_BoneIndex1,w.m_Weight1,i);
+            Add(left,w.m_BoneIndex2,w.m_Weight2,i);Add(left,w.m_BoneIndex3,w.m_Weight3,i);
+            Add(right,w.m_BoneIndex0,w.m_Weight0,i);Add(right,w.m_BoneIndex1,w.m_Weight1,i);
+            Add(right,w.m_BoneIndex2,w.m_Weight2,i);Add(right,w.m_BoneIndex3,w.m_Weight3,i);
         }
     }
 
@@ -65,20 +93,29 @@ internal sealed class TenguMotion
         return t*t*(3-2*t);
     }
 
-    // Move each floating ornament as a whole. Estimate the floor in actor
-    // space from the exact support point of that side, even during a roll.
-    static void ClearFloor(Side side,Vector3 up,float scale,float height)
+    // Original PMX feather sections, ordered 01 through 05 on each wing.
+    // Positive and negative angles spread the upper and lower tips apart.
+    static readonly float[] FeatherFan={25f,35f,-30f,-18f,4f};
+    static readonly float[] FeatherSweep={0f,4f,-4f,-2f,0f};
+
+    // Move the wing root as a whole. Estimate the floor from its posed,
+    // individually weighted feather supports, even during a roll.
+    static void ClearFloor(Side side,Transform actor,Vector3 up,float scale)
     {
         var wing=side.wing;
-        var axis=Quaternion.Inverse(wing.rotation)*up;
+        // Start at the original bind pivot every frame. Floor clearance is an
+        // absolute correction, never an increment on top of last frame's pose.
+        wing.localPosition=side.wingBindPosition;
+        var anchor=wing.position;
         float low=0;
         var samples=side.samples;
         for(int i=0;i<samples.Count;i++){
-            var p=samples[i];
-            low=Math.Min(low,p.x*axis.x+p.y*axis.y+p.z*axis.z);
+            var p=samples[i].bone.TransformPoint(samples[i].point)-anchor;
+            low=Math.Min(low,Vector3.Dot(p,up)/scale);
         }
-        float push=.014f-(height+low);
-        if(push>0)wing.position+=up*(push*scale);
+        float height=Vector3.Dot(anchor-actor.position,up)/scale;
+        float push=Math.Max(0,.014f-(height+low));
+        wing.position=anchor+up*(push*scale);
     }
 
     public void Step(float frameTime)
@@ -86,11 +123,15 @@ internal sealed class TenguMotion
         if(frameTime<=0)return;
         float dt=Math.Min(.0667f,frameTime);
         float scale=Math.Max(.01f,Math.Abs(actor.lossyScale.y));
-        var pos=head.position;
-        var speed=actor.InverseTransformDirection(pos-previous)/(scale*frameTime);
-        previous=pos;
-        if(speed.sqrMagnitude>280 || frameTime>.25f)speed=flow=lag=Vector3.zero;
-        float runGoal=Smooth((Math.Max(0,speed.z)-6f)/2f);
+        var root=actor.position;
+        var speed=actor.InverseTransformDirection(root-previousRoot)/(scale*frameTime);
+        previousRoot=root;
+        if(speed.sqrMagnitude>280 || frameTime>.25f){
+            speed=flow=lag=Vector3.zero;
+            runAmount=0;
+        }
+        float planarSpeed=new Vector2(speed.x,speed.z).magnitude;
+        float runGoal=Smooth((planarSpeed-3.5f)/1.5f);
         var goal=new Vector3(Math.Clamp(speed.z*.95f+speed.y*.4f,-3,8),0,Math.Clamp(-speed.x*1.6f,-6,6));
         flow+=(goal-flow)*(1-MathF.Exp(-13*dt));
         lag+=(flow-lag)*(1-MathF.Exp(-9*dt));
@@ -104,6 +145,11 @@ internal sealed class TenguMotion
         float upright=Smooth((height-.43f)/.30f)*Smooth((Vector3.Dot(up,hip*Vector3.up)+.08f)/.6f);
         runGoal*=upright;
         runAmount+=(runGoal-runAmount)*(1-MathF.Exp(-8f*dt));
+        bool open=runAmount>=.5f;
+        if(open!=loggedOpen){
+            Plugin.Note($"Tengu wings {(open?"open":"closed")} at {planarSpeed:0.0} m/s planar speed (local z {speed.z:0.0}).");
+            loggedOpen=open;
+        }
         // Keep the characteristic rearward arc, reducing the angle at the
         // ends when leaning forward. Let the whole chain turn over in a roll.
         float lean=Smooth((Vector3.Dot(up,spine*Vector3.back)-.12f)/.68f)*upright;
@@ -127,15 +173,22 @@ internal sealed class TenguMotion
             s.front.localRotation=hipBind*Quaternion.Euler(-raise*.86f,0,spread);
             s.back.localRotation=hipBind*Quaternion.Euler(trail*.74f,0,spread);
 
-            float lift=runAmount*(89f+2f*MathF.Sin(Time.time*8f));
-            float sweep=runAmount*(35f+2f*MathF.Sin(Time.time*6f));
-            // Sweep in actor space before lifting. Yawing after the lift pulls
-            // the mirrored wing tips toward the center at large sweep angles.
+            float wingSpread=runAmount*(55f+2f*MathF.Sin(Time.time*8f));
+            float sweep=runAmount*(18f+2f*MathF.Sin(Time.time*6f));
             var pitch=Quaternion.AngleAxis(flow.x*.45f,Vector3.right);
             var sweepRotation=Quaternion.AngleAxis(s.sign*sweep,Vector3.up);
-            var liftRotation=Quaternion.AngleAxis(s.sign*lift+flow.z*.25f,Vector3.forward);
-            s.wing.rotation=wingBase*liftRotation*sweepRotation*pitch;
-            ClearFloor(s,up,scale,height);
+            var pitchUpRotation=Quaternion.AngleAxis(45f*runAmount,Vector3.right);
+            var liftRotation=Quaternion.AngleAxis(s.sign*wingSpread+flow.z*.25f,Vector3.forward);
+            // Lift each mirror-image wing outward around its own side, pitch
+            // the rearward fan upward, then add a restrained rear sweep.
+            s.wing.rotation=wingBase*sweepRotation*pitchUpRotation*liftRotation*pitch;
+            for(int i=0;i<s.feathers.Length;i++){
+                float fan=FeatherFan[i]*runAmount*s.sign;
+                float rake=FeatherSweep[i]*runAmount*s.sign;
+                s.feathers[i].localRotation=Quaternion.AngleAxis(fan,Vector3.forward)*
+                    Quaternion.AngleAxis(rake,Vector3.up);
+            }
+            ClearFloor(s,actor,up,scale);
         }
         Pose(left,l,r);Pose(right,r,l);
     }

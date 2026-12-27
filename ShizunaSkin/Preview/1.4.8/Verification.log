@@ -1,0 +1,21 @@
+Shizuna Skin 1.4.8 local verification
+
+Scope
+- Only the Tengu skin wing rig and its high-speed pose were changed.
+- No weapon or green visual-effect assets were imported or edited.
+- The game was not launched. Game settings and save files were not modified.
+
+Mesh and motion
+- Rebuilt Tengu.mesh from the supplied PMX, retaining 30,581 vertices and 5 material groups.
+- Restored the model's 12 weighted wing sections, 6 per side, with fitted bind pivots. The mesh contains 74 joints.
+- The feather fan is driven by the existing high-speed run amount. Walk and ordinary 5 m/s run resolve to 0 expansion, while 8 m/s resolves to full expansion.
+- Offline high-speed pose uses about 140 degrees of lift and 55 degrees of rear sweep. A static bind-pose render and high-speed pose render are saved alongside this log.
+- Offline bind-pose deformation differs from the source mesh by at most 2.9e-7 units after restoring the split wing bones.
+- Blender BVH check on the offline high-speed pose reports 0 wing/hair and 0 wing/outfit triangle intersections. Live animation and in-game collision behavior remain unverified.
+
+Build
+- Compiled with the local Roslyn compiler from .NET SDK 11.0.101, referencing the game's installed .NET 6 runtime and BepInEx/Unity interop assemblies.
+- Compilation completed with no warnings or errors. The standard MSBuild route is unavailable because this machine lacks the .NET 6 targeting pack.
+- Installed DLL SHA-256: d3eea5bf786ca6a68c949f5be665f275481fd4ad0c096e8766130ba0ae171cf7
+- Installed Tengu.mesh SHA-256: 77ac61c195d6cf35d3eca4dc3382df959bd05b742a737a8d60855ba027d6c92c
+- After the first install, the game's plugin folder still had the previous 64-joint mesh. The game log reported the missing wing labels and skin creation failed. The matching 74-joint mesh is now installed beside the 1.4.8 DLL.

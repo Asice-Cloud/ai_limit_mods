@@ -1,0 +1,14 @@
+Shizuna Skin 1.4.7 offline verification
+
+Build
+- Compiled with the local Roslyn 5.12 compiler from .NET SDK 11.0.101.
+- References target the game's installed .NET 6 runtime and BepInEx/Unity interop assemblies.
+- Compilation completed with no warnings or errors.
+- Installed DLL SHA-256: 5968b8908baae526ae0e9d839529971674b49fbda76dd31d1127fd06e4f509ea
+- The standard MSBuild path is unavailable on this machine because the .NET 6 targeting pack is missing. No online download was used.
+
+Offline checks
+- Repeated the floor-clearance placement for 7,200 frames with a forced 0.214-unit correction. The wing anchor stayed stable with no accumulated offset.
+- Checked the existing speed curve at 5 m/s and 8 m/s. The expansion amount is 0.000 and 1.000 respectively.
+- Did not launch the game, so in-game pose and collision behavior remain unverified.
+- Did not modify the game's configuration or save files.

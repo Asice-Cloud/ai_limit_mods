@@ -68,6 +68,25 @@ mapping = {14:'Neck',15:'Head',52:'Head',54:'Head',107:'Spine2',
            108:'Spine2',109:'Spine2',110:'Spine2',126:'Spine2',127:'Spine2'}
 helpers = {}
 transforms = {}
+# Keep the original per-feather controls. The root bone on each side remains
+# at the existing pelvis pivot, while the five outer sections use their fitted
+# PMX pivots so they can open into a fan during high-speed movement.
+wing_bones = {
+    113:'WingR', 114:'WingR_01', 115:'WingR_02', 116:'WingR_04',
+    117:'WingR_03', 118:'WingR_05',
+    120:'WingL_01', 121:'WingL_02', 122:'WingL_03', 123:'WingL_04',
+    124:'WingL_05', 125:'WingL',
+}
+def fit_point(point):
+    p = point*scale
+    p[1] = np.interp(point[1], heights, [.005, .145, .5334, .919, 1.059, 1.2798, 1.3334, 1.3764, 1.6097])
+    p[2] += np.interp(point[1], heights, [.022,.022,.0086,.0105,-.001,-.0145,-.010,-.0117,-.0117])
+    return p
+helpers['WingR'] = fit_point(centers[113])
+helpers['WingL'] = fit_point(centers[125])
+for bone_index,name in wing_bones.items():
+    if name not in ('WingL','WingR'):
+        helpers[name] = fit_point(centers[bone_index])
 def fit_segment(a, b, width, aliases):
     u = centers[b]-centers[a]
     dst = pivot(mapping[a])
@@ -99,7 +118,6 @@ for side, leg, arm, finger, tail in [('L',72,37,77,134), ('R',68,19,92,162)]:
         helpers['Tail'+side+joint] = centers[tail+offset]*scale+head_offset
     for part in ('Front','Back'):
         helpers[part+side] = pivot(side+' Thigh')
-    helpers['Wing'+side] = pivot('Pelvis')
 
 def trunk(h):
     if h < 10.66: return between('Pelvis','Spine',(h-9.94)/.72)
@@ -107,6 +125,8 @@ def trunk(h):
     return between('Spine1','Spine2',(h-11.43)/1.01)
 
 def influences(k, xx, yy, zz):
+    if k in wing_bones:
+        return {wing_bones[k]:1.}
     if k in mapping:
         return {mapping[k]:1.}
     if k in (11,12,13) or 208 <= k < 330:
