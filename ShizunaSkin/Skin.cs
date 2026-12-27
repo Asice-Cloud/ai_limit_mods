@@ -23,7 +23,6 @@ internal sealed class Skin
     private Transform head, chest, pelvis;
     private Quaternion headBind, chestBind;
     private Vector3 waistGuide;
-    private Vector3 previousRoot;
     private Transform[] tipJoints;
     private float runAmount, dropLeft, dropRight;
     private Transform frontL, frontR, train, kneeL, kneeR, footL, footR;
@@ -31,10 +30,13 @@ internal sealed class Skin
     private Quaternion pelvisBind;
     private SkirtMotion skirt;
     private TenguMotion tengu;
+    private HelaMotion hela;
+    private HairMotion flow;
     private readonly string baseDir;
     internal SkinId Id {get;}
     private bool IsAgnes=>Id==SkinId.Agnes;
     private bool IsTengu=>Id==SkinId.Tengu;
+    private bool IsHela=>Id==SkinId.Hela;
     private string Name=>Id.ToString();
     public Skin(string dir,SkinId id) { baseDir=dir;Id=id; }
     public void Dispose()
@@ -60,8 +62,9 @@ internal sealed class Skin
     {
         if(Path.GetFileName(file)!=file || !file.EndsWith(".png"))throw new InvalidDataException(file);
         bool halo=IsAgnes && file=="Halo.png";
-        bool iris=file=="5.png"||file=="chr5001_c49_eyes_a.png"||(IsTengu && file=="Iris.png");
-        bool portrait=iris||file=="chr5001_00.png"||file=="4.png"||(IsTengu && file=="Face.png");
+        bool iris=file=="5.png"||file=="chr5001_c49_eyes_a.png"||((IsTengu||IsHela) && file=="Iris.png")
+                  ||(IsHela && file=="IrisLight.png");
+        bool portrait=iris||file=="chr5001_00.png"||file=="4.png"||((IsTengu||IsHela) && file=="Face.png");
         var tex=cloth;
         if(!halo){
             tex=Own(new Texture2D(2,2,TextureFormat.RGBA32,true));
@@ -81,11 +84,12 @@ internal sealed class Skin
             if(eye){
                 var m=Own(new Material(eye));
                 if(m.FindPass("DepthForwardOnly")>=0 && m.FindPass("ForwardOnly")>=0){
-                    m.name=Name+" Iris";
+                    m.name=Name+(file=="IrisLight.png"?" Iris highlight":" Iris");
                     m.SetTexture("_UnlitColorMap",tex);
                     m.SetColor("_UnlitColor",Id switch {
                         SkinId.Agnes => new Color(.67f,.79f,.80f,1),
                         SkinId.Tengu => new Color(.80f,.80f,.80f,1),
+                        SkinId.Hela => new Color(.83f,.83f,.83f,1),
                         _ => new Color(.64f,.77f,.84f,1)
                     });
                     m.SetFloat("_CullMode",0);
@@ -94,12 +98,12 @@ internal sealed class Skin
                     m.SetFloat("_AlphaCutoffEnable",1);m.SetFloat("_AlphaCutoff",.4f);
                     m.EnableKeyword("_ALPHATEST_ON");
                     m.renderQueue=2450;
-                    if(IsAgnes || IsTengu)
+                    if(IsAgnes || IsTengu || IsHela)
                     {
                         // Draw after opaque scene lighting and reflections, before
                         // ordinary particles. Keep the original opaque cutout and
                         // test against the face, lashes, hair and world depth.
-                        m.renderQueue=2950;
+                        m.renderQueue=file=="IrisLight.png"?2951:2950;
                         m.SetFloat("_ZTestDepthEqualForOpaque",4); // LessEqual
                         m.SetFloat("_ZTestTransparent",4);
                         m.SetFloat("_SrcBlend",1);
@@ -119,7 +123,7 @@ internal sealed class Skin
         mat.renderQueue=2450;
         mat.SetOverrideTag("RenderType","Opaque");
         mat.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
-        if(IsAgnes||IsTengu||portrait||file=="1.png"){
+        if(IsAgnes||IsTengu||IsHela||portrait||file=="1.png"){
             // The narrow halo and the separate lining already define their own edges.
             mat.SetShaderPassEnabled("SRPDefaultUnlit",false);
         }else mat.EnableKeyword("N_F_O_ON");
@@ -204,7 +208,9 @@ internal sealed class Skin
             return t;
         }
         Vector3 Pivot(string key)=>binds[Array.IndexOf(labels,key)].inverse.MultiplyPoint3x4(Vector3.zero);
-        if(IsTengu){
+        if(IsHela){
+            hela=new HelaMotion(actor,bones,labels,binds,Attach);
+        }else if(IsTengu){
             tengu=new TenguMotion(actor,bones,labels,binds,Attach);
         }else{
             var a=Pivot("HairA");var b=Pivot("HairB");
@@ -239,9 +245,9 @@ internal sealed class Skin
         if(IsAgnes){
             skirt=new SkirtMotion();
             skirt.Bind(p,w,labels,ref joints,ref binds,pelvis,Attach);
-            previousRoot=actor.position;
             BindEnds(p,w,labels,Pivot("HairA"),ref joints,ref binds);
         }
+        if(IsAgnes||IsHela)flow=new HairMotion(actor,p,w,labels,ref joints,ref binds,Attach,IsHela);
         tengu?.BindWings(p,w,labels,binds);
         var mesh=Own(new Mesh());mesh.name=Name+".Body";
         mesh.vertices=p;mesh.normals=normal;mesh.uv=uv;
@@ -441,20 +447,22 @@ internal sealed class Skin
             var w=weights[i];
             int slot=Array.IndexOf(source,w.m_BoneIndex0);
             if(slot<0 || w.m_Weight0<.5f || w.m_Weight2>0 || w.m_Weight3>0)continue;
-            // Radius follows both the long central locks and the shorter,
-            // flared ones. Leave the lower layer near the coat alone.
+            // Blend the exposed layer and the free sides. Project the
+            // rest positions onto the vertical at a typical sprint lean.
+            // The lowest, central strands need all their train clearance.
             var v=p[i]-anchor;
-            float end=Fade((v.magnitude-.37f)/.33f);
-            if(end==0)continue;
-            // Project onto the up direction for a typical forward lean.
-            float raised=.365f*v.y-.93f*v.z;
-            float flex=end*Fade((raised+.082f)/.245f);
+            float outer=Fade((Math.Abs(v.x)-.245f)/.22f);
+            float high=Fade((.54f*v.y-.84f*v.z+.125f)/.285f);
+            float flex=(outer+(1-outer)*high)*Fade((1.33f-p[i].y)/.265f)
+                       *Fade((p[i].y-.765f)/.21f);
             if(flex<=0)continue;
             // Borrow no more than half a weight from the strongest joint.
-            // Its children inherit the same rest pose, so zero offset gives
-            // the original shape. A continuous blend avoids a centre seam.
+            // Both children inherit the same pivot. The low side strands
+            // skim the skirt. Keep the long centre arc continuous instead
+            // of dropping its middle and leaving an upturned end.
             int a=w.m_BoneIndex0,b=w.m_BoneIndex1,c=start+2*slot,d=c+1;
-            float wd=.5f*flex*Fade((v.x+.44f)/.88f),wc=.5f*flex-wd;
+            float skirtEdge=Fade((Math.Abs(v.x)-.11f)/.25f)*Fade((1.10f-p[i].y)/.20f);
+            float wc=.5f*flex*skirtEdge,wd=.5f*flex-wc;
             float wa=w.m_Weight0-.5f*flex,wb=w.m_Weight1;
             static void Sort(ref int i,ref int j,ref float x,ref float y){
                 if(y>x){(i,j)=(j,i);(x,y)=(y,x);}
@@ -472,36 +480,44 @@ internal sealed class Skin
         var actor=Root.transform;
         float scale=Math.Max(.01f,Math.Abs(actor.lossyScale.y));
         var root=actor.position;
-        var delta=(root-previousRoot)/scale;
-        previousRoot=root;
-        float speed=Vector3.Dot(delta,actor.forward)/dt;
-        runAmount=delta.sqrMagnitude>2.25f?0:runAmount+(Fade((speed-1.4f)/2.2f)-runAmount)*(1-MathF.Exp(-17f*dt));
-        if(runAmount<.001f && dropLeft==0 && dropRight==0)return;
+        runAmount+=(Fade((flow.Speed-1.4f)/2.2f)-runAmount)*(1-MathF.Exp(-17f*dt));
         var up=actor.up;
-        // Relax the higher side more. Follow the stride with a short lag,
-        // and release as the character stops, straightens or tucks into a roll.
+        // Average the two sides so a raised shoulder cannot rock the
+        // lengths sideways as the running lock engages or releases.
         float tilt=Vector3.Dot(up,hairA.right)*.79f;
         float rise=.705f-Vector3.Dot(up,hairC.up);
         float height=Vector3.Dot(up,pelvis.position-root)/scale;
         float active=runAmount*Fade((height-.53f)/.18f)*Fade((Vector3.Dot(up,hairA.up)-.13f)/.30f);
         float follow=1-MathF.Exp(-34f*dt);
         float Drop(float current,float angle){
-            float next=current+(.148f*active*Fade(angle/.69f)-current)*follow;
+            float target=Math.Max(flow.OuterDrop,.148f*active*Fade(angle/.69f));
+            float next=current+(target-current)*follow;
             return next<.00005f || runAmount==0 ? 0 : next;
         }
         dropLeft=Drop(dropLeft,rise-tilt);
         dropRight=Drop(dropRight,rise+tilt);
+        float baseline=.5f*(dropLeft+dropRight);
         for(int k=0;k<tipJoints.Length;k+=2){
             // World vertical only. Double the offset to undo the half weight.
             var down=tipJoints[k].parent.InverseTransformVector(up*(-2f*scale));
-            tipJoints[k].localPosition=down*dropLeft;
-            tipJoints[k+1].localPosition=down*dropRight;
+            tipJoints[k].localPosition=down*baseline;
+            tipJoints[k+1].localPosition=down*(baseline+flow.LayerDrop);
         }
+    }
+    internal void ResetHair()
+    {
+        flow?.Reset();
+        if(!IsAgnes)return;
+        lastPos=hairA.position;
+        velocity=swing=Vector3.zero;
+        runAmount=dropLeft=dropRight=0;
+        foreach(var joint in tipJoints)joint.localPosition=Vector3.zero;
     }
     public void Animate()=>StepMotion(Time.deltaTime);
     internal void StepMotion(float frameTime)
     {
-        if(tengu!=null){tengu.Step(frameTime);tengu.ShowGlow(Visual.enabled);}
+        if(hela!=null){hela.Step();flow.Step(frameTime,0);}
+        else if(tengu!=null){tengu.Step(frameTime);tengu.ShowGlow(Visual.enabled);}
         else StepLongHair(frameTime);
         if(blink && Time.time>nextBlink)
         {
@@ -512,6 +528,8 @@ internal sealed class Skin
     }
     private void StepLongHair(float frameTime)
     {
+        // Don't replace the stabilized rotation with the raw chest pose on pause.
+        if(IsAgnes && frameTime<=0)return;
         // Keep the root on the head, but stop a raised chin from driving the long
         // strands into the jacket. Work in chest space so the limit rolls with Arrisa.
         var back=chest.rotation*chestBind;
@@ -526,12 +544,14 @@ internal sealed class Skin
         if(move.sqrMagnitude>280)move=Vector3.zero;
         var goal=new Vector3(Math.Clamp(move.z*2.3f+move.y*.42f,-4,13),0,Math.Clamp(-move.x*2,-10,10));
         velocity+=((goal-swing)*95f-velocity*14f)*dt;swing+=velocity*dt;
-        var tips=new Vector3(Math.Max(-.5f,swing.x),0,swing.z);
-        hairB.localRotation=Quaternion.Euler(tips);hairC.localRotation=Quaternion.Euler(tips*.65f);
         if(IsAgnes){
+            flow.Step(frameTime,swing.z,Math.Max(-.5f,swing.x));
             Dress(Math.Min(.067f,frameTime));
             RelaxEnds(frameTime);
+        }else{
+            var tips=new Vector3(Math.Max(-.5f,swing.x),0,swing.z);
+            hairB.localRotation=Quaternion.Euler(tips);hairC.localRotation=Quaternion.Euler(tips*.65f);
+            ribbon.localRotation=headBind*Quaternion.Euler(swing*1.25f);
         }
-        else ribbon.localRotation=headBind*Quaternion.Euler(swing*1.25f);
     }
 }

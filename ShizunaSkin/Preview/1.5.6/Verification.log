@@ -1,0 +1,285 @@
+Shizuna Skin 1.5.6 / running back hair, compared with installed 1.5.5.
+Offline C# skin routines using simulated Unity transforms. No game launch.
+Both clips: 60 Hz, 459 frames per skin per version. Feet and pelvis from Preview/1.3.1/Poses.csv. IK knees.
+Simulated upper body and velocity; no captured head or chest rotations.
+Moderate = previous 1.5.5 test, chest yaw up to 13 degrees, no chest roll.
+Pronounced = test for exaggerated swing; chest yaw +/-16 run, +/-24 sprint; roll +/-8 and +/-15. These are test inputs only.
+Additional 1.5.6 stress pass only (not rendered): alternate +/-10 mm translation and opposite +/-2 deg yaw of the head AFTER the plugin step at frames 60-147 and 166-237.
+This synthetic sequence tests sensitivity to animation timing. No live trace of the final head update is available.
+Video frames 0-309 of pronounced sequence, 1536x864 @ 60, rear view, then frames 101-297 at 2/3 speed in side view. Left 1.5.5 / right 1.5.6.
+Comparison uses one complete steady stride, frames 104-147 run (3.6 m/s) and 202-237 sprint (6.3 m/s).
+Tip selection: lowest 10% by bind height of vertices weighted >0.45 to the long hair chain.
+Tip range = peak-to-peak lateral displacement of centroid in actor space. Width = mean lateral span of all selected back hair.
+Previous and updated simulations use identical body motion, on-disk meshes and textures. 1.5.6 limits upward sweep as body lean increases. Agnes uses reweighted side and upper strands, with clearance reserved for her inner locks. No skeleton or asset changes. Head anchor and actor-local alignment kept.
+
+Moderate
+Hela: positions and normals unchanged outside the hair chain. Neutral pose matches; all frames finite. 226 tips.
+  HairEnd vertex count 672. Same skeleton. Skin weights unchanged outside the hair.
+  Side sample: outer 24% by absolute X among long hair and >40 cm from the hair anchor, 410 vertices.
+  Roll (frames 310-398) maximum position difference 0.00000 mm.
+  Joints 71. Skin weights normalized, all indices in bounds, rest delta below 0.01 mm.
+  Run Δlowest tips mean height -2.06 cm (negative is lower), depth +0.96 cm.
+  Run Δouter strands mean height -1.45 cm (negative is lower), depth +0.61 cm.
+  Run peak-to-peak vertical travel of centroid of hair tips 43.51 → 45.66 mm.
+  Run peak single-frame tip centroid side step 0.000 → 0.00000 mm.
+  Run max lateral travel for any vertex below y=1.09m in bind pose 0.00000 mm, tip vertical range 45.7 mm.
+  Run tip range 0.00 -> 0.00000 cm. Width 65.97 -> 65.97 cm.
+  Sprint Δlowest tips mean height -7.49 cm (negative is lower), depth +0.49 cm.
+  Sprint Δouter strands mean height -5.61 cm (negative is lower), depth -0.20 cm.
+  Sprint peak-to-peak vertical travel of centroid of hair tips 51.34 → 54.94 mm.
+  Sprint peak single-frame tip centroid side step 0.000 → 0.00000 mm.
+  Sprint max lateral travel for any vertex below y=1.09m in bind pose 0.00000 mm, tip vertical range 54.9 mm.
+  Sprint tip range 0.00 -> 0.00000 cm. Width 65.97 -> 65.97 cm.
+  250 4.84 cm, 256 0.61 cm, 262 0.26 cm, 268 0.07 cm, 280 0.00 cm, 309 0.00 cm mean distance from rest at stated frame after stop.
+Agnes: positions and normals unchanged outside the hair chain. Neutral pose matches; all frames finite. 261 tips.
+  HairEnd vertex count 407. Same skeleton. Skin weights unchanged outside the hair.
+  Side sample: outer 24% by absolute X among long hair and >40 cm from the hair anchor, 592 vertices.
+  Roll (frames 310-398) maximum position difference 0.00056 mm.
+  Joints 128. Skin weights normalized, all indices in bounds, rest delta below 0.01 mm.
+  Run Δlowest tips mean height -0.19 cm (negative is lower), depth +0.03 cm.
+  Run Δouter strands mean height -2.56 cm (negative is lower), depth -0.00 cm.
+  Run peak-to-peak vertical travel of centroid of hair tips 41.76 → 42.24 mm.
+  Run peak single-frame tip centroid side step 0.000 → 0.00000 mm.
+  Run max lateral travel for any vertex below y=1.09m in bind pose 0.00000 mm, tip vertical range 42.2 mm.
+  Run tip range 0.00 -> 0.00000 cm. Width 96.95 -> 96.95 cm.
+  Sprint Δlowest tips mean height -0.29 cm (negative is lower), depth +0.01 cm.
+  Sprint Δouter strands mean height -7.11 cm (negative is lower), depth -0.00 cm.
+  Sprint peak-to-peak vertical travel of centroid of hair tips 48.43 → 49.61 mm.
+  Sprint peak single-frame tip centroid side step 0.000 → 0.00000 mm.
+  Sprint max lateral travel for any vertex below y=1.09m in bind pose 0.00000 mm, tip vertical range 49.6 mm.
+  Sprint tip range 0.00 -> 0.00000 cm. Width 96.95 -> 96.95 cm.
+  250 6.95 cm, 256 1.12 cm, 262 0.64 cm, 268 0.44 cm, 280 0.02 cm, 309 0.00 cm mean distance from rest at stated frame after stop.
+
+Pronounced
+Hela: positions and normals unchanged outside the hair chain. Neutral pose matches; all frames finite. 226 tips.
+  HairEnd vertex count 672. Same skeleton. Skin weights unchanged outside the hair.
+  Side sample: outer 24% by absolute X among long hair and >40 cm from the hair anchor, 410 vertices.
+  Extra head rotation/translation after step, maximum distal vertex component drift 0.00000 mm.
+  Roll (frames 310-398) maximum position difference 0.00000 mm.
+  Joints 71. Skin weights normalized, all indices in bounds, rest delta below 0.01 mm.
+  Run Δlowest tips mean height -2.06 cm (negative is lower), depth +0.96 cm.
+  Run Δouter strands mean height -1.45 cm (negative is lower), depth +0.61 cm.
+  Run peak-to-peak vertical travel of centroid of hair tips 74.61 → 68.08 mm.
+  Run peak single-frame tip centroid side step 0.000 → 0.00000 mm.
+  Run max lateral travel for any vertex below y=1.09m in bind pose 0.00000 mm, tip vertical range 68.1 mm.
+  Run tip range 0.00 -> 0.00000 cm. Width 65.97 -> 65.97 cm.
+  Sprint Δlowest tips mean height -7.70 cm (negative is lower), depth +0.41 cm.
+  Sprint Δouter strands mean height -5.76 cm (negative is lower), depth -0.27 cm.
+  Sprint peak-to-peak vertical travel of centroid of hair tips 95.13 → 83.60 mm.
+  Sprint peak single-frame tip centroid side step 0.000 → 0.00000 mm.
+  Sprint max lateral travel for any vertex below y=1.09m in bind pose 0.00000 mm, tip vertical range 83.6 mm.
+  Sprint tip range 0.00 -> 0.00000 cm. Width 65.97 -> 65.97 cm.
+  250 4.81 cm, 256 0.59 cm, 262 0.27 cm, 268 0.07 cm, 280 0.00 cm, 309 0.00 cm mean distance from rest at stated frame after stop.
+Agnes: positions and normals unchanged outside the hair chain. Neutral pose matches; all frames finite. 261 tips.
+  HairEnd vertex count 407. Same skeleton. Skin weights unchanged outside the hair.
+  Side sample: outer 24% by absolute X among long hair and >40 cm from the hair anchor, 592 vertices.
+  Extra head rotation/translation after step, maximum distal vertex component drift 0.00000 mm.
+  Roll (frames 310-398) maximum position difference 0.00048 mm.
+  Joints 128. Skin weights normalized, all indices in bounds, rest delta below 0.01 mm.
+  Run Δlowest tips mean height -0.19 cm (negative is lower), depth +0.03 cm.
+  Run Δouter strands mean height -2.58 cm (negative is lower), depth -0.00 cm.
+  Run peak-to-peak vertical travel of centroid of hair tips 69.27 → 69.60 mm.
+  Run peak single-frame tip centroid side step 0.000 → 0.00000 mm.
+  Run max lateral travel for any vertex below y=1.09m in bind pose 0.00000 mm, tip vertical range 69.6 mm.
+  Run tip range 0.00 -> 0.00000 cm. Width 96.95 -> 96.95 cm.
+  Sprint Δlowest tips mean height -0.30 cm (negative is lower), depth +0.01 cm.
+  Sprint Δouter strands mean height -7.11 cm (negative is lower), depth -0.00 cm.
+  Sprint peak-to-peak vertical travel of centroid of hair tips 72.23 → 73.84 mm.
+  Sprint peak single-frame tip centroid side step 0.000 → 0.00000 mm.
+  Sprint max lateral travel for any vertex below y=1.09m in bind pose 0.00000 mm, tip vertical range 73.8 mm.
+  Sprint tip range 0.00 -> 0.00000 cm. Width 96.95 -> 96.95 cm.
+  250 6.81 cm, 256 1.11 cm, 262 0.67 cm, 268 0.44 cm, 280 0.03 cm, 309 0.00 cm mean distance from rest at stated frame after stop.
+
+gentle.log: non-degenerate hair triangle normals opposing baseline. Hela then Agnes.
+run reversed count / area % 0 0.0 angle percentiles [5.2 4.5 3.5 1.9] area ratio [1.   1.   1.   1.06 1.07]
+rush reversed count / area % 0 0.0 angle percentiles [15.4 14.1 10.7  6.8] area ratio [1.   1.   1.   1.22 1.24]
+run reversed count / area % 0 0.0 angle percentiles [11.8  9.7  5.5  1.4] area ratio [0.84 0.86 1.   1.11 1.13]
+rush reversed count / area % 0 0.0 angle percentiles [35.6 30.3 20.   3.8] area ratio [0.59 0.69 1.   1.32 1.37]
+
+geometry.log: non-degenerate hair triangle normals opposing baseline. Hela then Agnes.
+run reversed count / area % 0 0.0 angle percentiles [5.4 4.7 3.6 1.9] area ratio [1.   1.   1.   1.06 1.07]
+rush reversed count / area % 0 0.0 angle percentiles [15.6 14.4 11.   7. ] area ratio [1.   1.   1.   1.22 1.24]
+run reversed count / area % 0 0.0 angle percentiles [12.3 10.   5.6  1.5] area ratio [0.83 0.86 1.   1.12 1.13]
+rush reversed count / area % 0 0.0 angle percentiles [35.7 30.6 20.   3.8] area ratio [0.59 0.7  1.   1.33 1.38]
+
+Head, face, fringe, body, skirt and other non-hair influences unaffected. On Hela, the existing short tabs and butterfly share a rear hair influence and follow the correction.
+Residual overlaps in simulation include the arms, back and train on Agnes, and occasional shoulder and waist accessory contacts on Hela.
+Repeated mounting vs. reset. Tests at frames 0, 80, 190, 246, 341 and 398.
+Hela reset at frame 0 vs. fresh mount, max vector difference 0
+Hela reset at frame 80 vs. fresh mount, max vector difference 0
+Hela reset at frame 190 vs. fresh mount, max vector difference 0
+Hela reset at frame 246 vs. fresh mount, max vector difference 0
+Hela reset at frame 341 vs. fresh mount, max vector difference 0
+Hela reset at frame 398 vs. fresh mount, max vector difference 0
+Agnes reset at frame 0 vs. fresh mount, max vector difference 0
+Agnes reset at frame 80 vs. fresh mount, max vector difference 0
+Agnes reset at frame 190 vs. fresh mount, max vector difference 0
+Agnes reset at frame 246 vs. fresh mount, max vector difference 0
+Agnes reset at frame 341 vs. fresh mount, max vector difference 0
+Agnes reset at frame 398 vs. fresh mount, max vector difference 0
+Frame rate and heading sweep on simplified test fixtures. Rotation grid includes abrupt 90 and 180 degree turns.
+Turn error compares actor-space end points to the same motion without changing heading. In the separate probe test the skull attachment moves by +/-38 mm. Speeds in m/s, sampling smooth and fixed at 50 Hz.
+ Hela 1.0 smooth lateral mm tip 246.426..259.390, mid max 124.182, edge max 260.026, root max  75.999, Y peak-to-peak  76.80.. 84.79 mm, pitch min range  5.39 deg (bend min 0.27, width 518.47..558.83 mm), heading error 0.0010 mm, settled 0.0000 reset 0.0006 mm
+ Hela 1.0 50Hz   lateral mm tip 246.571..259.346, mid max 124.184, edge max 259.890, root max  75.999, Y peak-to-peak  77.70.. 85.03 mm, pitch min range  5.43 deg (bend min 0.40, width 518.47..558.83 mm), heading error 0.0005 mm, settled 0.0000 reset 0.0006 mm
+ Hela 3.6 smooth lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  25.72.. 32.75 mm, pitch min range  5.22 deg (bend min 5.60, width 560.00..560.00 mm), heading error 0.0026 mm, settled 0.0003 reset 0.0006 mm
+ Hela 3.6 50Hz   lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  26.48.. 36.76 mm, pitch min range  5.73 deg (bend min 6.08, width 560.00..560.00 mm), heading error 0.0022 mm, settled 0.0003 reset 0.0006 mm
+ Hela 5.5 smooth lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  19.33.. 31.64 mm, pitch min range  5.43 deg (bend min 5.82, width 560.00..560.00 mm), heading error 0.0039 mm, settled 0.0003 reset 0.0006 mm
+ Hela 5.5 50Hz   lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  19.85.. 37.51 mm, pitch min range  5.71 deg (bend min 6.06, width 560.00..560.00 mm), heading error 0.0039 mm, settled 0.0003 reset 0.0006 mm
+ Hela 6.3 smooth lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  24.98.. 36.16 mm, pitch min range  4.68 deg (bend min 4.59, width 560.00..560.00 mm), heading error 0.0041 mm, settled 0.0004 reset 0.0006 mm
+ Hela 6.3 50Hz   lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  23.81.. 42.46 mm, pitch min range  4.76 deg (bend min 4.61, width 560.00..560.00 mm), heading error 0.0037 mm, settled 0.0004 reset 0.0006 mm
+Agnes 1.0 smooth lateral mm tip 334.533..339.521, mid max 122.755, edge max 339.729, root max  75.999, Y peak-to-peak  80.92.. 86.94 mm, pitch min range  5.40 deg (bend min 0.32, width 518.83..559.87 mm), heading error 0.0010 mm, settled 0.0001 reset 0.0004 mm
+Agnes 1.0 50Hz   lateral mm tip 335.274..339.414, mid max 122.718, edge max 339.564, root max  75.999, Y peak-to-peak  81.69.. 86.95 mm, pitch min range  5.43 deg (bend min 0.44, width 518.83..559.87 mm), heading error 0.0004 mm, settled 0.0000 reset 0.0004 mm
+Agnes 3.6 smooth lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  10.74.. 26.99 mm, pitch min range  6.22 deg (bend min 4.61, width 560.00..560.00 mm), heading error 0.0040 mm, settled 0.0002 reset 0.0004 mm
+Agnes 3.6 50Hz   lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  13.46.. 37.02 mm, pitch min range  6.19 deg (bend min 4.88, width 560.00..560.00 mm), heading error 0.0021 mm, settled 0.0002 reset 0.0004 mm
+Agnes 5.5 smooth lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  12.92.. 36.32 mm, pitch min range  5.50 deg (bend min 5.88, width 560.00..560.00 mm), heading error 0.0029 mm, settled 0.0001 reset 0.0004 mm
+Agnes 5.5 50Hz   lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  12.87.. 48.26 mm, pitch min range  5.77 deg (bend min 6.15, width 560.00..560.00 mm), heading error 0.0028 mm, settled 0.0001 reset 0.0004 mm
+Agnes 6.3 smooth lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  14.84.. 38.03 mm, pitch min range  6.41 deg (bend min 5.19, width 560.00..560.00 mm), heading error 0.0034 mm, settled 0.0004 reset 0.0004 mm
+Agnes 6.3 50Hz   lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  10.81.. 43.23 mm, pitch min range  6.45 deg (bend min 5.41, width 560.00..560.00 mm), heading error 0.0034 mm, settled 0.0006 reset 0.0004 mm
+
+144 synthetic stress cases. All center and side end probes moved laterally by under 0.01 mm between consecutive frames in the steady phase.
+late: alternating +/-10 mm and +/-2 degrees of head yaw applied after the hair update. lateOpposite: reverse the translation. near: +/-0.25 m/s speed modulation.
+burst: intermittent position samples at indicated frequency. pitchGate, hipGate, facingGate, rollGate: pose variation around the old blend thresholds, no actual inversion.
+Joint probes in actor space, mm. Values are worst per profile across 30, 60, 120, 144 Hz unless otherwise indicated.
+Actor, profile, speed, motionHz | center range before→after | center jump before→after | edge jump before→after | center jump @60fps before→after | min pitch excursion °
+Hela  control        3.60  0 |   0.003→  0.003 |   0.002→  0.002 |   0.002→  0.002 |   0.002→  0.002 |  6.00
+Hela  control        6.30  0 |   0.004→  0.005 |   0.004→  0.004 |   0.004→  0.004 |   0.003→  0.003 |  5.15
+Hela  late           3.60  0 |   0.003→  0.003 |   0.002→  0.002 |   0.002→  0.002 |   0.002→  0.002 |  6.00
+Hela  late           6.30  0 |   0.004→  0.005 |   0.004→  0.004 |   0.004→  0.004 |   0.003→  0.003 |  5.15
+Hela  lateOpposite   6.30  0 |   0.004→  0.005 |   0.004→  0.004 |   0.004→  0.004 |   0.003→  0.003 |  5.15
+Hela  lateYawOnly    6.30  0 |   0.004→  0.005 |   0.004→  0.004 |   0.004→  0.004 |   0.003→  0.003 |  5.15
+Hela  lateMoveOnly   6.30  0 |   0.004→  0.005 |   0.004→  0.004 |   0.004→  0.004 |   0.003→  0.003 |  5.15
+Hela  near           2.10  0 |   0.001→  0.002 |   0.001→  0.002 |   0.001→  0.001 |   0.001→  0.001 |  4.85
+Hela  near           2.45 50 |   0.002→  0.002 |   0.001→  0.001 |   0.001→  0.001 |   0.001→  0.001 |  5.45
+Hela  near           2.65 25 |   0.002→  0.002 |   0.001→  0.001 |   0.001→  0.001 |   0.001→  0.001 |  6.09
+Hela  burst          3.60 20 |   0.003→  0.002 |   0.002→  0.002 |   0.002→  0.002 |   0.001→  0.002 |  6.09
+Hela  burst          3.60 30 |   0.003→  0.003 |   0.002→  0.002 |   0.002→  0.002 |   0.002→  0.002 |  5.98
+Hela  burst          3.60 50 |   0.004→  0.003 |   0.003→  0.002 |   0.002→  0.002 |   0.002→  0.002 |  6.05
+Hela  burst          6.30 20 |   0.005→  0.005 |   0.003→  0.004 |   0.004→  0.003 |   0.003→  0.003 |  5.16
+Hela  pitchGate      6.30  0 |   0.005→  0.004 |   0.004→  0.003 |   0.004→  0.004 |   0.003→  0.002 |  5.85
+Hela  hipGate        6.30  0 |   0.004→  0.005 |   0.004→  0.004 |   0.004→  0.004 |   0.003→  0.003 |  5.15
+Hela  facingGate     6.30  0 |   0.004→  0.005 |   0.004→  0.004 |   0.004→  0.004 |   0.003→  0.003 |  5.15
+Hela  rollGate       6.30  0 |   0.005→  0.006 |   0.003→  0.004 |   0.003→  0.004 |   0.003→  0.003 |  8.73
+Agnes control        3.60  0 |   0.002→  0.002 |   0.002→  0.002 |   0.002→  0.002 |   0.002→  0.002 |  6.39
+Agnes control        6.30  0 |   0.004→  0.004 |   0.003→  0.003 |   0.004→  0.004 |   0.003→  0.003 |  6.69
+Agnes late           3.60  0 |   0.002→  0.002 |   0.002→  0.002 |   0.002→  0.002 |   0.002→  0.002 |  6.39
+Agnes late           6.30  0 |   0.004→  0.004 |   0.003→  0.003 |   0.004→  0.004 |   0.003→  0.003 |  6.69
+Agnes lateOpposite   6.30  0 |   0.004→  0.004 |   0.003→  0.003 |   0.004→  0.004 |   0.003→  0.003 |  6.69
+Agnes lateYawOnly    6.30  0 |   0.004→  0.004 |   0.003→  0.003 |   0.004→  0.004 |   0.003→  0.003 |  6.69
+Agnes lateMoveOnly   6.30  0 |   0.004→  0.004 |   0.003→  0.003 |   0.004→  0.004 |   0.003→  0.003 |  6.69
+Agnes near           2.10  0 |   0.002→  0.002 |   0.001→  0.001 |   0.001→  0.001 |   0.001→  0.001 |  4.71
+Agnes near           2.45 50 |   0.002→  0.002 |   0.001→  0.001 |   0.001→  0.001 |   0.001→  0.001 |  5.28
+Agnes near           2.65 25 |   0.002→  0.002 |   0.002→  0.002 |   0.001→  0.001 |   0.001→  0.001 |  5.99
+Agnes burst          3.60 20 |   0.002→  0.002 |   0.002→  0.002 |   0.002→  0.002 |   0.002→  0.002 |  5.98
+Agnes burst          3.60 30 |   0.003→  0.003 |   0.002→  0.002 |   0.002→  0.002 |   0.001→  0.001 |  6.27
+Agnes burst          3.60 50 |   0.002→  0.002 |   0.002→  0.002 |   0.002→  0.002 |   0.001→  0.001 |  6.23
+Agnes burst          6.30 20 |   0.005→  0.005 |   0.004→  0.004 |   0.004→  0.004 |   0.003→  0.003 |  6.75
+Agnes pitchGate      6.30  0 |   0.004→  0.004 |   0.003→  0.004 |   0.003→  0.005 |   0.002→  0.003 |  6.02
+Agnes hipGate        6.30  0 |   0.004→  0.004 |   0.003→  0.003 |   0.004→  0.004 |   0.003→  0.003 |  6.69
+Agnes facingGate     6.30  0 |   0.004→  0.004 |   0.003→  0.003 |   0.004→  0.004 |   0.003→  0.003 |  6.69
+Agnes rollGate       6.30  0 |   0.005→  0.004 |   0.004→  0.004 |   0.004→  0.004 |   0.003→  0.004 |  6.04
+
+Additional forward-lean stress profiles. Input angles refer to the incoming hair mount pose.
+mm, Y wrt hair mount. Positive Y = above anchor. Positive rear = trails behind. Static target pitch plus ±3° stride and yaw, roll, moving head mount. Real back hair vertices below 1.09m at rest; bottom layer below Hela .925m/Agnes .915m. Rims include |x|>.22/.30m.
+Name, speed, pitch | guide, mid, tip, tail pivots mean Y | bottom layer mean Y / max Y / mean rear | outer edge max / entire lower max | tail pitch mean [deg] | end motion Y-range | X-range
+Hela, 3.6, 35 | 9→9, -124→-138, -170→-205, -240→-278 | -263→-302 / -174→-219 / 460→451 | -138→-162 / -66→-94 | 29→23 | 53→49 | 0.0023→0.0023
+Hela, 3.6, 45 | 9→9, -87→-107, -109→-158, -177→-230 | -199→-254 / -111→-172 / 490→484 | -90→-124 / -16→-53 | 32→24 | 49→46 | 0.0029→0.0030
+Hela, 3.6, 55 | 9→9, -47→-75, -39→-106, -99→-174 | -121→-197 / -34→-116 / 517→519 | -36→-83 / 44→-10 | 40→29 | 38→39 | 0.0021→0.0027
+Hela, 3.6, 65 | 9→9, -5→-52, 10→-98, -41→-164 | -61→-187 / 24→-107 / 535→534 | 5→-68 / 86→3 | 49→32 | 32→39 | 0.0020→0.0025
+Hela, 3.6, 75 | 9→9, 37→-30, 84→-69, 44→-134 | 27→-156 / 116→-74 / 540→544 | 68→-43 / 158→29 | 58→34 | 37→36 | 0.0020→0.0022
+Hela, 6.3, 35 | 9→9, -123→-140, -148→-193, -215→-265 | -237→-288 / -143→-201 / 472→463 | -124→-156 / -50→-85 | 33→26 | 59→55 | 0.0047→0.0035
+Hela, 6.3, 45 | 9→9, -85→-108, -92→-149, -158→-221 | -181→-244 / -87→-158 / 495→490 | -78→-118 / -1→-46 | 33→24 | 57→53 | 0.0039→0.0046
+Hela, 6.3, 55 | 9→9, -45→-76, -34→-107, -93→-176 | -114→-199 / -28→-118 / 518→521 | -33→-84 / 48→-12 | 40→29 | 37→38 | 0.0040→0.0040
+Hela, 6.3, 65 | 9→9, -3→-53, 12→-102, -38→-169 | -58→-192 / 29→-109 / 536→532 | 8→-69 / 90→1 | 50→31 | 38→45 | 0.0038→0.0044
+Hela, 6.3, 75 | 9→9, 39→-29, 86→-70, 48→-134 | 30→-157 / 121→-70 / 540→544 | 72→-42 / 162→30 | 59→34 | 42→44 | 0.0040→0.0046
+Hela, 8, 35 | 9→9, -123→-140, -148→-193, -215→-265 | -237→-288 / -143→-201 / 472→463 | -124→-156 / -50→-85 | 33→26 | 59→55 | 0.0065→0.0057
+Hela, 8, 45 | 9→9, -85→-108, -92→-149, -158→-221 | -181→-244 / -87→-158 / 495→490 | -78→-118 / -1→-46 | 33→24 | 57→53 | 0.0056→0.0048
+Hela, 8, 55 | 9→9, -45→-76, -34→-107, -93→-176 | -114→-199 / -28→-118 / 518→521 | -33→-84 / 48→-12 | 40→29 | 37→38 | 0.0047→0.0076
+Hela, 8, 65 | 9→9, -3→-53, 12→-102, -38→-169 | -58→-192 / 29→-109 / 536→532 | 8→-69 / 90→1 | 50→31 | 38→45 | 0.0054→0.0050
+Hela, 8, 75 | 9→9, 39→-29, 86→-70, 48→-134 | 30→-157 / 121→-70 / 540→544 | 72→-42 / 162→30 | 59→34 | 42→44 | 0.0048→0.0045
+Hela old: deep-profile X-range 0.0067 mm; transition last deviation >2mm by 0.293s, peak Y jump during planted 8 m/s stage at 60fps 6.3 mm
+Hela new: deep-profile X-range 0.0078 mm; transition last deviation >2mm by 0.293s, peak Y jump during planted 8 m/s stage at 60fps 6.4 mm
+Agnes, 3.6, 35 | 9→9, -38→-38, -94→-94, -162→-162 | -185→-192 / -23→-62 / 580→580 | 33→-64 / 46→-20 | 31→31 | 64→64 | 0.0026→0.0026
+Agnes, 3.6, 45 | 9→9, 0→-1, -16→-18, -74→-76 | -95→-105 / 68→29 / 600→600 | 101→-6 / 126→49 | 36→36 | 64→72 | 0.0023→0.0023
+Agnes, 3.6, 55 | 9→9, 32→9, 32→-32, -10→-92 | -33→-121 / 115→17 / 608→619 | 126→-12 / 164→38 | 44→34 | 46→80 | 0.0027→0.0025
+Agnes, 3.6, 65 | 9→9, 60→13, 64→-66, 43→-127 | 22→-157 / 172→-26 / 607→614 | 149→-46 / 198→-0 | 53→33 | 49→72 | 0.0029→0.0023
+Agnes, 3.6, 75 | 9→9, 93→24, 136→-60, 135→-123 | 124→-152 / 287→-22 / 596→611 | 228→-42 / 291→4 | 63→32 | 52→68 | 0.0032→0.0022
+Agnes, 6.3, 35 | 9→9, -29→-29, -60→-60, -116→-116 | -138→-144 / 27→-10 / 597→597 | 59→-46 / 83→7 | 37→37 | 66→66 | 0.0040→0.0040
+Agnes, 6.3, 45 | 9→9, 7→6, 7→5, -39→-41 | -62→-68 / 91→63 / 609→609 | 108→8 / 142→68 | 42→41 | 50→59 | 0.0035→0.0036
+Agnes, 6.3, 55 | 9→9, 35→12, 35→-29, 6→-77 | -22→-105 / 117→38 / 613→627 | 113→-9 / 164→43 | 49→40 | 50→83 | 0.0048→0.0044
+Agnes, 6.3, 65 | 9→9, 63→16, 67→-63, 57→-114 | 36→-142 / 186→-10 / 610→622 | 148→-43 / 202→3 | 58→38 | 48→70 | 0.0035→0.0039
+Agnes, 6.3, 75 | 9→9, 96→27, 139→-57, 149→-110 | 139→-139 / 301→-8 / 595→617 | 232→-37 / 301→9 | 67→37 | 50→62 | 0.0048→0.0038
+Agnes, 8, 35 | 9→9, -29→-29, -60→-60, -116→-116 | -138→-144 / 27→-10 / 597→597 | 59→-46 / 83→7 | 37→37 | 66→66 | 0.0058→0.0058
+Agnes, 8, 45 | 9→9, 7→6, 7→5, -39→-41 | -62→-68 / 91→63 / 609→609 | 108→8 / 142→68 | 42→41 | 50→59 | 0.0048→0.0048
+Agnes, 8, 55 | 9→9, 35→12, 35→-29, 6→-77 | -22→-105 / 117→38 / 613→627 | 113→-9 / 164→43 | 49→40 | 50→83 | 0.0059→0.0056
+Agnes, 8, 65 | 9→9, 63→16, 67→-63, 57→-114 | 36→-142 / 186→-10 / 610→622 | 148→-43 / 202→3 | 58→38 | 48→70 | 0.0056→0.0062
+Agnes, 8, 75 | 9→9, 96→27, 139→-57, 149→-110 | 139→-139 / 301→-8 / 595→617 | 232→-37 / 301→9 | 67→37 | 50→62 | 0.0065→0.0069
+Agnes old: deep-profile X-range 0.0065 mm; transition last deviation >2mm by 0.279s, peak Y jump during planted 8 m/s stage at 60fps 7.8 mm
+Agnes new: deep-profile X-range 0.0076 mm; transition last deviation >2mm by 0.279s, peak Y jump during planted 8 m/s stage at 60fps 10.3 mm
+
+Independent joint probe at the base of the final bend. Constant height and no input sway.
+Simulated 0.4s acceleration and 0.1s braking, 1.9s of rest. This uses a fixed lever from HairC or HelaHairTip, not a skinned vertex.
+1.5.5 baseline
+30,60,120,144 fps, worst lateral range & jump on tip, edges; max heading discrepancy (mm)
+Hela: 0.0056 / 0.0042, heading 0.0040
+Agnes: 0.0051 / 0.0040, heading 0.0046
+Static upright, 60 fps. Back: cruise / 0 / 100 / 200 / 300ms after braking (mm), half-rise mid/tip pitch (s), 2mm settle and rebound range (all fps)
+Hela  3.6: 139.8 / 118.8 / 61.2 / 11.6 / -2.1, rise 0.350/0.450, settle 0.367–0.372s, rebound 2.431–2.652mm
+Hela  6.3: 175.8 / 162.6 / 88.3 / 28.0 / 0.1, rise 0.283/0.400, settle 0.408–0.433s, rebound 2.810–3.204mm
+Agnes 3.6: 179.1 / 149.3 / 62.0 / 4.1 / -8.9, rise 0.367/0.467, settle 0.400–0.400s, rebound 10.417–10.559mm
+Agnes 6.3: 231.5 / 209.4 / 97.9 / 19.6 / -11.8, rise 0.300/0.383, settle 0.425–0.433s, rebound 11.323–12.002mm
+Max residual at 1.9s 0.0006mm
+Current project
+30,60,120,144 fps, worst lateral range & jump on tip, edges; max heading discrepancy (mm)
+Hela: 0.0059 / 0.0044, heading 0.0045
+Agnes: 0.0050 / 0.0047, heading 0.0046
+Static upright, 60 fps. Back: cruise / 0 / 100 / 200 / 300ms after braking (mm), half-rise mid/tip pitch (s), 2mm settle and rebound range (all fps)
+Hela  3.6: 129.1 / 110.1 / 57.2 / 11.4 / -2.1, rise 0.333/0.467, settle 0.367–0.372s, rebound 2.431–2.652mm
+Hela  6.3: 165.9 / 152.3 / 81.2 / 26.9 / 0.1, rise 0.283/0.400, settle 0.408–0.433s, rebound 2.810–3.204mm
+Agnes 3.6: 179.1 / 149.3 / 62.0 / 4.1 / -8.9, rise 0.367/0.467, settle 0.400–0.400s, rebound 10.417–10.559mm
+Agnes 6.3: 231.5 / 209.4 / 97.9 / 19.6 / -11.8, rise 0.300/0.383, settle 0.425–0.433s, rebound 11.323–12.002mm
+Max residual at 1.9s 0.0006mm
+
+Intersection estimates for moving hair vs other materials (summed triangle intersection lengths, not penetration depths).
+Parts grouped by primary influence. Includes pre-existing overlaps, simulated upper body and limitations of the offline rolling pose.
+HelaBow    stand    avg cm:   15.64 ->   15.64; max cm   15.64 ->   15.64, max+   0.00 fr   0
+HelaBow    accel    avg cm:    8.69 ->    8.76; max cm   15.85 ->   15.85, max+   0.89 fr  54
+HelaBow    run      avg cm:    0.02 ->    0.09; max cm    0.73 ->    1.89, max+   1.89 fr 123
+HelaBow    accel2   avg cm:    0.00 ->    0.18; max cm    0.00 ->    1.10, max+   1.10 fr 160
+HelaBow    rush     avg cm:    0.05 ->    0.66; max cm    1.90 ->    5.97, max+   5.97 fr 215
+HelaBow    stop     avg cm:    0.00 ->    0.53; max cm    0.00 ->    2.71, max+   2.71 fr 243
+HelaBow    settle   avg cm:   14.86 ->   15.01; max cm   16.97 ->   16.97, max+   3.12 fr 251
+HelaBow    roll     avg cm:    3.85 ->    3.85; max cm   92.82 ->   92.82, max+   0.00 fr 310
+HelaBow    final    avg cm:   15.64 ->   15.64; max cm   15.64 ->   15.64, max+   0.00 fr 399
+HelaHair   roll     avg cm:    0.09 ->    0.09; max cm    6.99 ->    6.99, max+   0.00 fr 310
+arms       accel    avg cm:    0.37 ->    0.37; max cm    3.34 ->    3.29, max+   0.00 fr  30
+arms       run      avg cm:    0.74 ->    0.72; max cm    4.51 ->    4.41, max+   0.00 fr  61
+arms       accel2   avg cm:    0.01 ->    0.01; max cm    0.21 ->    0.17, max+   0.00 fr 149
+arms       rush     avg cm:    0.01 ->    0.01; max cm    0.53 ->    0.53, max+   0.00 fr 166
+arms       roll     avg cm:   11.92 ->   11.92; max cm  304.09 ->  304.09, max+   0.00 fr 310
+skirt      roll     avg cm:    0.53 ->    0.53; max cm   40.70 ->   40.70, max+   0.00 fr 310
+torso      rush     avg cm:    0.50 ->    0.50; max cm    4.22 ->    4.22, max+   0.00 fr 191
+torso      roll     avg cm:   39.04 ->   39.04; max cm  775.22 ->  775.22, max+   0.00 fr 310
+roll ground min -0.045452595 -0.045452595
+arms       accel    avg cm:    1.62 ->    1.62; max cm   13.95 ->   13.96, max+   0.08 fr  57
+arms       run      avg cm:    3.00 ->    3.00; max cm   14.53 ->   14.58, max+   0.12 fr  81
+skirt      accel    avg cm:   15.47 ->   15.51; max cm   51.53 ->   51.55, max+   0.40 fr  54
+skirt      run      avg cm:    0.39 ->    0.39; max cm    4.54 ->    4.58, max+   0.05 fr 140
+skirt      accel2   avg cm:    3.06 ->    3.05; max cm   27.80 ->   28.12, max+   0.32 fr 165
+skirt      rush     avg cm:    4.69 ->    4.82; max cm   48.29 ->   54.03, max+   5.73 fr 202
+skirt      stop     avg cm:    4.36 ->    4.64; max cm   43.90 ->   47.10, max+   3.21 fr 238
+torso      accel    avg cm:    0.24 ->    0.24; max cm    0.96 ->    0.96, max+   0.02 fr  51
+torso      accel2   avg cm:    2.27 ->    2.28; max cm   11.65 ->   11.72, max+   0.12 fr 162
+torso      rush     avg cm:    4.44 ->    4.44; max cm   20.23 ->   20.18, max+   0.16 fr 232
+torso      stop     avg cm:    0.19 ->    0.19; max cm    2.24 ->    2.25, max+   0.01 fr 238
+roll ground min -0.31559366 -0.31559366
+
+SHA-256
+649a9901905755536d54e857a7666fad71492711704b93edeb7f3e4f55ff4550  HairMotion.cs
+5278a003037343f99f68416b3ee54424a53d890d5b10c46f6853e2d4164edf00  HelaMotion.cs
+c996513be7120949fd34005fcf6d28f96961214acf98de158819120095b4947f  Plugin.cs
+bbc64fdf1dfc4b278c88e6fd1b343cd07069c6d80502feb1e9c11fe032cb27f1  Skin.cs
+35b43324801bac593168ba0e3e2fa54198cf61a0d96dc8cdfbe1075605af39ee  SkirtMotion.cs
+25f8a61485af647f68df2d825acab87abf39ded8742bf8ca5d1a1596298cef1d  TenguMotion.cs
+f9cb319a37707e8c587e9dd160d1f88938fe00bab12412746c79519c47f485dc  ShizunaSkin.dll
+a6df1ceb37c6ff4b59b4f030d0060a33dd6200bf7b01bfbf096d1637a8c29f49  Hela.mp4
+d9739dca33869f74e1cc58376c6abc19abb5c683e4b940779fa1e9b000bcd1a7  Agnes.mp4

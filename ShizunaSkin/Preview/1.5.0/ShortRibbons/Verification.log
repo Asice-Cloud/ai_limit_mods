@@ -1,0 +1,13 @@
+Hela short ribbons | 29b86463dcf66e194553038d88aad0d42cd68073b95ef816f6688593d4414475
+Compared to 1.5.0: removed only the long pair, 72 triangles and 72 vertices. Retained 58 triangles for the pale short tabs.
+All other vertex data, normals, blink offsets, UVs, skin weights, triangle order, 67 bind matrices, textures and DLL unchanged.
+/tmp/hela-trim/Hela/Hela.mesh ['labels', 'binds', 'stand', 'run', 'fast', 'rush', 'base', 'roll', 'settle', 'walk', 'idle']
+2491 portrait verts. rigid error [7.39097594e-09 1.18255615e-07 7.39097596e-09]
+Source maps, UV, topology and blink verified.
+rest error 2.6822092991096724e-07
+stand 1 min cm per material [(0, 137.5), (11, 80.8), (12, 0.4), (13, 1.0), (14, 72.8), (16, 12.2), (18, 83.5), (22, 122.7)]
+idle 1 min cm per material [(0, 137.3), (11, 82.5), (12, 0.4), (13, 1.0), (14, 72.3), (16, 12.1), (18, 85.7), (22, 124.2)]
+walk 48 min cm per material [(0, 133.6), (11, 78.8), (12, 0.4), (13, 1.0), (14, 70.2), (16, 11.8), (18, 82.0), (22, 120.5)]
+run 44 min cm per material [(0, 119.9), (11, 72.7), (12, -0.1), (13, 0.6), (14, 58.5), (16, 11.0), (18, 77.1), (22, 112.8)]
+rush 36 min cm per material [(0, 106.8), (11, 79.8), (12, -0.0), (13, 0.6), (14, 60.3), (16, 10.8), (18, 85.1), (22, 109.8)]
+roll 89 min cm per material [(0, -1.2), (11, -10.3), (12, -5.5), (13, -2.3), (14, 3.2), (16, 0.2), (18, 2.3), (22, -5.2)]

@@ -1,0 +1,159 @@
+1.5.8 Hela shoulder clearance vs. restored 1.5.7.
+Offline plugin simulation with a Unity transform shim at 60 fps. No live game run.
+Input uses previous foot and pelvis samples, synthetic upper body and movement speed. Each group has 459 frames.
+test = larger chest twist, gentle = moderate twist. arms and arms2 use the same two sequences with additional arm extension. Both extended sequences keep the shoulder pivot and limb lengths; measured from vertical, peak rear upper arm pitch ~66–76 deg run, ~85–95 deg sprint.
+Frame counts use total intersection line >1 mm per frame across Hair.png triangles against triangles with mean arm, hand or finger weight >45%. This does not measure penetration depth. Not a full collision solver.
+Side video: arms frames 0–303 at normal speed, arms2 104–243 at half speed. 1.5.7 left, 1.5.8 right. PNGs show frames 144 and 233 of arms.
+Bend indicator: average absolute turn in actor Y/Z on a side lock across first two edges (vertices 4169/4150/4151). One local sample, not an index of all hair.
+
+test 1.5.7 → 1.5.8, 751 reweighted rear hair vertices, 74 joints, no inverted non-degenerate triangles relative to 1.5.7. All other vertices and normals bit-identical.
+  Neutral/roll max component change 0.000477 mm; max |ΔX| 0.000119 mm. Tip positions identical.
+  Start       frames with arm intersections   6 →   0 of 30; max intersection line 32.87 → 0.00 mm
+  Run         frames with arm intersections  26 →   0 of 88; max intersection line 44.13 → 0.00 mm
+  Run local turn 15.62 → 6.85 degrees
+  Accelerate  frames with arm intersections   1 →   0 of 18; max intersection line 1.68 → 0.00 mm
+  Sprint      frames with arm intersections   4 →   0 of 72; max intersection line 7.32 → 0.00 mm
+  Sprint local turn 24.04 → 3.41 degrees
+  Brake       frames with arm intersections   0 →   0 of 12; max intersection line 0.00 → 0.00 mm
+  All         frames with arm intersections  37 →   0 of 220; max intersection line 44.13 → 0.00 mm
+  After animation adds ±10 mm lateral motion and ±2 deg yaw to the head, max absolute tip component drift 0.000000 mm.
+
+gentle 1.5.7 → 1.5.8, 751 reweighted rear hair vertices, 74 joints, no inverted non-degenerate triangles relative to 1.5.7. All other vertices and normals bit-identical.
+  Neutral/roll max component change 0.000477 mm; max |ΔX| 0.000119 mm. Tip positions identical.
+  Start       frames with arm intersections   7 →   0 of 30; max intersection line 143.86 → 0.00 mm
+  Run         frames with arm intersections  40 →   0 of 88; max intersection line 182.88 → 0.00 mm
+  Run local turn 15.53 → 6.88 degrees
+  Accelerate  frames with arm intersections   6 →   0 of 18; max intersection line 131.66 → 0.00 mm
+  Sprint      frames with arm intersections  50 →   0 of 72; max intersection line 140.21 → 0.00 mm
+  Sprint local turn 23.72 → 3.22 degrees
+  Brake       frames with arm intersections   3 →   0 of 12; max intersection line 129.91 → 0.00 mm
+  All         frames with arm intersections 106 →   0 of 220; max intersection line 182.88 → 0.00 mm
+
+arms 1.5.7 → 1.5.8, 751 reweighted rear hair vertices, 74 joints, no inverted non-degenerate triangles relative to 1.5.7. All other vertices and normals bit-identical.
+  Neutral/roll max component change 0.000477 mm; max |ΔX| 0.000119 mm. Tip positions identical.
+  Start       frames with arm intersections  10 →   0 of 30; max intersection line 523.11 → 0.00 mm
+  Run         frames with arm intersections  50 →   0 of 88; max intersection line 1669.21 → 0.00 mm
+  Run local turn 15.62 → 6.85 degrees
+  Accelerate  frames with arm intersections   8 →   0 of 18; max intersection line 1245.70 → 0.00 mm
+  Sprint      frames with arm intersections  53 →   0 of 72; max intersection line 1239.86 → 0.00 mm
+  Sprint local turn 24.04 → 3.41 degrees
+  Brake       frames with arm intersections   4 →   0 of 12; max intersection line 863.07 → 0.00 mm
+  All         frames with arm intersections 125 →   0 of 220; max intersection line 1669.21 → 0.00 mm
+
+arms2 1.5.7 → 1.5.8, 751 reweighted rear hair vertices, 74 joints, no inverted non-degenerate triangles relative to 1.5.7. All other vertices and normals bit-identical.
+  Neutral/roll max component change 0.000477 mm; max |ΔX| 0.000119 mm. Tip positions identical.
+  Start       frames with arm intersections   9 →   0 of 30; max intersection line 1005.24 → 0.00 mm
+  Run         frames with arm intersections  56 →   0 of 88; max intersection line 1883.18 → 0.00 mm
+  Run local turn 15.53 → 6.88 degrees
+  Accelerate  frames with arm intersections   9 →   0 of 18; max intersection line 1739.09 → 0.00 mm
+  Sprint      frames with arm intersections  53 →   0 of 72; max intersection line 2097.37 → 0.00 mm
+  Sprint local turn 23.72 → 3.22 degrees
+  Brake       frames with arm intersections   4 →   0 of 12; max intersection line 2015.04 → 0.00 mm
+  All         frames with arm intersections 131 →   0 of 220; max intersection line 2097.37 → 0.00 mm
+
+All four offline input sets combined, 399 → 0 frames over threshold out of 880.
+Original contacts with the waist accessory or in rolls are outside the scope of shoulder shaping. No in-game guarantee.
+
+Agnes: two full sequences of vertex data and weights matched 1.5.7, SHA-256 below.
+9db330af58da53dc8758c40dd06faf6425c051d944da9fb87980a05a7bf6811b  old-Agnes.raw
+9db330af58da53dc8758c40dd06faf6425c051d944da9fb87980a05a7bf6811b  Agnes.raw
+669509ced580474a77ac759831ea416f24453f82d7e5937dcca7f82f23d978fd  old-Agnes.weights
+669509ced580474a77ac759831ea416f24453f82d7e5937dcca7f82f23d978fd  Agnes.weights
+e90ab547009a5684f54785afd607637270c7d762345054be58f561429183a131  old-Agnes.raw
+e90ab547009a5684f54785afd607637270c7d762345054be58f561429183a131  Agnes.raw
+669509ced580474a77ac759831ea416f24453f82d7e5937dcca7f82f23d978fd  old-Agnes.weights
+669509ced580474a77ac759831ea416f24453f82d7e5937dcca7f82f23d978fd  Agnes.weights
+
+Hela reset at frame 0 vs. fresh mount, max vector difference 0
+Hela reset at frame 80 vs. fresh mount, max vector difference 0
+Hela reset at frame 190 vs. fresh mount, max vector difference 0
+Hela reset at frame 246 vs. fresh mount, max vector difference 0
+Hela reset at frame 341 vs. fresh mount, max vector difference 0
+Hela reset at frame 398 vs. fresh mount, max vector difference 0
+Agnes reset at frame 0 vs. fresh mount, max vector difference 0
+Agnes reset at frame 80 vs. fresh mount, max vector difference 0
+Agnes reset at frame 190 vs. fresh mount, max vector difference 0
+Agnes reset at frame 246 vs. fresh mount, max vector difference 0
+Agnes reset at frame 341 vs. fresh mount, max vector difference 0
+Agnes reset at frame 398 vs. fresh mount, max vector difference 0
+
+Hela changed 750 nonhair 0 max nonhair 0.0 old/new neutral delta 2.3841858e-07
+HelaBow    stand    avg cm:   15.64 ->   15.64; max cm   15.64 ->   15.64, max+   0.00 fr   0
+HelaBow    accel    avg cm:    8.76 ->    8.76; max cm   15.85 ->   15.85, max+   0.00 fr  30
+HelaBow    run      avg cm:    0.04 ->    0.04; max cm    1.61 ->    1.61, max+   0.00 fr  60
+HelaBow    accel2   avg cm:    0.18 ->    0.18; max cm    1.10 ->    1.10, max+   0.00 fr 148
+HelaBow    rush     avg cm:    0.64 ->    0.64; max cm    5.99 ->    5.99, max+   0.00 fr 166
+HelaBow    stop     avg cm:    0.39 ->    0.39; max cm    1.70 ->    1.70, max+   0.00 fr 238
+HelaBow    settle   avg cm:   15.01 ->   15.01; max cm   16.97 ->   16.97, max+   0.00 fr 250
+HelaBow    roll     avg cm:    3.85 ->    3.85; max cm   92.82 ->   92.82, max+   0.00 fr 310
+HelaBow    final    avg cm:   15.64 ->   15.64; max cm   15.64 ->   15.64, max+   0.00 fr 399
+HelaHair   roll     avg cm:    1.75 ->    1.75; max cm   71.81 ->   71.81, max+   0.00 fr 346
+arms       accel    avg cm:    0.37 ->    0.00; max cm    3.29 ->    0.00, max+   0.00 fr  30
+arms       run      avg cm:    0.72 ->    0.00; max cm    4.41 ->    0.00, max+   0.00 fr  61
+arms       accel2   avg cm:    0.01 ->    0.00; max cm    0.17 ->    0.00, max+   0.00 fr 149
+arms       rush     avg cm:    0.01 ->    0.00; max cm    0.53 ->    0.00, max+   0.00 fr 166
+arms       roll     avg cm:   11.92 ->   11.92; max cm  304.09 ->  304.09, max+   0.00 fr 343
+skirt      roll     avg cm:    0.53 ->    0.53; max cm   40.70 ->   40.70, max+   0.00 fr 310
+torso      stand    avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr   0
+torso      accel    avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr  57
+torso      run      avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr  98
+torso      accel2   avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr 164
+torso      rush     avg cm:    1.02 ->    0.05; max cm    6.66 ->    0.05, max+   0.00 fr 198
+torso      stop     avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr 238
+torso      settle   avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr 250
+torso      roll     avg cm:   43.32 ->   43.32; max cm  877.70 ->  877.70, max+   0.00 fr 344
+torso      final    avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr 399
+roll ground min -0.04857987 -0.04857993
+
+Offline hair stability and motion probes with synthetic poses; 1.5.7 reference.
+Tested HairMotion.cs SHA256 9a332e6ee6edb82afd972c3c84cc77d729147c0d7e1fc0a86ea2ad42ce89002a
+112 rate/heading tests, 84 repeated-pause tests (12 zero-time samples, identical input each update).
+144 late head, threshold, and sparse input tests; 16 braking profiles; 220 stride profiles.
+Distances in mm. Stability uses mid and distal joint probes; stride uses the mesh below bind Y=0.925m Hela, 0.915m Agnes.
+Hela: 15–240 Hz max run X travel 0.00000, heading error 0.00397, reset/settle error 0.00056, paused drift 0.000000.
+  Late updates and movement gaps 30–144 Hz: lateral travel 0.00531, jump 0.00452, late head drift 0.00000.
+  Braking 30–144 Hz: settle within 2mm after ≤0.433s, Δ vs 1.5.7 ≤0.000s, residual after 1.9s 0.00060.
+  3.6m/s at 60Hz: stride harmonic peak-to-peak 37.24→37.24, lag 49.2→49.2ms, mean ΔY +0.00.
+  6.3m/s at 60Hz: stride harmonic peak-to-peak 32.15→32.15, lag 43.2→43.2ms, mean ΔY +0.00.
+  15–144 Hz, smooth and intermittent inputs: max Δstride amplitude 0.000, max Δphase delay 0.00ms, max mean ΔY 0.00.
+  Peak-to-peak under static pose and actor-only stair offsets ≤0.00122. No live game capture.
+Agnes: 15–240 Hz max run X travel 0.00000, heading error 0.00389, reset/settle error 0.00061, paused drift 0.000000.
+  Late updates and movement gaps 30–144 Hz: lateral travel 0.00544, jump 0.00425, late head drift 0.00000.
+  Braking 30–144 Hz: settle within 2mm after ≤0.433s, Δ vs 1.5.7 ≤0.000s, residual after 1.9s 0.00043.
+  3.6m/s at 60Hz: stride harmonic peak-to-peak 33.05→33.05, lag 72.1→72.1ms, mean ΔY +0.00.
+  6.3m/s at 60Hz: stride harmonic peak-to-peak 27.51→27.51, lag 67.0→67.0ms, mean ΔY +0.00.
+  15–144 Hz, smooth and intermittent inputs: max Δstride amplitude 0.000, max Δphase delay 0.00ms, max mean ΔY 0.00.
+  Peak-to-peak under static pose and actor-only stair offsets ≤0.00110. No live game capture.
+PASS
+
+Offline Hela shoulder deformation relative to 1.5.7, source 9a332e6ee6edb82afd972c3c84cc77d729147c0d7e1fc0a86ea2ad42ce89002a.
+2297 vertices with dominant HelaHair or Head+HelaHair, bind Y between .96 and 1.435m, 6084 frames. Simulated 30/60/144 Hz and 0°/37° headings.
+Max weight sum error 1.2e-07. ΔX = per-vertex change in actor-local X relative to the same pose in 1.5.7.
+3.6 m/s: changed vertices 750, max |ΔX| 0.00027 mm, ΔY +0.00..+49.00 mm, ΔZ -32.00..+0.00 mm; max per-frame shift of the difference in any axis 0.001 mm, heading discrepancy 0.0004 mm.
+6.3 m/s: changed vertices 750, max |ΔX| 0.00043 mm, ΔY +0.00..+56.00 mm, ΔZ -32.00..+0.00 mm; max per-frame shift of the difference in any axis 0.001 mm, heading discrepancy 0.0007 mm.
+transition: changed vertices 750, max |ΔX| 0.00049 mm, ΔY -0.00..+56.00 mm, ΔZ -32.00..+0.00 mm; max per-frame shift of the difference in any axis 16.363 mm, heading discrepancy 0.0007 mm.
+  Maximum rest difference after settling or before first movement 0.00024 mm.
+  upper affected vertices 248 / 975.
+  nape affected vertices 220 / 475.
+  shoulder affected vertices 196 / 393.
+  lower affected vertices 86 / 454.
+
+/tmp/flow-work/Side.mp4 304 frames
+/tmp/flow-work/Slow.mp4 140 frames
+width=1536
+height=864
+r_frame_rate=60/1
+duration=9.733333
+nb_frames=584
+
+SHA-256
+9a332e6ee6edb82afd972c3c84cc77d729147c0d7e1fc0a86ea2ad42ce89002a  HairMotion.cs
+5278a003037343f99f68416b3ee54424a53d890d5b10c46f6853e2d4164edf00  HelaMotion.cs
+d59b05bfe6acf1e21f8df27529c9c32b38d3f08f641e542c9fac716e2f3ea560  Plugin.cs
+bbc64fdf1dfc4b278c88e6fd1b343cd07069c6d80502feb1e9c11fe032cb27f1  Skin.cs
+35b43324801bac593168ba0e3e2fa54198cf61a0d96dc8cdfbe1075605af39ee  SkirtMotion.cs
+25f8a61485af647f68df2d825acab87abf39ded8742bf8ca5d1a1596298cef1d  TenguMotion.cs
+b9a52a00f0d6c0d64537f09acaeaebce2b183e691072ea254f25236e293a1564  ShizunaSkin.dll
+daee8378ced4f9cf7bdd5cf2af6b58602b3e5d9cc9ffc085d47b74645b48438f  Hela.mp4
+d614b8015ab740b66491f33a81ca35583096fea6586d4ad336ed6834bb649e18  Hela-Run.png
+72e3b686aee341759beca29cfb167281f6b573829bade276c8a81d9d1e5215aa  Hela-Sprint.png

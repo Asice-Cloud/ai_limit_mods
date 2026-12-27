@@ -1,0 +1,134 @@
+Shizuna Skin 1.5.3 / running back hair, compared with installed 1.5.2.
+Offline C# skin routines using simulated Unity transforms. No game launch.
+Both clips: 60 Hz, 459 frames per skin per version. Feet and pelvis from Preview/1.3.1/Poses.csv. IK knees.
+Simulated upper body and velocity; no captured head or chest rotations.
+Moderate = previous 1.5.2 test, chest yaw up to 13 degrees, no chest roll.
+Pronounced = test for exaggerated swing; chest yaw +/-16 run, +/-24 sprint; roll +/-8 and +/-15. These are test inputs only.
+Video frames 0-309 of pronounced sequence, 1536x864 @ 60. Rear view. Left 1.5.2 / right 1.5.3.
+Comparison uses one complete steady stride, frames 104-147 run (3.6 m/s) and 202-237 sprint (6.3 m/s).
+Tip selection: lowest 10% by bind height of vertices weighted >0.45 to the long hair chain.
+Tip range = peak-to-peak lateral displacement of centroid in actor space. Width = mean lateral span of all selected back hair.
+Previous and updated simulations use identical body motion, on-disk meshes and textures. 1.5.3 adds a runtime nape joint for Hela and redistributes only rear hair influence.
+
+Moderate
+Hela: positions and normals unchanged outside the hair chain. Neutral pose matches; all frames finite. 226 tips.
+  Joints 70. Skin weights normalized, all indices in bounds, rest delta below 0.01 mm.
+  Run max lateral travel for any vertex below y=1.09m in bind pose 0.00027 mm, tip vertical range 64.6 mm.
+  Run tip range 6.47 -> 0.00001 cm. Width 65.93 -> 65.97 cm.
+  Sprint max lateral travel for any vertex below y=1.09m in bind pose 0.00027 mm, tip vertical range 80.0 mm.
+  Sprint tip range 7.75 -> 0.00001 cm. Width 65.92 -> 65.97 cm.
+  250 5.72 cm, 256 1.84 cm, 262 0.25 cm, 268 0.01 cm, 280 0.00 cm, 309 0.00 cm mean distance from rest at stated frame after stop.
+Agnes: positions and normals unchanged outside the hair chain. Neutral pose matches; all frames finite. 261 tips.
+  Joints 128. Skin weights normalized, all indices in bounds, rest delta below 0.01 mm.
+  Run max lateral travel for any vertex below y=1.09m in bind pose 0.00027 mm, tip vertical range 62.6 mm.
+  Run tip range 7.21 -> 0.00002 cm. Width 96.88 -> 96.95 cm.
+  Sprint max lateral travel for any vertex below y=1.09m in bind pose 0.00024 mm, tip vertical range 83.4 mm.
+  Sprint tip range 9.41 -> 0.00002 cm. Width 96.87 -> 96.95 cm.
+  250 8.19 cm, 256 2.07 cm, 262 0.08 cm, 268 0.36 cm, 280 0.02 cm, 309 0.00 cm mean distance from rest at stated frame after stop.
+
+Pronounced
+Hela: positions and normals unchanged outside the hair chain. Neutral pose matches; all frames finite. 226 tips.
+  Joints 70. Skin weights normalized, all indices in bounds, rest delta below 0.01 mm.
+  Run max lateral travel for any vertex below y=1.09m in bind pose 0.00036 mm, tip vertical range 90.4 mm.
+  Run tip range 6.43 -> 0.00002 cm. Width 65.87 -> 65.97 cm.
+  Sprint max lateral travel for any vertex below y=1.09m in bind pose 0.00018 mm, tip vertical range 133.3 mm.
+  Sprint tip range 4.25 -> 0.00001 cm. Width 65.67 -> 65.97 cm.
+  250 5.52 cm, 256 1.75 cm, 262 0.25 cm, 268 0.01 cm, 280 0.00 cm, 309 0.00 cm mean distance from rest at stated frame after stop.
+Agnes: positions and normals unchanged outside the hair chain. Neutral pose matches; all frames finite. 261 tips.
+  Joints 128. Skin weights normalized, all indices in bounds, rest delta below 0.01 mm.
+  Run max lateral travel for any vertex below y=1.09m in bind pose 0.00036 mm, tip vertical range 73.1 mm.
+  Run tip range 7.94 -> 0.00003 cm. Width 96.80 -> 96.95 cm.
+  Sprint max lateral travel for any vertex below y=1.09m in bind pose 0.00027 mm, tip vertical range 123.2 mm.
+  Sprint tip range 6.81 -> 0.00002 cm. Width 96.36 -> 96.95 cm.
+  250 7.95 cm, 256 2.01 cm, 262 0.17 cm, 268 0.36 cm, 280 0.02 cm, 309 0.00 cm mean distance from rest at stated frame after stop.
+
+Head, face, fringe, body, skirt and other non-hair influences unaffected. On Hela, the existing short tabs and butterfly share a rear hair influence and follow the correction.
+Residual overlaps in simulation include the arms, back and train on Agnes, and occasional shoulder and waist accessory contacts on Hela.
+Repeated mounting vs. reset. Tests at frames 0, 80, 190, 246, 341 and 398.
+Hela reset at frame 0 vs. fresh mount, max vector difference 0
+Hela reset at frame 80 vs. fresh mount, max vector difference 0
+Hela reset at frame 190 vs. fresh mount, max vector difference 0
+Hela reset at frame 246 vs. fresh mount, max vector difference 0
+Hela reset at frame 341 vs. fresh mount, max vector difference 0
+Hela reset at frame 398 vs. fresh mount, max vector difference 0
+Agnes reset at frame 0 vs. fresh mount, max vector difference 0
+Agnes reset at frame 80 vs. fresh mount, max vector difference 0
+Agnes reset at frame 190 vs. fresh mount, max vector difference 0
+Agnes reset at frame 246 vs. fresh mount, max vector difference 0
+Agnes reset at frame 341 vs. fresh mount, max vector difference 0
+Agnes reset at frame 398 vs. fresh mount, max vector difference 0
+Frame rate and heading sweep on simplified test fixtures. Rotation grid includes abrupt 90 and 180 degree turns.
+Turn error compares actor-space end points to the same motion without changing heading. In the separate probe test the skull attachment moves by +/-38 mm. Speeds in m/s, sampling smooth and fixed at 50 Hz.
+ Hela 1.0 smooth lateral mm tip 246.426..259.390, mid max 124.182, edge max 260.026, root max  75.999, Y peak-to-peak  76.80.. 84.79 mm, pitch min range  5.39 deg (bend min 0.27, width 518.47..558.83 mm), heading error 0.0010 mm, settled 0.0000 reset 0.0006 mm
+ Hela 1.0 50Hz   lateral mm tip 246.571..259.346, mid max 124.184, edge max 259.890, root max  75.999, Y peak-to-peak  77.70.. 85.03 mm, pitch min range  5.43 deg (bend min 0.40, width 518.47..558.83 mm), heading error 0.0005 mm, settled 0.0000 reset 0.0006 mm
+ Hela 3.6 smooth lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  67.08.. 72.27 mm, pitch min range  9.19 deg (bend min 4.19, width 560.00..560.00 mm), heading error 0.0033 mm, settled 0.0003 reset 0.0006 mm
+ Hela 3.6 50Hz   lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  69.30.. 73.31 mm, pitch min range  9.30 deg (bend min 3.70, width 560.00..560.00 mm), heading error 0.0021 mm, settled 0.0003 reset 0.0006 mm
+ Hela 5.5 smooth lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  73.04.. 77.33 mm, pitch min range  8.07 deg (bend min 2.68, width 560.00..560.00 mm), heading error 0.0034 mm, settled 0.0003 reset 0.0006 mm
+ Hela 5.5 50Hz   lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  74.04.. 77.46 mm, pitch min range  8.13 deg (bend min 2.67, width 560.00..560.00 mm), heading error 0.0031 mm, settled 0.0003 reset 0.0006 mm
+ Hela 6.3 smooth lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  78.28.. 80.64 mm, pitch min range  7.11 deg (bend min 1.89, width 560.00..560.00 mm), heading error 0.0033 mm, settled 0.0004 reset 0.0006 mm
+ Hela 6.3 50Hz   lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  78.42.. 80.70 mm, pitch min range  7.10 deg (bend min 1.88, width 560.00..560.00 mm), heading error 0.0033 mm, settled 0.0004 reset 0.0006 mm
+Agnes 1.0 smooth lateral mm tip 334.533..339.521, mid max 122.755, edge max 339.729, root max  75.999, Y peak-to-peak  80.92.. 86.94 mm, pitch min range  5.40 deg (bend min 0.32, width 518.83..559.87 mm), heading error 0.0010 mm, settled 0.0001 reset 0.0004 mm
+Agnes 1.0 50Hz   lateral mm tip 335.274..339.414, mid max 122.718, edge max 339.564, root max  75.999, Y peak-to-peak  81.69.. 86.95 mm, pitch min range  5.43 deg (bend min 0.44, width 518.83..559.87 mm), heading error 0.0004 mm, settled 0.0000 reset 0.0004 mm
+Agnes 3.6 smooth lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  69.42.. 75.25 mm, pitch min range  8.69 deg (bend min 3.38, width 560.00..560.00 mm), heading error 0.0034 mm, settled 0.0002 reset 0.0004 mm
+Agnes 3.6 50Hz   lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  73.66.. 76.05 mm, pitch min range  8.52 deg (bend min 2.93, width 560.00..560.00 mm), heading error 0.0016 mm, settled 0.0002 reset 0.0004 mm
+Agnes 5.5 smooth lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  85.45.. 88.50 mm, pitch min range  6.34 deg (bend min 1.11, width 560.00..560.00 mm), heading error 0.0032 mm, settled 0.0001 reset 0.0004 mm
+Agnes 5.5 50Hz   lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  85.71.. 88.69 mm, pitch min range  6.41 deg (bend min 1.11, width 560.00..560.00 mm), heading error 0.0032 mm, settled 0.0001 reset 0.0004 mm
+Agnes 6.3 smooth lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  82.91.. 86.49 mm, pitch min range  7.62 deg (bend min 2.15, width 560.00..560.00 mm), heading error 0.0034 mm, settled 0.0004 reset 0.0004 mm
+Agnes 6.3 50Hz   lateral mm tip   0.000..  0.000, mid max   0.000, edge max   0.000, root max  75.999, Y peak-to-peak  83.18.. 86.51 mm, pitch min range  7.65 deg (bend min 2.12, width 560.00..560.00 mm), heading error 0.0036 mm, settled 0.0006 reset 0.0004 mm
+
+Intersection estimates for moving hair vs other materials (summed triangle intersection lengths, not penetration depths).
+Parts grouped by primary influence. Includes pre-existing overlaps, simulated upper body and limitations of the offline rolling pose.
+HelaBow    stand    avg cm:   15.64 ->   15.64; max cm   15.64 ->   15.64, max+   0.00 fr   0
+HelaBow    accel    avg cm:    8.45 ->    8.30; max cm   15.85 ->   15.85, max+   0.36 fr  52
+HelaBow    rush     avg cm:    0.07 ->    0.08; max cm    2.02 ->    2.37, max+   1.76 fr 174
+HelaBow    stop     avg cm:    0.12 ->    0.05; max cm    0.99 ->    0.58, max+   0.58 fr 244
+HelaBow    settle   avg cm:   13.43 ->   13.47; max cm   15.65 ->   15.66, max+   0.40 fr 255
+HelaBow    roll     avg cm:    3.85 ->    3.85; max cm   92.82 ->   92.82, max+   0.00 fr 310
+HelaBow    final    avg cm:   15.64 ->   15.64; max cm   15.64 ->   15.64, max+   0.00 fr 399
+HelaHair   roll     avg cm:    1.75 ->    1.75; max cm   71.81 ->   71.81, max+   0.00 fr 346
+arms       accel    avg cm:    0.85 ->    0.36; max cm    5.46 ->    3.07, max+   0.00 fr  30
+arms       run      avg cm:    0.92 ->    0.81; max cm    4.12 ->    3.98, max+   0.00 fr  61
+arms       accel2   avg cm:    0.10 ->    0.09; max cm    1.83 ->    1.55, max+   0.00 fr 149
+arms       rush     avg cm:    0.00 ->    0.02; max cm    0.12 ->    0.59, max+   0.47 fr 191
+arms       roll     avg cm:   11.92 ->   11.92; max cm  304.09 ->  304.09, max+   0.00 fr 343
+skirt      roll     avg cm:    0.53 ->    0.53; max cm   40.70 ->   40.70, max+   0.00 fr 310
+torso      stand    avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr   0
+torso      accel    avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr  59
+torso      run      avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr  60
+torso      accel2   avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr 149
+torso      rush     avg cm:    0.90 ->    1.03; max cm    5.96 ->    6.70, max+   0.76 fr 193
+torso      stop     avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr 243
+torso      settle   avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr 265
+torso      roll     avg cm:   43.32 ->   43.32; max cm  877.70 ->  877.70, max+   0.00 fr 344
+torso      final    avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr 399
+roll ground min -0.11196762 -0.11196762
+arms       accel    avg cm:    1.44 ->    0.35; max cm   13.91 ->   10.37, max+   4.73 fr  59
+arms       run      avg cm:    2.91 ->    3.03; max cm   14.83 ->   25.26, max+  14.83 fr 126
+arms       accel2   avg cm:    0.80 ->    0.00; max cm   14.42 ->    0.00, max+   0.00 fr 149
+arms       rush     avg cm:    1.17 ->    0.00; max cm   13.23 ->    0.00, max+   0.00 fr 166
+skirt      accel    avg cm:   17.44 ->   14.80; max cm   51.49 ->   41.73, max+   0.88 fr  47
+skirt      run      avg cm:    0.84 ->    0.57; max cm    3.86 ->    3.38, max+   0.30 fr 117
+skirt      accel2   avg cm:   12.02 ->    7.46; max cm   65.50 ->   45.08, max+   0.04 fr 158
+skirt      rush     avg cm:   14.17 ->    8.81; max cm   77.01 ->   56.58, max+   0.27 fr 175
+skirt      stop     avg cm:   10.73 ->    6.63; max cm   63.52 ->   45.23, max+   0.00 fr 242
+torso      stand    avg cm:    2.27 ->    2.27; max cm    2.27 ->    2.27, max+   0.00 fr   0
+torso      accel    avg cm:    2.75 ->    2.78; max cm    3.29 ->    3.29, max+   0.56 fr  51
+torso      run      avg cm:    2.91 ->    2.88; max cm    3.73 ->    3.50, max+   0.71 fr  72
+torso      accel2   avg cm:    9.47 ->   10.94; max cm   38.03 ->   39.39, max+  11.09 fr 162
+torso      rush     avg cm:   15.00 ->   14.89; max cm   38.63 ->   39.02, max+   9.67 fr 196
+torso      stop     avg cm:    5.22 ->    4.70; max cm   30.39 ->   25.79, max+   0.60 fr 246
+torso      settle   avg cm:    2.35 ->    2.31; max cm    3.53 ->    2.90, max+   0.63 fr 261
+torso      roll     avg cm:    2.10 ->    2.10; max cm    3.53 ->    3.53, max+   0.00 fr 368
+torso      final    avg cm:    2.27 ->    2.27; max cm    2.27 ->    2.27, max+   0.00 fr 399
+roll ground min -0.31559366 -0.31559366
+
+SHA-256
+d041759e4e861a1b6e6eb0aa6ac3f33fcdbfd3141d29f30fef05b6a95fbc82f3  HairMotion.cs
+5278a003037343f99f68416b3ee54424a53d890d5b10c46f6853e2d4164edf00  HelaMotion.cs
+8f2ca77da4e17b845c43940569bf8b5651890f7e0311ea2613829b4f936f3be8  Plugin.cs
+96608bc3f21b95ea786288f60fc758cf6b45cbfa1a9bbc01100b9eb9c0861cef  Skin.cs
+35b43324801bac593168ba0e3e2fa54198cf61a0d96dc8cdfbe1075605af39ee  SkirtMotion.cs
+25f8a61485af647f68df2d825acab87abf39ded8742bf8ca5d1a1596298cef1d  TenguMotion.cs
+d7c3e78b0ff1e9ecd363ea9d7d7b249ccef89531b90cd812aec5865cbf9e529e  ShizunaSkin.dll
+10f14e287b19c50193c116acb6fd7bcd090d5280bd20c6eeac5d78130b02f153  Hela.mp4
+1875af7829aa91bbb7ec3a5a5386a489aad44218d0254086920c7b71321b4b7e  Agnes.mp4

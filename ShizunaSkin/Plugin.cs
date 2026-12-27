@@ -8,9 +8,9 @@ using BepInEx.Configuration;
 using UnityEngine;
 using UnityEngine.InputSystem;
 namespace ShizunaSkin;
-internal enum SkinId { Agnes, Shizuna, Tengu }
+internal enum SkinId { Agnes, Shizuna, Tengu, Hela }
 
-[BepInPlugin("local.ailimit.shizuna","Shizuna Skin","1.4.18")]
+[BepInPlugin("local.ailimit.shizuna","Shizuna Skin","1.5.9")]
 public sealed class Plugin: BasePlugin
 {
     static ManualLogSource logger;
@@ -18,6 +18,7 @@ public sealed class Plugin: BasePlugin
     internal static ConfigEntry<string> Selected;
     internal static SkinId Current =>
         string.Equals(Selected.Value,"Agnes",StringComparison.OrdinalIgnoreCase) ? SkinId.Agnes :
+        string.Equals(Selected.Value,"Hela",StringComparison.OrdinalIgnoreCase) ? SkinId.Hela :
         string.Equals(Selected.Value,"Tengu",StringComparison.OrdinalIgnoreCase) ? SkinId.Tengu : SkinId.Shizuna;
     internal static string Data;
     internal static void Note(string msg)=>logger.LogInfo(msg);
@@ -26,7 +27,7 @@ public sealed class Plugin: BasePlugin
         logger=Log;
         Data=Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
         Show=Config.Bind("Skin","Enabled",true,"F8 toggles the local character skin.");
-        Selected=Config.Bind("Skin","Selected","Agnes","F9 cycles through Agnes, Shizuna and Tengu.");
+        Selected=Config.Bind("Skin","Selected","Agnes","F9 cycles through Agnes, Shizuna, Tengu and Hela.");
         Note($"Selected {Selected.Value}. F8 toggles, F9 cycles skins. Original weapons retained.");
         AddComponent<Watcher>();
     }
@@ -108,6 +109,7 @@ internal static class Driver
                 Plugin.Selected.Value=(Plugin.Current switch {
                     SkinId.Agnes => SkinId.Shizuna,
                     SkinId.Shizuna => SkinId.Tengu,
+                    SkinId.Tengu => SkinId.Hela,
                     _ => SkinId.Agnes
                 }).ToString();
                 Plugin.Show.Value=true;retry=0;
@@ -141,6 +143,7 @@ internal static class Driver
         }
         showing=true;
         Refresh();
+        skin.ResetHair();
         skin.Root.SetActive(true);
         Plugin.Note($"Attached to {p.name}. Masked {hidden.Count} character renderers.");
     }

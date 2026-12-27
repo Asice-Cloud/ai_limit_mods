@@ -1,0 +1,135 @@
+Shizuna Skin 1.5.2 / running back hair, compared with installed 1.5.1.
+Offline C# skin routines using simulated Unity transforms. No game launch.
+Both clips: 60 Hz, 459 frames per skin per version. Feet and pelvis from Preview/1.3.1/Poses.csv. IK knees.
+Simulated upper body and velocity; no captured head or chest rotations.
+Moderate = previous 1.5.1 test, chest yaw up to 13 degrees, no chest roll.
+Pronounced = test for exaggerated swing; chest yaw +/-16 run, +/-24 sprint; roll +/-8 and +/-15. These are test inputs only.
+Video frames 0-309 of pronounced sequence, 1536x864 @ 60. Rear view. Left 1.5.1 / right 1.5.2.
+Comparison uses one complete steady stride, frames 104-147 run (3.6 m/s) and 202-237 sprint (6.3 m/s).
+Tip selection: lowest 10% by bind height of vertices weighted >0.45 to the long hair chain.
+Tip range = peak-to-peak lateral displacement of centroid in actor space. Width = mean lateral span of all selected back hair.
+Previous and updated simulations use identical body motion, meshes, textures and skin weights.
+
+Moderate
+Hela: positions and normals unchanged outside the hair chain. Neutral pose matches; all frames finite. 226 tips.
+  Run tip range 19.46 -> 6.47 cm (decrease 66.8%). Width 65.23 -> 65.93 cm.
+  Sprint tip range 24.96 -> 7.75 cm (decrease 68.9%). Width 65.19 -> 65.92 cm.
+  250 5.82 cm, 256 1.89 cm, 262 0.27 cm, 268 0.01 cm, 280 0.00 cm, 309 0.00 cm mean distance from rest at stated frame after stop.
+Agnes: positions and normals unchanged outside the hair chain. Neutral pose matches; all frames finite. 261 tips.
+  Run tip range 19.92 -> 7.21 cm (decrease 63.8%). Width 96.08 -> 96.88 cm.
+  Sprint tip range 26.99 -> 9.41 cm (decrease 65.1%). Width 95.75 -> 96.87 cm.
+  250 8.26 cm, 256 2.10 cm, 262 0.08 cm, 268 0.36 cm, 280 0.02 cm, 309 0.00 cm mean distance from rest at stated frame after stop.
+
+Pronounced
+Hela: positions and normals unchanged outside the hair chain. Neutral pose matches; all frames finite. 226 tips.
+  Run tip range 29.30 -> 6.43 cm (decrease 78.0%). Width 65.03 -> 65.87 cm.
+  Sprint tip range 46.51 -> 4.25 cm (decrease 90.9%). Width 64.19 -> 65.67 cm.
+  250 5.62 cm, 256 1.80 cm, 262 0.27 cm, 268 0.01 cm, 280 0.00 cm, 309 0.00 cm mean distance from rest at stated frame after stop.
+Agnes: positions and normals unchanged outside the hair chain. Neutral pose matches; all frames finite. 261 tips.
+  Run tip range 31.36 -> 7.94 cm (decrease 74.7%). Width 95.58 -> 96.80 cm.
+  Sprint tip range 53.04 -> 6.81 cm (decrease 87.2%). Width 92.83 -> 96.36 cm.
+  250 8.02 cm, 256 2.04 cm, 262 0.17 cm, 268 0.35 cm, 280 0.02 cm, 309 0.00 cm mean distance from rest at stated frame after stop.
+
+Head, face, fringe, body, skirt and other non-hair influences unaffected. On Hela, the existing short tabs and butterfly share a rear hair influence and follow the correction.
+Residual overlaps in simulation include the arms, back and train on Agnes, and occasional shoulder and waist accessory contacts on Hela.
+Repeated mounting vs. reset. Tests at frames 0, 80, 190, 246, 341 and 398.
+Hela reset at frame 0 vs. fresh mount, max vector difference 0
+Hela reset at frame 80 vs. fresh mount, max vector difference 0
+Hela reset at frame 190 vs. fresh mount, max vector difference 0
+Hela reset at frame 246 vs. fresh mount, max vector difference 0
+Hela reset at frame 341 vs. fresh mount, max vector difference 0
+Hela reset at frame 398 vs. fresh mount, max vector difference 0
+Agnes reset at frame 0 vs. fresh mount, max vector difference 0
+Agnes reset at frame 80 vs. fresh mount, max vector difference 0
+Agnes reset at frame 190 vs. fresh mount, max vector difference 0
+Agnes reset at frame 246 vs. fresh mount, max vector difference 0
+Agnes reset at frame 341 vs. fresh mount, max vector difference 0
+Agnes reset at frame 398 vs. fresh mount, max vector difference 0
+Frame rate and heading sweep on simplified test fixtures. Rotation grid includes abrupt 90 and 180 degree turns.
+Turn error compares actor-space end points to the same motion without changing heading. Fixed-anchor test has no head translation.
+Hela   15 fps run  9.37..15.54 rush -4.87.. 0.70 stop peak 16.36 at .2s 13.53 settle 0.333 roll-out peak  0.00 fixed-run avg 12.16
+Hela   30 fps run  9.01..16.53 rush -5.17.. 1.11 stop peak 15.08 at .2s 14.03 settle 0.333 roll-out peak  0.00 fixed-run avg 12.21
+Hela   60 fps run  8.92..16.62 rush -5.33.. 1.27 stop peak 15.30 at .2s 14.61 settle 0.367 roll-out peak  0.00 fixed-run avg 12.35
+Hela   90 fps run  9.09..16.45 rush -5.24.. 1.18 stop peak 16.14 at .2s 15.62 settle 0.378 roll-out peak  0.00 fixed-run avg 12.13
+Hela  120 fps run  8.89..16.64 rush -5.35.. 1.29 stop peak 15.91 at .2s 15.34 settle 0.375 roll-out peak  0.00 fixed-run avg 12.16
+Hela  144 fps run  8.99..16.55 rush -5.30.. 1.24 stop peak 16.10 at .2s 15.44 settle 0.382 roll-out peak  0.00 fixed-run avg 12.16
+Hela  240 fps run  9.15..16.38 rush -5.19.. 1.14 stop peak 16.61 at .2s 16.00 settle 0.383 roll-out peak  0.00 fixed-run avg 12.15
+Agnes  15 fps run  6.17..12.32 rush  0.80.. 6.79 stop peak 23.34 at .2s 14.77 settle 0.267 roll-out peak  0.00 fixed-run avg  9.03
+Agnes  30 fps run  5.81..13.29 rush  0.46.. 7.60 stop peak 22.08 at .2s 15.73 settle 0.400 roll-out peak  0.00 fixed-run avg  9.10
+Agnes  60 fps run  5.72..13.38 rush  0.37.. 7.69 stop peak 22.43 at .2s 16.29 settle 0.400 roll-out peak  0.00 fixed-run avg  9.24
+Agnes  90 fps run  5.89..13.21 rush  0.51.. 7.55 stop peak 22.89 at .2s 16.69 settle 0.422 roll-out peak  0.00 fixed-run avg  9.03
+Agnes 120 fps run  5.70..13.40 rush  0.35.. 7.71 stop peak 22.63 at .2s 16.73 settle 0.417 roll-out peak  0.00 fixed-run avg  9.06
+Agnes 144 fps run  5.79..13.31 rush  0.42.. 7.64 stop peak 22.89 at .2s 16.70 settle 0.424 roll-out peak  0.00 fixed-run avg  9.06
+Agnes 240 fps run  5.95..13.15 rush  0.58.. 7.48 stop peak 23.29 at .2s 17.02 settle 0.425 roll-out peak  0.00 fixed-run avg  9.05
+Hela 15 fps, turn error 0.0020 mm, lateral amplitude from fixed anchor 18.9 cm peak to peak.
+Hela 30 fps, turn error 0.0019 mm, lateral amplitude from fixed anchor 19.5 cm peak to peak.
+Hela 60 fps, turn error 0.0022 mm, lateral amplitude from fixed anchor 19.5 cm peak to peak.
+Hela 120 fps, turn error 0.0021 mm, lateral amplitude from fixed anchor 19.5 cm peak to peak.
+Hela 144 fps, turn error 0.0023 mm, lateral amplitude from fixed anchor 19.5 cm peak to peak.
+Hela 240 fps, turn error 0.0029 mm, lateral amplitude from fixed anchor 19.5 cm peak to peak.
+Agnes 15 fps, turn error 0.0028 mm, lateral amplitude from fixed anchor 22.7 cm peak to peak.
+Agnes 30 fps, turn error 0.0025 mm, lateral amplitude from fixed anchor 23.4 cm peak to peak.
+Agnes 60 fps, turn error 0.0022 mm, lateral amplitude from fixed anchor 23.4 cm peak to peak.
+Agnes 120 fps, turn error 0.0024 mm, lateral amplitude from fixed anchor 23.4 cm peak to peak.
+Agnes 144 fps, turn error 0.0029 mm, lateral amplitude from fixed anchor 23.4 cm peak to peak.
+Agnes 240 fps, turn error 0.0027 mm, lateral amplitude from fixed anchor 23.4 cm peak to peak.
+
+Intersection estimates for moving hair vs other materials (summed triangle intersection lengths, not penetration depths).
+Parts grouped by primary influence. Includes pre-existing overlaps, simulated upper body and limitations of the offline rolling pose.
+HelaBow    stand    avg cm:   15.64 ->   15.64; max cm   15.64 ->   15.64, max+   0.00 fr   0
+HelaBow    accel    avg cm:    8.67 ->    8.45; max cm   15.85 ->   15.85, max+   1.63 fr  53
+HelaBow    run      avg cm:    0.01 ->    0.00; max cm    0.30 ->    0.00, max+   0.00 fr  60
+HelaBow    accel2   avg cm:    0.39 ->    0.00; max cm    3.29 ->    0.00, max+   0.00 fr 148
+HelaBow    rush     avg cm:    1.10 ->    0.07; max cm    4.13 ->    2.02, max+   2.02 fr 177
+HelaBow    stop     avg cm:    0.73 ->    0.12; max cm    3.80 ->    0.99, max+   0.99 fr 243
+HelaBow    settle   avg cm:   13.63 ->   13.43; max cm   15.69 ->   15.65, max+   0.00 fr 251
+HelaBow    roll     avg cm:    3.86 ->    3.85; max cm   92.82 ->   92.82, max+   0.05 fr 373
+HelaBow    final    avg cm:   15.64 ->   15.64; max cm   15.64 ->   15.64, max+   0.00 fr 399
+HelaHair   roll     avg cm:    1.75 ->    1.75; max cm   71.81 ->   71.81, max+   0.00 fr 310
+arms       accel    avg cm:    1.32 ->    0.85; max cm    8.85 ->    5.46, max+   2.94 fr  59
+arms       run      avg cm:    2.47 ->    0.92; max cm   10.06 ->    4.12, max+   1.46 fr  82
+arms       accel2   avg cm:    0.19 ->    0.10; max cm    3.44 ->    1.83, max+   0.00 fr 149
+arms       rush     avg cm:    0.00 ->    0.00; max cm    0.00 ->    0.12, max+   0.12 fr 191
+arms       roll     avg cm:   11.92 ->   11.92; max cm  304.09 ->  304.09, max+   0.00 fr 310
+skirt      roll     avg cm:    0.53 ->    0.53; max cm   40.70 ->   40.70, max+   0.00 fr 310
+torso      stand    avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr   0
+torso      accel    avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr  59
+torso      run      avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr 109
+torso      accel2   avg cm:    0.09 ->    0.05; max cm    0.76 ->    0.05, max+   0.00 fr 151
+torso      rush     avg cm:    1.21 ->    0.90; max cm    6.31 ->    5.96, max+   1.37 fr 191
+torso      stop     avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr 242
+torso      settle   avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr 250
+torso      roll     avg cm:   43.32 ->   43.32; max cm  877.70 ->  877.70, max+   0.00 fr 362
+torso      final    avg cm:    0.05 ->    0.05; max cm    0.05 ->    0.05, max+   0.00 fr 399
+roll ground min -0.11196762 -0.11196762
+arms       accel    avg cm:    8.00 ->    1.44; max cm   45.31 ->   13.91, max+   8.17 fr  54
+arms       run      avg cm:   17.03 ->    2.91; max cm   46.74 ->   14.83, max+   0.00 fr  63
+arms       accel2   avg cm:    9.82 ->    0.80; max cm   39.65 ->   14.42, max+   0.00 fr 150
+arms       rush     avg cm:   16.70 ->    1.17; max cm   49.07 ->   13.23, max+   0.00 fr 170
+arms       stop     avg cm:    5.18 ->    0.00; max cm   27.90 ->    0.00, max+   0.00 fr 242
+skirt      accel    avg cm:   19.62 ->   17.44; max cm   56.80 ->   51.49, max+   0.08 fr  41
+skirt      run      avg cm:    4.10 ->    0.84; max cm   16.81 ->    3.86, max+   0.00 fr  62
+skirt      accel2   avg cm:   42.24 ->   12.02; max cm  155.93 ->   65.50, max+   0.00 fr 149
+skirt      rush     avg cm:   56.01 ->   14.17; max cm  157.30 ->   77.01, max+  -2.54 fr 227
+skirt      stop     avg cm:   30.36 ->   10.73; max cm  143.20 ->   63.52, max+   0.00 fr 243
+torso      stand    avg cm:    2.27 ->    2.27; max cm    2.27 ->    2.27, max+   0.00 fr   0
+torso      accel    avg cm:    2.80 ->    2.75; max cm    4.05 ->    3.29, max+   0.46 fr  54
+torso      run      avg cm:    2.73 ->    2.91; max cm    3.65 ->    3.73, max+   0.68 fr  84
+torso      accel2   avg cm:    5.38 ->    9.47; max cm   15.42 ->   38.03, max+  22.95 fr 164
+torso      rush     avg cm:   10.80 ->   15.00; max cm   20.54 ->   38.63, max+  23.34 fr 236
+torso      stop     avg cm:    5.67 ->    5.22; max cm   14.74 ->   30.39, max+  15.65 fr 238
+torso      settle   avg cm:    2.27 ->    2.35; max cm    2.27 ->    3.53, max+   1.27 fr 270
+torso      roll     avg cm:    2.10 ->    2.10; max cm    3.53 ->    3.53, max+   0.00 fr 365
+torso      final    avg cm:    2.27 ->    2.27; max cm    2.27 ->    2.27, max+   0.00 fr 399
+roll ground min -0.31559366 -0.31559366
+
+SHA-256
+296977c122efc3c10ba88043e7b281cb3f6666858e5b0b99a07a23d1197a0f95  HairMotion.cs
+5278a003037343f99f68416b3ee54424a53d890d5b10c46f6853e2d4164edf00  HelaMotion.cs
+1a5a89d216fd13613544487440391fa167795c3520ed3998addf94be0400b156  Plugin.cs
+96608bc3f21b95ea786288f60fc758cf6b45cbfa1a9bbc01100b9eb9c0861cef  Skin.cs
+35b43324801bac593168ba0e3e2fa54198cf61a0d96dc8cdfbe1075605af39ee  SkirtMotion.cs
+25f8a61485af647f68df2d825acab87abf39ded8742bf8ca5d1a1596298cef1d  TenguMotion.cs
+ae09150f5372d59b216a9ced35dca34d3d28ef80eda416bb9ea82ca0b27c3efa  ShizunaSkin.dll
+8d603d2edd0f20a3c19f5ef361dd3f24874f743160af886043e45ccf4825aef9  Hela.mp4
+8b9eb078a46bc0c12f52f652096a99e68d9c1eb09e1480185571966d24a51155  Agnes.mp4

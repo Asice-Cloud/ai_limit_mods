@@ -1,0 +1,109 @@
+Shizuna Skin 1.5.1   |   Hela and Agnes hair motion
+Built with Roslyn from local Downloads SDK (11.0.101) using 188 game and BepInEx assembly references.
+Offline skeletal playback at 60 fps using skin routines and a test implementation of Unity transforms. Game not launched.
+Pelvis and feet follow recordings from Preview/1.3.1/Poses.csv. Arms, chest, transitions, velocity and foot orientation simulated.
+The two installed meshes and textures match the pre-update backup. No changes to the skin config.
+Video left Hela, right Agnes. HairMotion = frames 0-309 at 60 fps. HairStop = frames 214-295 at 24 fps (0.4x).
+Frames 0-29 rest, 30-59 accelerate, 60-147 run (3.6 m/s), 148-165 accelerate, 166-237 sprint (6.3 m/s),
+238-249 stop, 250-309 settle, 310-398 roll, 399-458 stand. Tip = lowest decile of back hair by bind height.
+
+Hela   |   17345 vertices, 69 runtime joints, 226 sampled tips. Finite output. Skinning indices and weight sums passed.
+Non-hair positions and normals match the baseline over all 459 frames.
+run   |   average additional rearward travel 7.31 cm. Average width 65.13 -> 65.23 cm.
+rush   |   average additional rearward travel 1.48 cm. Average width 65.12 -> 65.18 cm.
+Frame 250   |   mean distance to rest after braking 5.541 cm
+Frame 256   |   mean distance to rest after braking 1.641 cm
+Frame 262   |   mean distance to rest after braking 0.153 cm
+Frame 268   |   mean distance to rest after braking 0.016 cm
+Frame 274   |   mean distance to rest after braking 0.000 cm
+Frame 309   |   mean distance to rest after braking 0.000 cm
+
+Agnes   |   33793 vertices, 128 runtime joints, 261 sampled tips. Finite output. Skinning indices and weight sums passed.
+Non-hair positions and normals match the baseline over all 459 frames.
+run   |   average additional rearward travel 3.90 cm. Average width 96.07 -> 96.08 cm.
+rush   |   average additional rearward travel 1.34 cm. Average width 95.73 -> 95.75 cm.
+Frame 250   |   mean distance to rest after braking 8.051 cm
+Frame 256   |   mean distance to rest after braking 1.840 cm
+Frame 262   |   mean distance to rest after braking 0.155 cm
+Frame 268   |   mean distance to rest after braking 0.361 cm
+Frame 274   |   mean distance to rest after braking 0.141 cm
+Frame 309   |   mean distance to rest after braking 0.000 cm
+
+Reset while moving, then compare four frames to a fresh mount at the same pose.
+Hela reset at frame 0 vs. fresh mount, max vector difference 0
+Hela reset at frame 80 vs. fresh mount, max vector difference 0
+Hela reset at frame 190 vs. fresh mount, max vector difference 0
+Hela reset at frame 246 vs. fresh mount, max vector difference 0
+Hela reset at frame 341 vs. fresh mount, max vector difference 0
+Hela reset at frame 398 vs. fresh mount, max vector difference 0
+Agnes reset at frame 0 vs. fresh mount, max vector difference 0
+Agnes reset at frame 80 vs. fresh mount, max vector difference 0
+Agnes reset at frame 190 vs. fresh mount, max vector difference 0
+Agnes reset at frame 246 vs. fresh mount, max vector difference 0
+Agnes reset at frame 341 vs. fresh mount, max vector difference 0
+Agnes reset at frame 398 vs. fresh mount, max vector difference 0
+
+Frame rate sweep (separate test with synthetic vertical stride and stop).
+Angles in degrees, settle = time after stop command to stay below 0.5 degrees. Last column uses 50 Hz position sampling.
+Hela   15 fps run 19.26..24.54 rush  5.02.. 9.60 stop peak 16.52 at .2s 12.75 settle 0.333 roll-out peak  0.00 fixed-run avg 21.46
+Hela   30 fps run 18.96..25.17 rush  4.72.. 9.83 stop peak 16.53 at .2s 14.10 settle 0.333 roll-out peak  0.00 fixed-run avg 21.35
+Hela   60 fps run 18.89..25.25 rush  4.55.. 9.99 stop peak 16.73 at .2s 14.93 settle 0.367 roll-out peak  0.00 fixed-run avg 21.35
+Hela   90 fps run 19.00..25.14 rush  4.64.. 9.90 stop peak 17.46 at .2s 15.98 settle 0.367 roll-out peak  0.00 fixed-run avg 21.26
+Hela  120 fps run 18.86..25.28 rush  4.54..10.01 stop peak 17.31 at .2s 15.77 settle 0.375 roll-out peak  0.00 fixed-run avg 21.28
+Hela  144 fps run 18.92..25.21 rush  4.58.. 9.96 stop peak 17.47 at .2s 15.83 settle 0.375 roll-out peak  0.00 fixed-run avg 21.29
+Hela  240 fps run 19.06..25.08 rush  4.67.. 9.88 stop peak 17.91 at .2s 16.67 settle 0.379 roll-out peak  0.00 fixed-run avg 21.28
+Agnes  15 fps run 16.06..21.31 rush 18.44..23.51 stop peak 26.93 at .2s 14.82 settle 0.267 roll-out peak  0.00 fixed-run avg 18.33
+Agnes  30 fps run 15.77..21.93 rush 18.16..24.00 stop peak 27.06 at .2s 16.27 settle 0.400 roll-out peak  0.00 fixed-run avg 18.24
+Agnes  60 fps run 15.69..22.01 rush 18.08..24.08 stop peak 26.72 at .2s 16.90 settle 0.400 roll-out peak  0.00 fixed-run avg 18.24
+Agnes  90 fps run 15.80..21.90 rush 18.18..23.98 stop peak 27.19 at .2s 17.32 settle 0.411 roll-out peak  0.00 fixed-run avg 18.16
+Agnes 120 fps run 15.65..22.05 rush 18.03..24.13 stop peak 26.90 at .2s 17.38 settle 0.417 roll-out peak  0.00 fixed-run avg 18.17
+Agnes 144 fps run 15.72..21.98 rush 18.09..24.07 stop peak 27.07 at .2s 17.33 settle 0.410 roll-out peak  0.00 fixed-run avg 18.18
+Agnes 240 fps run 15.86..21.84 rush 18.21..23.95 stop peak 27.43 at .2s 17.70 settle 0.421 roll-out peak  0.00 fixed-run avg 18.18
+
+Geometric cross-check for affected back hair faces vs other materials.
+Values are summed triangle intersection lengths in cm over the simulated poses, NOT penetration depths. Old -> new.
+Group names refer to the leading influence on the first triangle corner. Pose approximations can create or hide overlaps.
+Some contacts remain, including shoulders and train on Agnes, waist bow on Hela, and ground during simulated rolls.
+Hela changed 1456 nonhair 0 max nonhair 0.0 old/new neutral delta 1.013279e-06
+HelaBow    stand    avg cm:   15.64 ->   15.64; max cm   15.64 ->   15.64, max+   0.00 fr   0
+HelaBow    accel    avg cm:   10.26 ->    8.81; max cm   15.89 ->   15.89, max+   2.94 fr  46
+HelaBow    run      avg cm:    6.21 ->    0.02; max cm   12.08 ->    0.47, max+  -2.87 fr  68
+HelaBow    accel2   avg cm:    2.99 ->    0.00; max cm    6.31 ->    0.00, max+  -0.24 fr 164
+HelaBow    rush     avg cm:    1.43 ->    0.34; max cm    3.98 ->    3.10, max+   2.02 fr 215
+HelaBow    stop     avg cm:   11.21 ->    0.00; max cm   20.17 ->    0.00, max+  -0.91 fr 238
+HelaBow    settle   avg cm:   15.64 ->   13.61; max cm   15.64 ->   15.70, max+   0.06 fr 267
+HelaBow    roll     avg cm:    3.88 ->    3.86; max cm   92.82 ->   92.82, max+   0.57 fr 373
+HelaBow    final    avg cm:   15.64 ->   15.64; max cm   15.64 ->   15.64, max+  -0.00 fr 399
+arms       roll     avg cm:    9.70 ->    9.70; max cm  269.47 ->  269.47, max+   0.00 fr 343
+skirt      run      avg cm:    0.01 ->    0.00; max cm    0.39 ->    0.00, max+   0.00 fr  60
+skirt      rush     avg cm:    0.06 ->    0.00; max cm    1.18 ->    0.00, max+   0.00 fr 169
+skirt      stop     avg cm:    0.08 ->    0.00; max cm    0.95 ->    0.00, max+   0.00 fr 239
+skirt      roll     avg cm:    0.53 ->    0.53; max cm   40.70 ->   40.70, max+   0.00 fr 342
+torso      roll     avg cm:   26.76 ->   26.76; max cm  620.88 ->  620.88, max+   0.00 fr 343
+roll ground min 0.011747003 0.011746883
+Agnes changed 2159 nonhair 0 max nonhair 0.0 old/new neutral delta 0.0
+arms       accel    avg cm:    5.68 ->    5.62; max cm   33.37 ->   34.07, max+   1.78 fr  57
+arms       run      avg cm:   11.82 ->   11.70; max cm   32.76 ->   33.36, max+   2.81 fr 128
+arms       accel2   avg cm:   10.58 ->    9.69; max cm   34.03 ->   35.51, max+   1.48 fr 148
+arms       rush     avg cm:   21.54 ->   20.14; max cm   52.18 ->   55.77, max+   5.23 fr 185
+arms       stop     avg cm:    5.04 ->    5.09; max cm   30.82 ->   25.91, max+   9.21 fr 240
+skirt      accel    avg cm:   15.23 ->   16.76; max cm   35.03 ->   37.28, max+   8.99 fr  47
+skirt      run      avg cm:   17.91 ->    2.28; max cm   41.39 ->   16.68, max+   0.00 fr  65
+skirt      accel2   avg cm:   43.60 ->   26.32; max cm  124.82 ->  102.53, max+   0.00 fr 151
+skirt      rush     avg cm:   55.57 ->   25.18; max cm  132.44 ->  110.02, max+ -10.19 fr 184
+skirt      stop     avg cm:   32.56 ->   17.21; max cm  124.95 ->   95.26, max+   0.00 fr 246
+torso      accel    avg cm:    0.20 ->    0.11; max cm    0.93 ->    0.68, max+   0.41 fr  44
+torso      run      avg cm:    0.44 ->    0.00; max cm    2.02 ->    0.00, max+   0.00 fr  60
+torso      accel2   avg cm:    1.73 ->    1.52; max cm    4.63 ->    4.11, max+   0.48 fr 156
+torso      rush     avg cm:    5.58 ->    5.34; max cm    7.04 ->    7.68, max+   1.15 fr 224
+torso      stop     avg cm:    1.69 ->    1.43; max cm    4.80 ->    4.20, max+   0.00 fr 243
+roll ground min -0.3155936 -0.3155936
+
+Source and plugin SHA-256
+be16930a059fefe3247d9133a2be793675cce3608e091e68a1fd97b43acff2f7  HairMotion.cs
+5278a003037343f99f68416b3ee54424a53d890d5b10c46f6853e2d4164edf00  HelaMotion.cs
+f4f4a456743eb8f69256475c0805ae1425b9b3e012cfa230d001a305ad867cce  Plugin.cs
+becbb233f044720f72fd3168459a1d530127279deef63685e787211255ed1cb0  Skin.cs
+35b43324801bac593168ba0e3e2fa54198cf61a0d96dc8cdfbe1075605af39ee  SkirtMotion.cs
+25f8a61485af647f68df2d825acab87abf39ded8742bf8ca5d1a1596298cef1d  TenguMotion.cs
+9a01e30f8e4a9d9303dd2bff15d4ea0cd8c520234960a62fcda59e1d3b44edbd  ShizunaSkin.dll
