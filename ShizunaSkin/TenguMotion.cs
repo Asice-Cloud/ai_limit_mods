@@ -10,7 +10,7 @@ internal sealed class TenguMotion
 {
     sealed class Side
     {
-        public Transform root,mid,tip,front,back,wing,knee;
+        public Transform root,mid,tip,front,back,wing,knee,glow;
         public Transform[] feathers;
         public float sign;
         public Vector3 wingBindPosition;
@@ -28,6 +28,11 @@ internal sealed class TenguMotion
     Vector3 previousRoot,flow,lag;
     float runAmount;
     bool loggedOpen;
+    Renderer glowLeft,glowRight;
+    Renderer haloLeft,haloRight;
+    MaterialPropertyBlock glowLeftBlock,glowRightBlock;
+    MaterialPropertyBlock haloLeftBlock,haloRightBlock;
+    bool glowVisible=true;
 
     public TenguMotion(Transform actor,Dictionary<string,Transform> bones,string[] names,
                        Matrix4x4[] binds,Func<string,Transform,Vector3,Transform> attach)
@@ -54,6 +59,8 @@ internal sealed class TenguMotion
                 return joint;
             }
             var wing=OnHip("Wing");
+            var glow=attach("WingGlow"+id,wing,new Vector3(0,0,-.055f));
+            glow.localRotation=Quaternion.identity;
             var feathers=new Transform[5];
             var wingPivot=Pivot("Wing"+id);
             for(int i=0;i<feathers.Length;i++){
@@ -62,11 +69,58 @@ internal sealed class TenguMotion
                 feathers[i].localRotation=Quaternion.identity;
             }
             return new Side {root=root,mid=mid,tip=tip,front=OnHip("Front"),back=OnHip("Back"),
-                wing=wing,feathers=feathers,wingBindPosition=wing.localPosition,
+                wing=wing,glow=glow,feathers=feathers,wingBindPosition=wing.localPosition,
                 knee=bones["Bip001 "+id+" Calf"],sign=sign};
         }
         left=Make("L",-1);right=Make("R",1);
         previousRoot=actor.position;
+    }
+
+    internal Transform GlowLeft => left.glow;
+    internal Transform GlowRight => right.glow;
+
+    internal void BindGlow(Renderer l,Renderer r,Renderer haloL,Renderer haloR)
+    {
+        glowLeft=l;glowRight=r;
+        haloLeft=haloL;haloRight=haloR;
+        glowLeftBlock=new MaterialPropertyBlock();
+        glowRightBlock=new MaterialPropertyBlock();
+        haloLeftBlock=new MaterialPropertyBlock();
+        haloRightBlock=new MaterialPropertyBlock();
+        SetGlow(0);
+    }
+
+    internal void ShowGlow(bool visible)
+    {
+        glowVisible=visible;
+        SetGlow(runAmount);
+    }
+
+    void SetGlow(float amount)
+    {
+        float pulse=.26f+.04f*MathF.Sin(Time.time*7f);
+        var tint=new Color(.06f,.34f,1.15f,pulse*Math.Clamp(amount,0f,1f));
+        if(glowLeft){
+            glowLeft.enabled=glowVisible && amount>.005f;
+            glowLeftBlock.SetColor("_UnlitColor",tint);
+            glowLeft.SetPropertyBlock(glowLeftBlock);
+        }
+        if(glowRight){
+            glowRight.enabled=glowVisible && amount>.005f;
+            glowRightBlock.SetColor("_UnlitColor",tint);
+            glowRight.SetPropertyBlock(glowRightBlock);
+        }
+        var haloTint=new Color(.08f,.42f,1.5f,(.12f+.025f*MathF.Sin(Time.time*6f))*Math.Clamp(amount,0f,1f));
+        if(haloLeft){
+            haloLeft.enabled=glowVisible && amount>.005f;
+            haloLeftBlock.SetColor("_UnlitColor",haloTint);
+            haloLeft.SetPropertyBlock(haloLeftBlock);
+        }
+        if(haloRight){
+            haloRight.enabled=glowVisible && amount>.005f;
+            haloRightBlock.SetColor("_UnlitColor",haloTint);
+            haloRight.SetPropertyBlock(haloRightBlock);
+        }
     }
 
     public void BindWings(Vector3[] p,BoneWeight[] weights,string[] names,Matrix4x4[] binds)
@@ -145,6 +199,7 @@ internal sealed class TenguMotion
         float upright=Smooth((height-.43f)/.30f)*Smooth((Vector3.Dot(up,hip*Vector3.up)+.08f)/.6f);
         runGoal*=upright;
         runAmount+=(runGoal-runAmount)*(1-MathF.Exp(-8f*dt));
+        SetGlow(runAmount);
         bool open=runAmount>=.5f;
         if(open!=loggedOpen){
             Plugin.Note($"Tengu wings {(open?"open":"closed")} at {planarSpeed:0.0} m/s planar speed (local z {speed.z:0.0}).");

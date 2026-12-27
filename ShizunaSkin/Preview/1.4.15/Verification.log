@@ -1,0 +1,17 @@
+Shizuna Skin 1.4.15 offline verification
+
+Reference
+- Rechecked the supplied Shenwei / Qian Guifang Tengu GIF frame by frame.
+- The added effect is now made of several broad, tapered blue translucent ribbons that begin at each wing root, sweep upward and outward, and taper to points. This follows the reference's energy-wing silhouette more closely than a scaled copy of the hard wing mesh.
+- The original physical wing model and its blue surface overlay remain unchanged. The new ribbons are shown only through the existing high-speed run gate and fade with the wing opening amount.
+- No weapons, red effects, or green effects were added.
+
+Checks
+- Offline Blender rear and rear-quarter previews rendered successfully.
+- C# plugin compiled successfully with the local Roslyn compiler and installed to BepInEx/plugins/ShizunaSkin.
+- Installed DLL SHA256: 283e64c066f94def6ff77c772ad57b29d3ef33a96c0d9140dc84bd5a88056d86
+- Project and installed Tengu.mesh SHA256: 77ac61c195d6cf35d3eca4dc3382df959bd05b742a737a8d60855ba027d6c92c
+- No game launch, settings change, or save access occurred.
+
+Not verified
+- Unity HDRP transparency sorting, in-game brightness, and body/hair intersections still require an in-game check.

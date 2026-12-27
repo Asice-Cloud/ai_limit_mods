@@ -1,0 +1,16 @@
+Shizuna Skin 1.4.13 offline verification
+
+Reference
+- Reviewed the user-provided Shenwei / Qian Guifang Tengu skill GIF frames.
+- Modeled the added effect as a subtle translucent blue silhouette that follows the physical wing shape. The halo expands the posed wing mesh by 8 percent from each wing root.
+- Retained the original surface glow and existing high-speed-only fade gate.
+
+Checks
+- Offline Blender rear and rear-quarter previews rendered successfully.
+- C# plugin compiled successfully with the local Roslyn compiler and installed to BepInEx/plugins/ShizunaSkin.
+- Installed DLL SHA256: 6abd0b51ccec235c2400a1e99037c371822351fd14694cc18e519de029be59fc
+- Project and installed Tengu.mesh SHA256 match: 77ac61c195d6cf35d3eca4dc3382df959bd05b742a737a8d60855ba027d6c92c
+- No game launch, settings change, or save access occurred.
+
+Not verified
+- Unity HDRP transparency ordering, in-game brightness, and appearance during the live run animation still require an in-game check.

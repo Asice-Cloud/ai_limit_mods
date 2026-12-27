@@ -1,0 +1,17 @@
+Shizuna Skin 1.4.16 offline verification
+
+Reference
+- Rechecked the supplied Shenwei / Qian Guifang Tengu GIF and the user's gameplay screenshot.
+- The previous 1.4.15 effect concentrated the energy blades toward the top because all local tips used positive vertical offsets.
+- 1.4.16 redistributes four tapered blue ribbons around each wing root. Their tips occupy upper, middle, and lower outward directions, following the wing-root outward axis instead of a single upward axis.
+- The physical wing model and its original blue surface overlay remain unchanged. The new ribbons fade with the existing high-speed run amount.
+
+Checks
+- Offline Blender rear and rear-quarter previews rendered successfully.
+- C# plugin compiled successfully with the local Roslyn compiler and installed to BepInEx/plugins/ShizunaSkin.
+- Installed DLL SHA256: e2ec01aaf88b0c2829e2fe2c44f120228c42969307bacfe489577c42456cae7d
+- Project and installed Tengu.mesh SHA256: 77ac61c195d6cf35d3eca4dc3382df959bd05b742a737a8d60855ba027d6c92c
+- No game launch, settings change, or save access occurred.
+
+Not verified
+- Unity HDRP transparency sorting, in-game brightness, and body/hair intersections still require an in-game check.

@@ -1,0 +1,17 @@
+Shizuna Skin 1.4.12 larger blue wing effect
+
+Effect
+- Added five large translucent energy feathers per side plus a short inner light blade, parented to the existing animated wing roots.
+- Retained the 1.4.11 blue wing-surface overlay. Both layers fade and pulse with the existing 3.5-5.0 m/s high-speed wing deployment amount.
+- No green effect, particle system, or weapon assets added.
+
+Offline checks
+- Rendered the exact 1.4.10 high-speed wing pose with the larger energy feathers. Preview is Large-Blue-Wings-Offline.png.
+- Blender BVH overlap check for the added energy feathers: 0 triangle overlaps with Hair.png and 0 with Outfit.png in the sampled pose.
+- This preview does not validate the in-game HDRP transparency, sorting, or effect intensity. The game was not launched.
+- Game settings and save files were not modified.
+
+Build and install
+- Compiled with local Roslyn 5.12 from .NET SDK 11.0.101 against the game's .NET 6 and BepInEx/Unity assemblies. Compilation completed with no warnings or errors.
+- Installed DLL SHA-256: 90b0b60926ad3183d3ba9b5568dfaa603104f1217c47d2d6fe00b0e016942c87
+- Tengu.mesh is unchanged, SHA-256: 77ac61c195d6cf35d3eca4dc3382df959bd05b742a737a8d60855ba027d6c92c

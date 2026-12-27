@@ -1,0 +1,17 @@
+Shizuna Skin 1.4.17 offline verification
+
+Reference
+- Reviewed the user's side-view gameplay screenshot and the supplied Tengu flight-effect GIF.
+- The previous effect used the wrong local axis and appeared detached from the physical wings.
+- 1.4.17 places the added ribbons along the original wing mesh's rearward extension axis, starting at the wing root and continuing beyond the physical wing tips. The ribbons remain split into upper, middle, and lower paths.
+- The physical wing model and original blue surface overlay remain unchanged. The new ribbons fade with the existing high-speed run amount.
+
+Checks
+- Offline Blender rear and rear-quarter previews rendered successfully.
+- C# plugin compiled successfully with the local Roslyn compiler and installed to BepInEx/plugins/ShizunaSkin.
+- Installed DLL SHA256: 86197183d9c4795fd0efc02cc5c9b949cbb7248e3c6ebde19770cd28cfe101a5
+- Project and installed Tengu.mesh SHA256: 77ac61c195d6cf35d3eca4dc3382df959bd05b742a737a8d60855ba027d6c92c
+- No game launch, settings change, or save access occurred.
+
+Not verified
+- Unity HDRP transparency sorting, in-game brightness, and body/hair intersections still require an in-game check.

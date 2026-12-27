@@ -249,12 +249,14 @@ internal sealed class Skin
         var shader=SelectShader();
         int nm=Count(16);mesh.subMeshCount=nm;
         var materials=new Material[nm];
+        int[] wingTriangles=null;
         for(int i=0;i<nm;i++)
         {
             string name=r.ReadString();
             var indices=new int[Count(500000)];
             for(int k=0;k<indices.Length;k++)indices[k]=r.ReadUInt16();
             mesh.SetTriangles((Il2CppStructArray<int>)indices,i);
+            if(IsTengu && name=="Wings.png")wingTriangles=indices;
             materials[i]=MakeMaterial(name,shader);
         }
         if(r.BaseStream.Position!=r.BaseStream.Length)throw new InvalidDataException("Trailing bytes");
@@ -266,8 +268,133 @@ internal sealed class Skin
         Visual.sharedMaterials=materials;Visual.quality=SkinQuality.Bone4;
         Visual.updateWhenOffscreen=true;
         Visual.localBounds=new Bounds(Vector3.zero,Vector3.one*4.5f);
+        if(IsTengu && wingTriangles!=null)BuildWingGlow(p,normal,uv,w,labels,binds,joints,wingTriangles);
         nextBlink=Time.time+3.1f;
         Plugin.Note($"Fitted {n} vertices, {joints.Length} joints, {nm} materials. Blink={blink}.");
+    }
+    private void BuildWingGlow(Vector3[] p,Vector3[] normal,Vector2[] uv,BoneWeight[] weights,
+                               string[] labels,Matrix4x4[] binds,Transform[] joints,int[] triangles)
+    {
+        Shader shader=null;
+        foreach(var s in Resources.FindObjectsOfTypeAll<Shader>())
+            if(s && s.name=="HDRP/Unlit" && s.isSupported && (!shader||s.passCount>shader.passCount))shader=s;
+        if(!shader)shader=Shader.Find("HDRP/Unlit");
+        if(!shader || !shader.isSupported){Plugin.Note("Tengu blue wing glow unavailable: HDRP/Unlit not found.");return;}
+        float SideWeight(BoneWeight w,bool left){
+            float sum=0;
+            void Add(int b,float x){
+                if(x<=0 || b<0 || b>=labels.Length)return;
+                string n=labels[b],prefix=left?"WingL":"WingR";
+                if(n==prefix || n.StartsWith(prefix+"_"))sum+=x;
+            }
+            Add(w.m_BoneIndex0,w.m_Weight0);Add(w.m_BoneIndex1,w.m_Weight1);
+            Add(w.m_BoneIndex2,w.m_Weight2);Add(w.m_BoneIndex3,w.m_Weight3);
+            return sum;
+        }
+        var leftIndices=new List<int>();var rightIndices=new List<int>();
+        for(int i=0;i+2<triangles.Length;i+=3){
+            int a=triangles[i],b=triangles[i+1],c=triangles[i+2];
+            float l=(SideWeight(weights[a],true)+SideWeight(weights[b],true)+SideWeight(weights[c],true))/3f;
+            float r=(SideWeight(weights[a],false)+SideWeight(weights[b],false)+SideWeight(weights[c],false))/3f;
+            if(Math.Max(l,r)<.6f)continue;
+            var dest=l>r?leftIndices:rightIndices;
+            dest.Add(a);dest.Add(b);dest.Add(c);
+        }
+        if(leftIndices.Count==0 || rightIndices.Count==0){
+            Plugin.Note("Tengu blue wing glow unavailable: wing triangles not found.");return;
+        }
+        var glowVertices=new Vector3[p.Length];
+        for(int i=0;i<p.Length;i++)glowVertices[i]=p[i]+normal[i]*.0025f;
+        Material mat=Own(new Material(shader));
+        mat.name="Tengu blue wing glow";
+        mat.SetTexture("_UnlitColorMap",Texture2D.whiteTexture);
+        mat.SetColor("_UnlitColor",new Color(.06f,.34f,1.15f,0));
+        mat.SetFloat("_SurfaceType",1);
+        mat.SetFloat("_BlendMode",0);
+        mat.SetFloat("_ZWrite",0);
+        mat.SetFloat("_ZTestTransparent",4);
+        mat.SetFloat("_SrcBlend",5);
+        mat.SetFloat("_DstBlend",10);
+        mat.SetFloat("_AlphaSrcBlend",1);
+        mat.SetFloat("_AlphaDstBlend",10);
+        mat.SetFloat("_CullMode",0);
+        if(mat.HasProperty("_CullModeForward"))mat.SetFloat("_CullModeForward",0);
+        mat.SetOverrideTag("RenderType","Transparent");
+        mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        mat.DisableKeyword("_ALPHATEST_ON");
+        mat.renderQueue=3000;
+        mat.SetShaderPassEnabled("DepthOnly",false);
+        mat.SetShaderPassEnabled("DepthForwardOnly",false);
+        mat.SetShaderPassEnabled("MotionVectors",false);
+        Mesh MakeGlowMesh(string side,List<int> indices,Vector3[] vertices){
+            var result=Own(new Mesh());result.name="Tengu."+side+".Glow";
+            result.vertices=vertices;result.normals=normal;result.uv=uv;
+            result.bindposes=binds;result.boneWeights=weights;result.subMeshCount=1;
+            result.SetTriangles((Il2CppStructArray<int>)indices.ToArray(),0);
+            result.RecalculateBounds();
+            return result;
+        }
+        Renderer MakeRenderer(string side,List<int> indices,Vector3[] vertices){
+            var go=new GameObject("Tengu.WingGlow."+side);helpers.Add(go);
+            go.transform.SetParent(Root.transform,false);
+            var renderer=go.AddComponent<SkinnedMeshRenderer>();
+            var skinned=(SkinnedMeshRenderer)renderer;
+            skinned.rootBone=bones["Bip001 Pelvis"];
+            skinned.bones=joints;skinned.sharedMesh=MakeGlowMesh(side,indices,vertices);
+            skinned.sharedMaterial=mat;skinned.quality=SkinQuality.Bone4;
+            skinned.updateWhenOffscreen=true;
+            skinned.localBounds=new Bounds(Vector3.zero,Vector3.one*4.5f);
+            return renderer;
+        }
+        var leftRenderer=MakeRenderer("L",leftIndices,glowVertices);
+        var rightRenderer=MakeRenderer("R",rightIndices,glowVertices);
+        Mesh MakeFlameMesh(bool left){
+            float sign=left?-1f:1f;
+            var vertices=new List<Vector3>();var uv2=new List<Vector2>();var faces=new List<int>();
+            void AddRibbon(Vector3[] centers,float[] widths){
+                int first=vertices.Count;
+                for(int i=0;i<centers.Length;i++){
+                    var c=centers[i];
+                    var tangent=i==0?(centers[1]-centers[0]).normalized:
+                                i==centers.Length-1?(centers[i]-centers[i-1]).normalized:
+                                (centers[i+1]-centers[i-1]).normalized;
+                    var across=new Vector3(-tangent.y,tangent.x,0)*widths[i];
+                    vertices.Add(c-across);vertices.Add(c+across);
+                    uv2.Add(new Vector2(i/(float)(centers.Length-1),0));
+                    uv2.Add(new Vector2(i/(float)(centers.Length-1),1));
+                }
+                for(int i=0;i<centers.Length-1;i++){
+                    int a=first+i*2;
+                    faces.Add(a);faces.Add(a+1);faces.Add(a+3);
+                    faces.Add(a);faces.Add(a+3);faces.Add(a+2);
+                }
+            }
+            Vector3 P(float x,float y,float z)=>new Vector3(sign*x,y,z);
+            // Several tapered translucent blades form one broad energy wing.
+            // Their overlap gives the soft flame-like body seen in the flight
+            // reference without making a solid triangular sail.
+            AddRibbon(new[]{P(.02f,-.05f,-.08f),P(.10f,-.34f,-.09f),P(.20f,-.76f,-.10f),P(.32f,-1.16f,-.12f)},
+                      new[]{.035f,.12f,.10f,.006f});
+            AddRibbon(new[]{P(.03f,-.08f,-.075f),P(.24f,-.38f,-.085f),P(.43f,-.82f,-.095f),P(.58f,-1.25f,-.115f)},
+                      new[]{.030f,.13f,.10f,.005f});
+            AddRibbon(new[]{P(.015f,-.10f,-.07f),P(-.10f,-.40f,-.08f),P(-.22f,-.79f,-.09f),P(-.30f,-1.12f,-.11f)},
+                      new[]{.022f,.10f,.07f,.004f});
+            AddRibbon(new[]{P(.02f,-.06f,-.065f),P(-.16f,-.30f,-.08f),P(-.32f,-.63f,-.095f),P(-.44f,-.96f,-.11f)},
+                      new[]{.018f,.07f,.05f,.003f});
+            var mesh=Own(new Mesh());mesh.name="Tengu."+(left?"L":"R")+".SweptBlueWing";
+            mesh.vertices=vertices.ToArray();mesh.uv=uv2.ToArray();mesh.triangles=faces.ToArray();
+            mesh.RecalculateNormals();mesh.RecalculateBounds();return mesh;
+        }
+        Renderer MakeFlameRenderer(bool left){
+            var t=left?tengu.GlowLeft:tengu.GlowRight;
+            var filter=t.gameObject.AddComponent<MeshFilter>();filter.sharedMesh=MakeFlameMesh(left);
+            var renderer=t.gameObject.AddComponent<MeshRenderer>();renderer.sharedMaterial=mat;renderer.enabled=false;
+            return renderer;
+        }
+        var haloLeft=MakeFlameRenderer(true);
+        var haloRight=MakeFlameRenderer(false);
+        tengu.BindGlow(leftRenderer,rightRenderer,haloLeft,haloRight);
+        Plugin.Note($"Tengu blue wing glow ready ({leftIndices.Count/3}+{rightIndices.Count/3} triangles).");
     }
     // Keep the train relative to the hips, lifting each front panel toward its own knee.
     private void Dress(float dt)
@@ -372,7 +499,7 @@ internal sealed class Skin
     public void Animate()=>StepMotion(Time.deltaTime);
     internal void StepMotion(float frameTime)
     {
-        if(tengu!=null)tengu.Step(frameTime);
+        if(tengu!=null){tengu.Step(frameTime);tengu.ShowGlow(Visual.enabled);}
         else StepLongHair(frameTime);
         if(blink && Time.time>nextBlink)
         {

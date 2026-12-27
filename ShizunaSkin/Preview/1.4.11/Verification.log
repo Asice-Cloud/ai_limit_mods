@@ -1,0 +1,18 @@
+Shizuna Skin 1.4.11 lightweight blue wing effect
+
+Implementation
+- Built two blue, translucent overlay meshes from the original 1,504 wing triangles, split into 752 left and 752 right triangles by the original wing-bone weights.
+- Reuses the Tengu skeleton and follows runAmount. It fades in with high-speed wing deployment and fades out as speed drops or the wings return.
+- Overlay is offset 0.25 cm from the source mesh to reduce z-fighting.
+- No weapon assets, green effect, particle system, or additional model resources were added.
+
+Offline preview
+- Blue-Glow-Offline.png shows the full high-speed pose with the blue wing overlay.
+- This is a Blender preview. It does not validate the in-game HDRP transparency or particle-free glow appearance.
+
+Build and install
+- Compiled with local Roslyn 5.12 from .NET SDK 11.0.101 against the game's .NET 6 and BepInEx/Unity assemblies. Compilation completed with no warnings or errors.
+- Installed DLL SHA-256: a4d07f374ca11ac00c310ceecb456083a4c14b24187e6eff5b94cf46dc6ba619
+- Tengu.mesh unchanged, SHA-256: 77ac61c195d6cf35d3eca4dc3382df959bd05b742a737a8d60855ba027d6c92c
+- The game was not launched. Actual material appearance and transparency sorting remain unverified in-game.
+- Game settings and save files were not modified.
