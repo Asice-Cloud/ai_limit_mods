@@ -268,7 +268,9 @@ internal sealed class Skin
         Visual.sharedMaterials=materials;Visual.quality=SkinQuality.Bone4;
         Visual.updateWhenOffscreen=true;
         Visual.localBounds=new Bounds(Vector3.zero,Vector3.one*4.5f);
-        if(IsTengu && wingTriangles!=null)BuildWingGlow(p,normal,uv,w,labels,binds,joints,wingTriangles);
+        // The custom blue wing halo and added light-wing geometry were
+        // intentionally withdrawn. Keep the original Tengu wing materials
+        // and the existing high-speed physical wing motion only.
         nextBlink=Time.time+3.1f;
         Plugin.Note($"Fitted {n} vertices, {joints.Length} joints, {nm} materials. Blink={blink}.");
     }

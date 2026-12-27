@@ -1,0 +1,12 @@
+Shizuna Skin 1.4.18 rollback verification
+
+Change
+- Removed the custom blue wing halo, added translucent wing surfaces, and all extra light-wing geometry from the active plugin path.
+- Retained the Tengu model's original wing mesh, original wing textures, and existing high-speed physical wing motion.
+- Version 1.4.17 remains archived as AI-Limit-Mods/ShizunaSkin/bin/ShizunaSkin-1.4.17.dll and is not installed.
+
+Checks
+- C# plugin compiled successfully with the local Roslyn compiler and installed to BepInEx/plugins/ShizunaSkin.
+- Installed DLL SHA256: 17ee43dc3a716dc953b725574e0167e7877d07491a7b53898730b187c535ae81
+- Project and installed Tengu.mesh SHA256: 77ac61c195d6cf35d3eca4dc3382df959bd05b742a737a8d60855ba027d6c92c
+- No game launch, settings change, or save access occurred.
