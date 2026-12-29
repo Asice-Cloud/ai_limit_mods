@@ -8,7 +8,7 @@
     "net6.0": []
   },
   "packageFolders": {
-    "/tmp/tengu-fit/nuget": {}
+    "/home/asice-cloud/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
@@ -16,11 +16,11 @@
       "projectUniqueName": "/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/ShizunaSkin.csproj",
       "projectName": "ShizunaSkin",
       "projectPath": "/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/ShizunaSkin.csproj",
-      "packagesPath": "/tmp/tengu-fit/nuget",
+      "packagesPath": "/home/asice-cloud/.nuget/packages/",
       "outputPath": "/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/tmp/tengu-fit/dotnet-home/.nuget/NuGet/NuGet.Config"
+        "/home/asice-cloud/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net6.0"

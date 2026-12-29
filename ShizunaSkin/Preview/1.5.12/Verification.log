@@ -1,0 +1,11 @@
+1.5.12 亚妮艾丝高速后裙片继续收小
+
+根据最新截图，进一步减小冲刺时的后裙摆动。最高速度下，后裙片跟随脚跟后摆的系数降低 55%，整体速度摆动上限维持在 0.55，后缝额外展开上限收至 12°。约 3.6 米/秒普通跑步输入不变。
+
+按用户要求，本次只改动裙摆参数，编译并安装，没有启动游戏或做其他动作测试。1.5.11 DLL 备份位于 bin/ShizunaSkin-1.5.11.dll。配置未改，校验值为 a77d6f55736834938818fd622396a4580f030ded5c456fd6d72cff989bbdcabf。
+
+SHA-256
+2659206c01973505f29b5c5528d9a9a5c04a3529f94d4a89b305bb2f05810de9  SkirtMotion.cs
+8ad8953a168d4e14cd2bc8f1ad9c3244ecade2a9974c5b1bc249d4066d1e0c14  Plugin.cs
+1ed621e41a3cb907671d65f608ac0be68aec7bcb3585134f3093234b515b944c  ShizunaSkin-1.5.11.dll
+e2a8f2402e644962532168532b1450987fae6a626930bd142efd606c92befd2d  ShizunaSkin.dll

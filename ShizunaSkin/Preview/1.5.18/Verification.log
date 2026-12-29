@@ -1,0 +1,12 @@
+1.5.18 亚妮艾丝冲刺后裙片修正
+
+1.5.17 已将冲刺时额外裙摆动态压低，但未抵消后裙片对人物前倾的继承。此版只在冲刺时对后方裙摆控制加上平滑的反向角度补偿，前后端和侧片形状继续以身体姿态为基准，保留 1.5.17 很低的动态量。普通跑步和翻滚不变。
+
+编译并安装完成。应用户要求未启动游戏或做其他动作测试。1.5.17 DLL 备份在 bin/ShizunaSkin-1.5.17.dll。配置未修改，SHA-256 4d650399f237172c54076a6aa78b54fc91caf644cf358761faad466cf4e5aecd。
+
+SHA-256
+688e44431aba5d0170c458c172f4e281639f439a93fb6c372295e8b51695d851  SkirtMotion.cs
+c4ef27e0b448d6bae560863067b4e4ddccdc0a1fa24b7a4272ed9c4a8a2623d2  Plugin.cs
+ca3df058819b3e3628b5511c0f7808b6f4c52db60d09a46560219b353f1260cb  README.md
+1c91747294e046e5d22cab821545070cf4b38c043c996e0ce97df1a4c168faaf  ShizunaSkin-1.5.17.dll
+9dd2bbf820786fcee853751e25f5a12e5663ca1f2bb486e517802f87aece1e02  ShizunaSkin.dll

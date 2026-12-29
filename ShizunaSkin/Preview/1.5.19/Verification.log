@@ -1,0 +1,12 @@
+1.5.19 亚妮艾丝跑步裙摆保持张开基准形状
+
+根据用户给出的原版跑姿参考，撤回 1.5.18 的后裙片前倾角补偿。保持裙摆刚性基准形状跟随身体，将跑步附加摆动随速度平滑收至零，包含横向偏移、脚步/脚跟驱动的附加转角、速度引起的角度与后缝弯曲。裙摆网格、基准外形及低速站姿不变。
+
+已编译并安装。按用户要求未启动游戏或做其他动作测试。1.5.18 DLL 保存在 bin/ShizunaSkin-1.5.18.dll。配置未修改，SHA-256 647d3f3bedd90cdef615f816345de39c79ced62aebb410dfcf54098237e18253。
+
+SHA-256
+c208b6a78fa7dbee8945fe8efc6058ea96f2b6bd65952b6a2f0d92506ccd7341  SkirtMotion.cs
+54ae1f366190def4b37f3516bf1c01a38e8c9188834a361226356bd456bd39cb  Plugin.cs
+a7684fcc51d96dd370eea4d54a6d56ee477d6ac82a158cc2ec85786690b2ca2e  README.md
+9dd2bbf820786fcee853751e25f5a12e5663ca1f2bb486e517802f87aece1e02  ShizunaSkin-1.5.18.dll
+2822fa8bd03c3803f2308f62fcb7b0891211386e6a3df9bc237586ce1db45e76  ShizunaSkin.dll

@@ -1,0 +1,13 @@
+1.5.11 — 亚妮艾丝高速裙摆幅度继续收小
+
+按用户要求直接调整并编译安装，没有启动游戏，也没有做其他动作测试。约 3.6 米/秒普通跑步输入保持不变。高速裙摆摆动上限由 1.5.10 的 0.95 降到 0.55，后裙缝额外展开上限由 42° 降至 24°。
+
+1.5.10 DLL 备份：bin/ShizunaSkin-1.5.10.dll
+配置文件 SHA-256：89ee331cf031deca25629340ff7d13043f8f8a5712f6760a500c9822502885c6
+
+SHA-256
+965ee55e454d345e9b5ace13b3c653529150f52b19bd8a0aa17c3d462fe07cf6  SkirtMotion.cs
+3a6e4a44cfcd46e39876a9d4d9851e2a23419cdb763a939d837c0c78ce9be40a  Plugin.cs
+d0bf510946661493d6bd7d261346396ce886588ca989597c4f2f6f6aaab88a0d  README.md
+a8077e4b3612622b0679cc51b35cc41a740eb65e85ef8e2a6ccf46319e1194cc  ShizunaSkin-1.5.10.dll
+1ed621e41a3cb907671d65f608ac0be68aec7bcb3585134f3093234b515b944c  ShizunaSkin.dll

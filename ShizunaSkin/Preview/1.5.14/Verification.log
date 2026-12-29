@@ -1,0 +1,12 @@
+1.5.14 亚妮艾丝高速裙摆骨盆跟随调整
+
+分析裙摆控制链后确认，64 个 Hem 行控制都以 Pelvis 为父级。1.5.14 只在冲刺时削弱 Hem 控制行的骨盆俯仰和侧倾继承，并从上层腰线到下摆逐行渐变。上层保留 38% 的抵消量，下层逐渐减至 14%，腰部中心绑定不变。低速、翻滚状态和其他皮肤不改。
+
+已编译并安装。遵照用户要求未启动游戏，也未做其他动作测试。1.5.13 DLL 备份位于 bin/ShizunaSkin-1.5.13.dll。配置没有修改，校验值 794d0c563b86e7892dda1f1ee085e39cbf238b9d081a2cd8bbdef5b306087a41。
+
+SHA-256
+1c8b32f6f856503b888861508a326a16ad78cd445033ec052210da07e39df8de  SkirtMotion.cs
+4751d33ac8b945d8431f8a2f0740e19bce868a067fba8d51f66d38b6b7ed79f1  Plugin.cs
+6c268fbe86fd9fb5bfc2a6b986e789024707ed15b5b488065f1e436cfceab4c6  README.md
+2c12ed1dfaa97acf0d25f510b70804968f2dc25e91ec9cdb7683d574cdefed3f  ShizunaSkin-1.5.13.dll
+2979a61756a4e0ebeb2105c780486911156745ae55825c2e65f351ef0537463b  ShizunaSkin.dll

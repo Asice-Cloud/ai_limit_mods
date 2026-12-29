@@ -8,3 +8,4 @@
 /home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/Release/net6.0/ShizunaSkin.dll
 /home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/Release/net6.0/refint/ShizunaSkin.dll
 /home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/Release/net6.0/ref/ShizunaSkin.dll
+/home/asice-cloud/.local/share/Steam/steamapps/AI-Limit-Mods/ShizunaSkin/obj/Release/net6.0/ShizunaS.D4817689.Up2Date

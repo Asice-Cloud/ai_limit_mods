@@ -1,0 +1,12 @@
+1.5.15 亚妮艾丝裙摆动作方向修正
+
+撤回 1.5.14 对裙摆控制行的骨盆倾斜抵消，裙摆仍维持随身体基准的形状。仅收小高速时额外的裙摆动态：裙摆运行摆动输入在冲刺区再乘 0.20，后片脚跟后摆也按同一速度曲线衰减。普通跑步不变。弯膝避让仍保留。
+
+已编译并安装。应用户要求未启动游戏，也未做其他动作测试。1.5.14 DLL 备份位于 bin/ShizunaSkin-1.5.14.dll。配置未修改，SHA-256 25ed3344fa1685211891171d4dd60225e3834c87c48a2caa94ebbed4c39a7691。
+
+SHA-256
+9b1469b70ff5ea042a0997e1a7d159715ec71a6536fcc1dbe624a26cdd4691c8  SkirtMotion.cs
+8b544b7d57147ad050d3390faad0ba89984dc45a4c7f70290512710f26679d1c  Plugin.cs
+068db9b103e3e02ddc4181f0f864e0ce407bfebf6e76d2fbaddb9c5abf3401e3  README.md
+2979a61756a4e0ebeb2105c780486911156745ae55825c2e65f351ef0537463b  ShizunaSkin-1.5.14.dll
+777e278b1d75a6fa73a75c4ac0ebb8cce5b8e3cdd0a79c61c3b6bb8117039967  ShizunaSkin.dll

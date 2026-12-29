@@ -1,0 +1,40 @@
+1.5.10 亚妮艾丝高速裙摆摆动调整
+
+调整范围
+只改了 SkirtMotion.cs 中亚妮艾丝裙摆的速度控制。保留原有平滑速度状态，只把实际裙摆摆动值限制在 0.95。后裙缝额外翻折角从速度信号 0.90 开始渐进收敛，到 1.18 时上限为 42°，原上限为 76°。弯膝避让、地面接触、翻滚收拢逻辑未改，其他皮肤动作文件未改。
+
+已完成的检查
+- 使用本机 C# 编译器和 188 个游戏/BepInEx 程序集编译完整插件。重复编译生成相同 DLL。
+- Control.csv 中计算了 33 组稳定速度和步伐输入。3.6 米/秒普通跑的速度信号范围是 0.72–0.89，新摆幅限制不触发。6.3 米/秒冲刺时，新摆幅限制为 0.95，旧输入为 1.18–1.35，依步伐信号不同减少约 19.5%–29.6%。后裙缝上限渐进降至 42°。
+- 安装前后校验了插件文件清单。25 个已安装模型、材质与插件配套文件保持不变，配置文件摘要相同。
+- 未启动游戏。本次只验证编译与控制曲线，没有游戏画面或裙摆和腿部接触的实机回放结果。重启后还需观察裙摆轮廓、腿部接触和动作响应。没有改动游戏设置或存档。
+
+1.5.9 插件备份位于 bin/ShizunaSkin-1.5.9.dll。
+
+安装时配置
+## Settings file was created by plugin Shizuna Skin v1.5.9
+## Plugin GUID: local.ailimit.shizuna
+
+[Skin]
+
+## F8 toggles the local character skin.
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+## F9 cycles through Agnes, Shizuna, Tengu and Hela.
+# Setting type: String
+# Default value: Agnes
+Selected = Agnes
+
+配置 SHA-256 74c6b9d2ef182807f9e9d6dc738fc9d5da48d3b7c0e2f5a52b53c263d687c74e
+
+SHA-256
+ae60406d68feba373f85a2ad3eb20b28553307e5f018fe02a90e3cc398818442  SkirtMotion.cs
+34eca1b05ff4da28e1a2732c59f70e26e0ff76aaa6d6bdd241b98126b91551c7  Skin.cs
+3b8a46915ccca95354b9cfc4c92751b294db6ebc0d1b4fb1261ff33de1cf65cd  HairMotion.cs
+1bb158e2e16360bac526072729a26067d790c9c0bc0b2185592891cb98af5e9d  Plugin.cs
+749cf09f9e1a7b12e591d5270bae25631c5a2056b80c01dae970352a63811eb1  README.md
+4bcf3575401155baf214672fe68ad0f7f7aabec24626aea66f8026bfd727891a  Preview/1.5.10/Control.csv
+43f05860594c41ece74a6e02d0390939847cd066c8770c0909f835b91a408921  bin/ShizunaSkin-1.5.9.dll
+a8077e4b3612622b0679cc51b35cc41a740eb65e85ef8e2a6ccf46319e1194cc  bin/ShizunaSkin.dll

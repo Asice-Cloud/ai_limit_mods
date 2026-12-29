@@ -1,0 +1,11 @@
+1.5.13 亚妮艾丝高速裙摆横向摆幅调整
+
+针对截图中的整体左右摆动，将高速时裙摆横向控制乘数压至 0.25，约为上一版高速时的四分之一。低速控制、膝盖和骨盆避让逻辑未改。
+
+已编译并安装。按要求没有启动游戏或做其他动作测试。1.5.12 DLL 备份位于 bin/ShizunaSkin-1.5.12.dll。配置文件没有被安装过程修改，当前摘要 b5d044eb1d0b7de3c9b111811d81f22e362cc7b06f1c73d205c8e675b557f070。
+
+SHA-256
+50bf35ff607a70e177bae248bcc5a382915ce5a077cb7b92fd10a29650119eb6  SkirtMotion.cs
+2cb31720963af5e635e9f97ff867a7fe38654593fd03fbac7ba7306759730780  Plugin.cs
+e2a8f2402e644962532168532b1450987fae6a626930bd142efd606c92befd2d  ShizunaSkin-1.5.12.dll
+2c12ed1dfaa97acf0d25f510b70804968f2dc25e91ec9cdb7683d574cdefed3f  ShizunaSkin.dll

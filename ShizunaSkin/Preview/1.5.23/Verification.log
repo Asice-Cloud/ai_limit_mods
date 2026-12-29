@@ -1,0 +1,12 @@
+1.5.23 亚妮艾丝裙摆跑动时横向响应
+
+对照游戏内跑动录屏后，确认 1.5.22 的低通会逐渐跟上持续骨盆位移。此版以进入跑步时相对角色根节点的张开方向和横向位置为基准，跑动中的骨盆横转、侧倾和横移保留约 30% 响应。身体前倾保持实时，裙摆位置继续跟腰部，保留少量连续运动。停止和翻滚释放跑动基准。
+
+插件已编译并安装。未启动游戏或进行动作回放。1.5.22 DLL 备份位于 bin/ShizunaSkin-1.5.22.dll。配置未修改，SHA-256 6b935edf708d4e1a8bb251c1b136cbc5751f67350cc8a9b36a162f8b584ddfaf。
+
+SHA-256
+d1c033fb686a0fd120ac4261468c7c8fd3ba3880f96dfc419da3881b451693ba  SkirtMotion.cs
+e568b985be6e3a64941d6ff845952b6ad4c4937d47ac841c1bc44c8b9d17b2d5  Plugin.cs
+9ed2372d0a1e3a2ef6a9a7c692e93c0ce7b2a90288e9f202aefd09e6a3514d92  README.md
+c3bae8e923b4929bcb9a1cc03cbf8c1be53e0806693185a273ba621651cf0547  ShizunaSkin-1.5.22.dll
+68892432d23142ccbadaf3448bdee3610ff0b028df6f0a294742b6c5b564b9a2  ShizunaSkin.dll

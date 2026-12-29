@@ -1,0 +1,12 @@
+1.5.21 亚妮艾丝裙摆软跟随
+
+撤回 1.5.20 跑姿锁定。冲刺时基于角色根方向低通骨盆左右转动和横移，保留人物前倾与约 12% Hem 动态。裙摆会小幅连续跟随，不固定在开跑瞬间。低速与翻滚松开滤波并恢复原跟随。
+
+插件已编译并安装。应用户要求未启动游戏或做其他动作测试。1.5.20 DLL 备份在 bin/ShizunaSkin-1.5.20.dll。配置未修改，SHA-256 690de139ff46ccbc508b887023cb453f1b7a4eb36a8ffcf0ba9c4829f602e33c。
+
+SHA-256
+2c50572275ac80fc1d3405d97925d0db08474b86cfcad75a23b64dec2cdf1faa  SkirtMotion.cs
+9146ed1178769dbbed4df27670bd8476c7ca9a6e97314df2407a8d14cfda4339  Plugin.cs
+cd9bd71ea82221dbfb35cfbc2aa20b804967787be592f8a0cef5e39a9cce76cb  README.md
+8d8df6b5a838335396ace432299ac3b39205406e9d9a8ca9f863a9764a9a27ff  ShizunaSkin-1.5.20.dll
+439c015676e0c84b25dfd78b1aa34e4ea6dfec10e30500e02b0f622683590828  ShizunaSkin.dll

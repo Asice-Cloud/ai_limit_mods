@@ -423,8 +423,9 @@ internal sealed class Skin
             return Math.Clamp(MathF.Atan2(-d.z,Math.Max(.12f,-d.y))*57.29578f-15f,0f,36f);
         }
         trail=Math.Max(trail,Math.Max(Heel(footL),Heel(footR)));
-        train.localRotation=pelvisBind*Quaternion.Euler(trail,0,swing.z*.24f);
         skirt.Step(Root.transform,pelvis,pelvisBind,left,right,Raise(left,right),Raise(right,left),trail,dt);
+        float trainMotion=1f-skirt.SprintLock;
+        train.localRotation=pelvisBind*Quaternion.Euler(trail*trainMotion,0,swing.z*.24f*trainMotion);
     }
     static float Fade(float t){t=Math.Clamp(t,0f,1f);return t*t*(3f-2f*t);}
     // Keep the original three joints and their entire motion. Each gets

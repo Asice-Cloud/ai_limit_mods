@@ -1,0 +1,12 @@
+1.5.20 亚妮艾丝跑动裙摆姿态锁定
+
+1.5.19 虽然压低了 Hem 控制器自身的动态量，但其仍继承骨盆动画，因此跑动中裙摆继续左右晃。此版在跑速升高时，把裙摆控制行平滑锁定到跑动开始时相对角色根节点的张开姿态，角色转向时仍跟随整体转向，裙摆控制点继续跟随腰部位置。这样保留刚性展开形状，停止、低速及翻滚时平滑恢复骨盆跟随。
+
+已编译并安装。按要求没有启动游戏或做其他动作测试。1.5.19 DLL 备份位于 bin/ShizunaSkin-1.5.19.dll。配置未修改，SHA-256 874e8752a49c395b1dffae3dd78717d846b0bf01248d48c06ab0ff78fdb25e38。
+
+SHA-256
+d9280e7a804fe930a889ce28aaf229ed2ae37167f959744c33e26007595afdea  SkirtMotion.cs
+0bb16f47715e6f5efb4a63535f67b124b4b29db8a06ea12df1374cc358df792b  Plugin.cs
+c20e790392520f833f6a63bca13473087ff026f1f8efd99d5b0c5b2c01dbd71a  README.md
+2822fa8bd03c3803f2308f62fcb7b0891211386e6a3df9bc237586ce1db45e76  ShizunaSkin-1.5.19.dll
+8d8df6b5a838335396ace432299ac3b39205406e9d9a8ca9f863a9764a9a27ff  ShizunaSkin.dll

@@ -1,0 +1,12 @@
+1.5.17 亚妮艾丝冲刺裙摆摆幅继续收小
+
+最高速时，裙摆相对身体基准形状的额外旋转与位移缩放系数从 1.5.16 的约 0.12 降到约 0.03。基准裙形和低速动作保留。
+
+本次只按用户指定缩小左右摆动相关的动态幅度。完整插件已编译并安装。未启动游戏，也没有做额外动作测试。1.5.16 DLL 备份在 bin/ShizunaSkin-1.5.16.dll。配置未修改，SHA-256 4d650399f237172c54076a6aa78b54fc91caf644cf358761faad466cf4e5aecd。
+
+SHA-256
+c401e7eb750b4c869be82dd9a572a506a6957e761943ef72656c8b83cfda721d  SkirtMotion.cs
+549c54f8c09c78c1fdcbd50e2aafddc3b84ecf7cf5291a07fe272d990ae3c45b  Plugin.cs
+384eccf86d8d63f3f3b5bd51a83644fa04a1a9de67cd5e0e4f5537a726b2b445  README.md
+213b7b4661509945eb7413bfabc5165bc53ef99733ab4cd6778ce60dd39101d7  ShizunaSkin-1.5.16.dll
+1c91747294e046e5d22cab821545070cf4b38c043c996e0ce97df1a4c168faaf  ShizunaSkin.dll

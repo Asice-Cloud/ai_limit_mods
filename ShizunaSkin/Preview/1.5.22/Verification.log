@@ -1,0 +1,12 @@
+1.5.22 亚妮艾丝裙摆横向跟随速度调整
+
+参考用户给出的原版跑动录屏，将高速滤波系数降到约 1.0/s（1.5.21 为约 9.3/s），使滤波后的裙摆横向姿态不会跟上每个骨盆步态周期。保留 12% 直接跟随量以避免姿态硬锁。前倾角保持实时，低速、停步和翻滚按原逻辑恢复。
+
+插件已编译并安装。未启动游戏或进行动作测试。1.5.21 DLL 备份在 bin/ShizunaSkin-1.5.21.dll。配置未修改，SHA-256 046d622fb17f092e05fa919bfa0edfa71086be700a0265a2e1c37525cce10361。
+
+SHA-256
+b71fc02643ff8accfadb637bbeedfd61204693a19bae79927bdd3fb8511c1e9d  SkirtMotion.cs
+018ab37d999e37dd9071615fa7c5ca4bea5ed6229e4d9aa8183a47266725733d  Plugin.cs
+ded46bb2b15706063f0933184ddb34c540f76c5007e94f3413fea5a517e4b7be  README.md
+439c015676e0c84b25dfd78b1aa34e4ea6dfec10e30500e02b0f622683590828  ShizunaSkin-1.5.21.dll
+c3bae8e923b4929bcb9a1cc03cbf8c1be53e0806693185a273ba621651cf0547  ShizunaSkin.dll

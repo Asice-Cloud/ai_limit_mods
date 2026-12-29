@@ -1,0 +1,12 @@
+1.5.16 亚妮艾丝裙摆摆动幅度调整
+
+按用户提供的蓝色基准外形和黄色摆动轨迹，缩小冲刺时各 Hem 控制点相对基准裙形的额外变化。到最高速时，后片、侧摆、步伐抬裙和后缝转动的动态量统一按约 12% 应用。裙摆基准姿态仍随角色身体，不把裙子调整成自然下垂。普通跑步不变。
+
+已编译并安装。按要求未启动游戏，未做其他动作测试。1.5.15 DLL 保留在 bin/ShizunaSkin-1.5.15.dll。配置未被安装修改，SHA-256 cddd54a93809fccad3ab87d2c4c5210a66cd6e5980ab6a8dd90647db404464d9。
+
+SHA-256
+3f63aca3dab6393a2c7b85f8b797373bb0839ed8debb8976fd50345c1267cbac  SkirtMotion.cs
+340f4a2b1d1e73b199941e1e4660bd1f44fc0e747211d9341fe85bbb414c18c4  Plugin.cs
+64962683c49e9cc3f58316d18265a3c59b53f503cf152c327820ae9d6a1c4e82  README.md
+777e278b1d75a6fa73a75c4ac0ebb8cce5b8e3cdd0a79c61c3b6bb8117039967  ShizunaSkin-1.5.15.dll
+213b7b4661509945eb7413bfabc5165bc53ef99733ab4cd6778ce60dd39101d7  ShizunaSkin.dll

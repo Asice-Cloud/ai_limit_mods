@@ -8,6 +8,7 @@ namespace ShizunaSkin;
 // axes of the hips. Each vertex uses at most four adjacent transforms.
 internal sealed class SkirtMotion
 {
+    internal float SprintLock { get; private set; }
     const int Sectors=16, Rows=4, Count=Sectors*Rows;
     const float Low=.075f, Pitch=.205f, Waist=.955f;
     struct Spring
@@ -55,8 +56,11 @@ internal sealed class SkirtMotion
     }
     Point[] points;
     float seamY;
-    Spring fold,air,side;
+    Spring fold,air,side,sprint;
     bool ready;
+    bool fastPoseReady;
+    float fastCaptureTime;
+    Quaternion fastRelative;
     Vector3 last;
     float lastStride;
     static float Sat(float t)=>Math.Clamp(t,0f,1f);
@@ -154,7 +158,8 @@ internal sealed class SkirtMotion
         float stride=left-right;
         bool reset=!ready || displacement.sqrMagnitude>2.25f;
         if(reset){
-            air=side=fold=default;
+            air=side=fold=sprint=default;
+            fastPoseReady=false;fastCaptureTime=0;
             foreach(var node in cells){node.tilt=default;node.retained=0;}
         }
         float stepSpeed=reset?0:Math.Min(1,MathF.Abs(stride-lastStride)/dt/640f);
@@ -167,10 +172,41 @@ internal sealed class SkirtMotion
         float knees=Smooth((Math.Max(left,right)-42)/32f);
         float goal=Math.Max(inverted,low*(.56f+.44f*knees));
         float tuck=Sat(fold.Follow(goal,goal>fold.value?35:14,dt));
-        float run=air.Follow(Math.Clamp(speed.z/5f,-.3f,1.18f)+.17f*stepSpeed,13,dt)*(1-tuck);
-        float sway=side.Follow(Math.Clamp(-speed.x/5f+stride*.002f,-1f,1f),16,dt)*(1-tuck);
+        // Use planar speed so strafing and turning do not release the sprint hold.
+        float planarSpeed=new Vector2(speed.x,speed.z).magnitude;
+        float run=Math.Clamp(air.Follow(Math.Clamp(speed.z/5f,-.3f,1.18f)
+            +.17f*stepSpeed,13,dt),-.3f,.55f)*(1-tuck);
+        var relative=Quaternion.Inverse(actor.rotation)*basis;
+        // Do not alter walking or slow running. Capture the already-open pose
+        // only after entering high speed, averaging briefly across the gait.
+        float runPose=1f-Smooth((inverted-.90f)/.10f);
+        float sprintTarget=Smooth((planarSpeed-3.5f)/1.5f)*runPose;
+        if(!fastPoseReady && sprintTarget>.5f){fastRelative=relative;fastCaptureTime=0;fastPoseReady=true;}
+        float sprintLock=fastPoseReady?Sat(sprint.Follow(sprintTarget,14f,dt)):0f;
+        SprintLock=sprintLock;
+        if(fastPoseReady && sprintTarget>.5f && fastCaptureTime<.32f){
+            float sample=1f-MathF.Exp(-dt*3.5f);
+            fastRelative=Quaternion.Slerp(fastRelative,relative,sample);
+            fastCaptureTime+=dt;
+        }
+        if(fastPoseReady && sprintTarget<.05f && sprint.value<.05f){fastPoseReady=false;fastCaptureTime=0;}
+        // Keep the waist hinge attached to the live pelvis position. Stabilize
+        // only the high-speed orientation and preserve low-speed behavior.
+        float motionScale=.04f+.96f*(1f-sprintLock);
+        float effectiveTuck=tuck*(1f-sprintLock);
+        var livePitch=Mathf.DeltaAngle(0f,relative.eulerAngles.x);
+        var heldYaw=Mathf.DeltaAngle(0f,fastRelative.eulerAngles.y);
+        var heldRoll=Mathf.DeltaAngle(0f,fastRelative.eulerAngles.z);
+        var leanAligned=Quaternion.Euler(livePitch,heldYaw,heldRoll);
+        var rowTarget=actor.rotation*Quaternion.Slerp(relative,leanAligned,sprintLock);
+        var worldPivot=pelvis;
+        var rowLocalRotation=Quaternion.Inverse(hip.rotation)*rowTarget;
+        var rowLocalPosition=hip.InverseTransformPoint(worldPivot);
+        foreach(var row in rows){row.localRotation=rowLocalRotation;row.localPosition=rowLocalPosition;}
+        float sway=side.Follow(Math.Clamp(-speed.x/5f+stride*.002f,-1f,1f),16,dt)
+            *(1-effectiveTuck)*motionScale;
         float release=MathF.Exp(-dt*22);
-        float landing=Smooth((.52f-height)/.3f)*Smooth((up.z-.32f)/.45f)*tuck;
+        float landing=Smooth((.52f-height)/.3f)*Smooth((up.z-.32f)/.45f)*effectiveTuck;
         // A forward-leaning sprint can turn the last blue ruffle back up.
         // Fade out during a tuck, inversion or stop. Leave the rest of the train alone.
         float running=Smooth((air.value-.2f)/.5f)*Smooth((lean-.22f)/.25f)
@@ -179,7 +215,7 @@ internal sealed class SkirtMotion
         // Narrow the wings more than the center. A little extra length
         // along the direction of the roll lets a bent heel clear the lining.
         for(int k=0;k<Rows;k++){
-            depth[k]=1+.48f*tuck*(.32f+.68f*cells[k*Sectors].softness);
+            depth[k]=1+.48f*effectiveTuck*(.32f+.68f*cells[k*Sectors].softness);
             rows[k].localScale=new Vector3(1,1,depth[k]);
         }
         for(int i=0;i<Count;i++){
@@ -187,22 +223,27 @@ internal sealed class SkirtMotion
             float soft=s.softness;
             float rear=s.back;
             float front=s.left+s.right;
-            float follow=trail*rear-liftL*s.left-liftR*s.right;
+            float follow=(trail*rear-liftL*s.left-liftR*s.right)*motionScale;
             float lag=s.tilt.Follow(follow,44-24*soft,dt);
             // Give the heel and knee immediate clearance, then let the train settle.
             float angle=follow+(lag-follow)*(.18f+.28f*soft);
-            angle*=1-.38f*tuck;
-            angle+=run*soft*(3.5f+5.5f*rear);
-            float close=tuck*(.32f+.68f*soft);
-            s.scale=new Vector3(1-(.11f+.35f*s.lateral)*close,1-.37f*close,1-(.40f+.12f*rear)*close);
-            s.offset=new Vector3(.098f*sway*soft*soft+.108f*landing*front*s.side,.018f*soft*run,
-                -.043f*run*soft*(1-front)+.04f*close*rear);
+            angle*=1-.38f*effectiveTuck;
+            angle+=run*motionScale*soft*(3.5f+5.5f*rear);
+            float close=effectiveTuck*(.32f+.68f*soft);
+            float spread=1f+.08f*s.lateral*sprintLock;
+            s.scale=new Vector3(spread-(.11f+.35f*s.lateral)*close,1-.37f*close,1-(.40f+.12f*rear)*close);
+            s.offset=new Vector3(.098f*sway*soft*soft+.108f*landing*front*s.side,.018f*soft*run*motionScale,
+                -.043f*run*motionScale*soft*(1-front)+.04f*close*rear);
             s.angle=Quaternion.AngleAxis(angle,Vector3.right);
             if(i>Sectors/4 && i<3*Sectors/4 && running>0){
                 // Bend around the next row, not the hip. The existing skin weights
                 // blend this into the original pose over the last 20.5 cm.
                 float back=-MathF.Cos(i*(2*MathF.PI/Sectors));
-                float bend=running*Smooth(back/.72f)*Math.Clamp(pitch+angle-11f,0f,76f);
+                // Keep the rear seam from fanning open as far in a sprint.
+                // Blend the cap in above a normal run so slow motion is unchanged.
+                float bendLimit=76f;
+                float bend=running*motionScale*Smooth(back/.72f)*Math.Min(
+                    Math.Clamp(pitch+angle-11f,0f,76f),bendLimit);
                 // The rear seam sits 44 cm behind the pelvis at its centre.
                 var seam=Vector3.Scale(new Vector3(0,seamY,-.44f*back),s.scale);
                 var bent=Quaternion.AngleAxis(angle-bend,Vector3.right);
